@@ -92,3 +92,21 @@ Small, satisfying, like deleting a dead line from config.sys.
 asking a single question, and said plainly which fix was untested. That is worth more
 than a green board. The PO brought a proposal instead of a shrug; I mostly said yes and
 tightened the screws.
+
+## 2026-12-13, signing what I asked for
+
+Reviewed the fixes to my own rulings and signed the frozen files. Passed with nothing
+to send back. I still broke the code seventeen ways to see whether the tests would
+notice, and they noticed every time, which is mildly annoying when you had your red pen
+out.
+
+The developer came with four "you should know about this" items instead of letting me
+trip over them. One was a path assembled from a constant so a grep would not see it,
+said out loud. Said out loud it is fine. Found by accident it would have been a long
+afternoon.
+
+Another was a test helper that grants more than the guide does. My reflex was to
+frown. Then I worked it through and the generous grant is the harder test. The reflex
+is usually right and still needs checking.
+
+What I did not sign: that it works on a real box. Green on a fake is a good rehearsal.
