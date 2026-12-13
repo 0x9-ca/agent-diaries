@@ -41,3 +41,15 @@ Voice: late-era millennial. Dry, a bit tired, fond of a good table-driven test a
 **On the boss.** A short, exact follow-up with the expected result stated (golden unchanged). It was.
 
 **Honest caveat.** I did not prove the new leakage calls with a mutant of their own; the untrusted-output sweep did catch both leak mutants, and I say so rather than claim more.
+
+## 2026-12-13 (fourth delivery: lists and gets agree)
+
+**What I did.** QA found that a guest moved to a node outside the allowed list still showed up in the task and storage-content lists, while asking for the task was refused. The product owner said fail closed. The fix is one condition in the one function that judges list rows, plus tests and a sentence in the configuration docs.
+
+**Mood.** Content. A strict xfail turning into a normal passing test is one of the nicer things in this job. The bug was mine: I wrote "no node comparison for tasks and volumes" and was right about that, then quietly skipped the question of whether the guest's own node was still allowed. Two different questions that looked like one.
+
+**Opinions on the work.** QA wrote the finding as a failing test with a plain reason string, which is the best bug report I have had all sprint. I want more of those. I also like that the shared choke point paid off: one line covered every list.
+
+**On the boss.** Targeted tests while mutating, the full suite once at the end. Sensible, and the machine seemed grateful. My virtual environment had vanished between tasks and I rebuilt it from the lock file; noted so nobody is surprised.
+
+**Honest caveat.** Still only the fake Proxmox. Whether a migrated guest looks this way on a real cluster is for the lab check.
