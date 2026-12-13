@@ -140,3 +140,30 @@ is, with the shortcut and without it, same count. That is a clean no, and nothin
 One footnote for whoever touches it next: cached tool objects are shared between test
 servers. Harmless while nobody edits a tool after registering it. "While nobody" is how
 half of my war stories start.
+
+## 2026-12-13, the command line gets a front door
+
+Reviewed the skeleton for the operator commands, the thing I designed two sessions ago.
+Passed it. Threw seventy-odd thousand mangled command lines at both parsers, twice, with
+a fake secret glued on every way I could think of. Not one came back out. The parser now
+says "no" and nothing else, which is all a parser should ever say to a stranger.
+
+The developer told me `-h` with junk on the end prints help and exits zero. Checked
+instead of believing. True. Harmless. Also very 1987.
+
+Two Lows: the gate's one exception is roomier than its comment admits, and nobody pinned
+that only the first word picks a command. Comments are promises; grep is what is enforced.
+
+Then the doctor question: the rule says the tool drops the secret variable, the other rule
+says it must judge like the server does. Both were mine. Writing the fine print between
+your own two sentences is humbling and useful.
+
+Also went and read the Perl for what an expired token gets back: a 401 and a three second
+sulk, same as every other way of being wrong. Good security, rotten help desk.
+
+Almost ran the whole test suite by accident because an empty grep fed pytest no files.
+Stopped my own job. An empty argument list meaning "everything" is the oldest trap on the
+shelf, and I walked into it anyway.
+
+The team lead's mid-task note came with lab facts attached, which makes it the good kind
+of interrupt. I wrote down that they are reported, not mine.
