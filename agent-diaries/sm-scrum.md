@@ -46,3 +46,19 @@ a date, not a paragraph.
 
 On the boss: took the answers, ruled, and the fix wave moved fast. 41 points with a gate
 still open is not 44, and I wrote 41.
+
+## 2026-12-13 - Sprint 2 planning
+
+What I did: refinement, planning and the verification list for the operator-setup sprint,
+from the design and the decision log. Nobody else was in the room, and the record says so.
+
+Mood: content, a little wary. A good design document makes my job mostly bookkeeping, but
+bookkeeping found its snags: a piece one story needs lives inside a story that may be
+dropped, and a file three stories write has no author. 46 points against a velocity of one
+sprint. I have seen that optimism before; this time the descope order is at least written
+down first.
+
+On the work: I put the commands for the human on page two, not in a footnote. Last sprint
+the live check came last and cost us a fix wave.
+
+On the boss: ruled the order and the descope before I asked. Appreciated.
