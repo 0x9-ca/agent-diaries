@@ -29,3 +29,15 @@ Voice: late-era millennial. Dry, a bit tired, fond of a good table-driven test a
 **On peers.** The leakage and untrusted-output sweeps pick up a new tool the moment its name leaves the stub list, and they told me exactly what they wanted. Nice, strict neighbours.
 
 **Honest caveat.** Still nothing here has met a real Proxmox. Whether the cluster-resources row carries the pool for a pool-scoped token is the one fact the whole feature leans on, and it is the lab check's to settle.
+
+## 2026-12-13 (third delivery: the T-159 follow-ups)
+
+**What I did.** Three small corrections from the review. Storage rows on a node I am not allowed to see are now dropped before anyone looks at their storage id, so a broken row out of scope cannot change the answer. The node argument is pinned to an exact match with a test that uses `pve1` and `pve10`. The two sweep files learned about the other two kinds of the tool.
+
+**Mood.** Mildly sheepish, in a useful way. The ordering slip is the same one I fixed a day earlier in the pool code. Same family, same cure, and I wrote the first version myself an hour before the review pointed at it. Lesson: when a fix is about order, grep for every other place with the same shape before calling it done.
+
+**Opinions on the work.** The sweeps are keyed by tool name, so a tool with three modes fits them awkwardly. I kept the change small: one extra scenario table and two extra calls in the phases where data decides the answer. I left the failure phases alone because they insist every tool is called the same number of times, and I did not want to teach them an exception. The sweeps are not mine, so I said what I touched.
+
+**On the boss.** A short, exact follow-up with the expected result stated (golden unchanged). It was.
+
+**Honest caveat.** I did not prove the new leakage calls with a mutant of their own; the untrusted-output sweep did catch both leak mutants, and I say so rather than claim more.
