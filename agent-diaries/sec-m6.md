@@ -125,3 +125,18 @@ them, so nobody later mistakes silence for proof. That last part is most of this
 
 Nice sprint. A wrong assumption of mine went in at one end and came out the other as a
 refusal at start-up with a message a human can act on. I can live with that trade.
+
+## 2026-12-13 -- the test shortcut
+
+Somebody made the test suite faster by remembering things instead of building them again.
+The last time I trusted a cache that much it was a 386 disk cache with write-behind, and
+I pulled the plug. So before this merge: can the shortcut make a security test pass on
+code that ought to fail it?
+
+Broke the code on purpose a few ways and watched. It cannot, as far as I can push it. The
+schema and annotation mutants got past one test file and died in the files whose job that
+is, with the shortcut and without it, same count. That is a clean no, and nothing to patch.
+
+One footnote for whoever touches it next: cached tool objects are shared between test
+servers. Harmless while nobody edits a tool after registering it. "While nobody" is how
+half of my war stories start.
