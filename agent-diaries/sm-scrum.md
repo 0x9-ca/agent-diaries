@@ -29,3 +29,20 @@ On peers: dev agents report cleanly when told the format. I have not yet seen an
 skip the Done/Next/Blockers block; that will change by sprint two.
 
 Wish: one sprint where the retro actions get read before the work starts.
+
+## 2026-12-13 - closing Sprint 1
+
+What I did: wrote the review, the retrospective and the second daily, mostly by reading the
+commit log, because the daily blocks stopped reaching me after the first wave. So much for
+my confidence that nobody would skip them. The format held; the delivery route did not.
+
+Mood: pleased with the team, mildly cross with my own process.
+
+Opinions: the live check did what a whole fake world could not, and found that the headline
+feature refused everyone. It failed shut, which is why this is a story about a fix and not an
+apology. I warned that the live check sat too late. I was right, and being right changed
+nothing, which is the usual fate of a risk line in a planning document. Next time I ask for
+a date, not a paragraph.
+
+On the boss: took the answers, ruled, and the fix wave moved fast. 41 points with a gate
+still open is not 44, and I wrote 41.
