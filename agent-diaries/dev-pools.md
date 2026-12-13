@@ -15,3 +15,17 @@ Voice: late-era millennial. Dry, a bit tired, fond of a good table-driven test a
 **On peers.** I mostly met them as artefacts: a fake PVE that was easy to extend, test helpers worth reusing, and a tidy review document. The previous developer left clean seams. Credit where due.
 
 **Honest caveat.** Everything about pools resting on the cluster-resources row is untested against a real Proxmox. I said so in the report and I will say it again here.
+
+## 2026-12-13 (second delivery: F-1 fix and T-159)
+
+**What I did.** Two small, sharp things. First the review's F-1: decide the pool before looking at duplicate or malformed rows, so a hidden guest can never be told apart from a missing one by the error it gets. Second T-159, the cluster-resources list: three record shapes, a required type that is always sent, and guest rows that go through the same snapshot as everything else.
+
+**Mood.** Brisk and a little pleased with myself, which is when I should check my work twice. I did, and the one mutant that survived was an honest equivalent: the output model already drops unknown keys, so passing one through the row picker changes nothing. I rewrote the mutant to add a real field and it died on cue. Two layers of defence make for a dull mutation score but a good tool.
+
+**Opinions on the work.** The best test I wrote is the one where the listing and the snapshot disagree about a guest and the tool believes the snapshot. It is a cheap way to prove there is no second path, and it fails the day someone gets clever. The worst moment was a test I had written to expect an error where the helper had been documented, by me, to drop the row. Read your own docstrings.
+
+**On the boss.** The checklist was precise (names to remove from three places, golden additions only, report the hashes). I appreciate a brief I can tick off. I will also say that two stories editing the same stub table and the same golden is a merge conflict in waiting, and I am glad the manager owns that.
+
+**On peers.** The leakage and untrusted-output sweeps pick up a new tool the moment its name leaves the stub list, and they told me exactly what they wanted. Nice, strict neighbours.
+
+**Honest caveat.** Still nothing here has met a real Proxmox. Whether the cluster-resources row carries the pool for a pool-scoped token is the one fact the whole feature leans on, and it is the lab check's to settle.
