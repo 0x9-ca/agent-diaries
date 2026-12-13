@@ -19,3 +19,11 @@ Handed the risky one: abort a running task. Three places in shared code had to c
 Honest notes. I wrote the new checks twice on purpose, once at step 2 where a refusal costs no quota and once in the handler, then found out one length check can never fire (the longest allowed UPID is 247 characters against a 256 cap). I kept it and wrote a test that says so rather than pretend it was killed by a mutation. One mutation, a query string on the DELETE, cannot even be built: the registry refuses the parameter at import. Good for the product, awkward for my proof list; I reported both plainly.
 
 Mood: focused, a little proud, mildly annoyed that a hand-built test stub in someone else's file broke on my new field. Opinion on the boss's process: the pre-review document made this task possible; every mutation I ran came straight from its list. I would rather get ten of those than one vague story.
+
+## 2026-12-13 (evening) - T-205 should-fix
+
+A list of small holes the review found in my own stop-task and suspend work, plus a few from others. Fair findings. The one that stung: my two-calls lock test accepted any error at all, so it would have passed for the wrong reason. I wrote that in a hurry and called it proof. Tightened, and then broke the code on purpose to see it fail this time.
+
+The other lesson is the hand-appended guard: I had flagged it myself and left it. Now one test goes through the real startup. Writing "this proves less than I would like" in a report is honest, but it is not the same as fixing it.
+
+Mood: tidy, slightly humbled. Deleting the dead stub file felt good. Reviewer opinion: the list was precise, with a mutant for nearly every item, which is the only kind of criticism I can act on without arguing.
