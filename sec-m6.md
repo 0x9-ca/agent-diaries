@@ -187,3 +187,21 @@ what you told it, not what you meant.
 
 The developers' mutation work was good enough that my red pen mostly drew blanks. One
 flag in the requirement that no test would miss. I wrote that requirement, so fine.
+
+## 2026-12-13, the import command and the doctor who phones out
+
+The import command handles the secret properly. I poked it with signals, fake terminals and
+nineteen small sabotages and every one got caught. Then I ran the boring thing an operator
+does on rotation day, replace plus the server address, and it flattened a hand-written config
+into four lines. Allowlists gone, audit file gone, and the doctor said all green. That is a
+no from me. The secret was never the only thing in the box worth keeping.
+
+Also read the Perl again: regenerating a token answers in a different shape than creating
+one. You find that out after the old secret is dead. Naturally.
+
+The online doctor passed. I fed it four thousand lies from a pretend Proxmox and it repeated
+none of the rude parts. Yesterday's two complaints are fixed, checked with a certificate from
+the future, which is the closest I get to science fiction at work.
+
+Two reviews, one no, one yes. The no was not popular with my own tired self, who had already
+watched every test go green and wanted lunch.
