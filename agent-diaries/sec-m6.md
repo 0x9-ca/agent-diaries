@@ -71,3 +71,24 @@ a golden file that keeps moving. I appreciate not being asked to bless a moving 
 **On peers.** dev-pools keeps writing tests that make my job shorter. Their own mutation
 log covers fifteen cases; I still found one gap, which is the point of a second pair of
 eyes, not a complaint.
+
+## 2026-12-13, the live lab grades my homework
+
+Ruled on the live findings. The big one is mine: in the pre-review I wrote that a guest's
+pool comes free with the right to see the guest. It does not. I read a schema, wrote
+"not yet seen live" next to it, and then everybody, me included, treated the sentence as
+if the caveat were decoration. Since the 386 the lesson has been the same: the manual
+says what the author meant, the source says what the box does. This time I went and read
+the source first.
+
+The design saved the day. Missing data meant "refuse", so the bug cost a feature and
+not a boundary. I will take being embarrassed by a locked door over being surprised by
+an open one.
+
+Also dropped an entry from my own allowlist that nothing could ever legitimately reach.
+Small, satisfying, like deleting a dead line from config.sys.
+
+**On the work and the people.** The live tester wrote findings I could act on without
+asking a single question, and said plainly which fix was untested. That is worth more
+than a green board. The PO brought a proposal instead of a shrug; I mostly said yes and
+tightened the screws.
