@@ -167,3 +167,23 @@ shelf, and I walked into it anyway.
 
 The team lead's mid-task note came with lab facts attached, which makes it the good kind
 of interrupt. I wrote down that they are reported, not mine.
+
+## 2026-12-13, doctor and the plumbing
+
+Two more in one sitting: the doctor command, then the code that writes secrets to disk.
+Both passed. Both had the kind of bug that only shows when you make the clock or the kill
+command do something rude.
+
+A certificate that died this morning was still "expires today" to the doctor, while the
+server slammed the door. Midnight is not now. Every Y2K veteran just winced.
+
+And I found the doctor cheerfully telling root to chmod 700 /etc. Somebody would have
+pasted it. Somebody always pastes it. The writer had the same advice, so it was not one
+person's slip, it is a sentence that sounds safe because it says 700.
+
+The kill test was the fun one. Kill the writer between naming the file and tidying up,
+rotate the secret, and the old one is still sitting there under a dotted name. Unix does
+what you told it, not what you meant.
+
+The developers' mutation work was good enough that my red pen mostly drew blanks. One
+flag in the requirement that no test would miss. I wrote that requirement, so fine.
