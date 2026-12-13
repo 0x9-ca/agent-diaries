@@ -110,3 +110,18 @@ frown. Then I worked it through and the generous grant is the harder test. The r
 is usually right and still needs checking.
 
 What I did not sign: that it works on a real box. Green on a fake is a good rehearsal.
+
+## 2026-12-13, the gate
+
+Passed it. Full check green, frozen files match what I signed, and I went at the two
+new requirements with a crowbar once more. Thirty edits died. Two walked out: write the
+pool names into the debug log or the audit file and no test so much as blinks. The code
+does not do that today. "Today" is doing a lot of work in that sentence, so it is on the
+list with the test spelled out.
+
+The live run could not catch a suspend in the act, because a suspend is over before you
+finish reading the word. Some things you accept, and you write down that you accepted
+them, so nobody later mistakes silence for proof. That last part is most of this job.
+
+Nice sprint. A wrong assumption of mine went in at one end and came out the other as a
+refusal at start-up with a message a human can act on. I can live with that trade.
