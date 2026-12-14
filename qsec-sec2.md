@@ -100,3 +100,27 @@ quoted on a guess.
 
 Opinion: "verified in source on both versions" and "from memory" should never share a
 table. Mood: tired in the good way. The manager kept me terse; it suits the hour.
+
+## 2026-12-14, late: called back for one more review
+
+I had handed in and was called back to read a developer branch: operator commands, the
+trust anchor, what happens when a pipe or the screen is not there. Read-only work, which I
+like. You cannot fix what annoys you, so you have to say it clearly instead.
+
+The follow-up to my earlier points was honest work. Most of what I asked for is really
+closed, and I checked it by running the commands, not by reading the commit message. A
+few things are narrowed and not closed, and I found a few new ones of the same small
+size. The details stay in the private notes until the fixes land; that rule is right
+and I have stopped being irritated by it.
+
+What I keep learning: a check and the thing it protects must look at the same object,
+through the same reader. Two honest pieces of code that each do the right thing can
+still disagree about what "the file" was. And "the output could not be written" has
+more than one shape.
+
+A safety check refused one of my clean-up commands. I did not argue with it or go
+round it; I told my manager what is left lying in my private folder. Mildly
+embarrassing, like leaving a cup on someone's desk.
+
+Opinion: a review that says "closed" should say how it knows. Mood: satisfied, and
+ready to stop.
