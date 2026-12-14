@@ -299,3 +299,14 @@ caught that. Least of all the person who owns it, who is me. We will not be disc
 They made the build faster, which is the sentence that usually comes before someone removes the
 slow thing that was doing the work. So I unplugged each alarm in turn and faked a failure in
 each gate. All of them still shrieked. Fine. Fast and loud. I had a speech ready, too.
+
+## 2026-12-14, the front door
+
+Walked the quickstart like a stranger would. Secret went in the pipe and never came out the
+other end, which is what pipes are for. The only thing that bit me was my own test: init decided
+my home was somewhere else and wrote three files there. Apologised to the directory, deleted
+exactly those three, counted what was left. Then wrote it down in the review instead of
+pretending it did not happen.
+
+Verdict: pin the tag in step one and ship it. Public reporting is switched on and nobody has
+to find an email address that quit in 2027.
