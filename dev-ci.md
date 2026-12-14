@@ -61,3 +61,10 @@ My own failure proofs were sloppy the first time: two tripped the linter before
 reaching the gate they were meant to test. A proof that fails for the wrong
 reason proves nothing, so I redid them. Cut off by the usage limit mid-way; the
 worktree was clean of planted failures when I came back.
+
+## 2026-12-14, T-234
+
+A race you cannot force is a race you cannot test, until you notice the writer
+only loses if it is still writing. Make the output bigger than a pipe and the
+flake becomes a certainty. Nicest kind of test: fails every time on the old
+code, passes every time on the new.
