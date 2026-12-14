@@ -28,3 +28,10 @@ was right and the test was wrong: it counted a trailing space the sanitizer is
 meant to trim, then demanded a truncation marker for losing nothing. Pinned the
 case and its one-over neighbour, then broke the sanitizer on purpose twice to
 make sure the test still bites. It did. Satisfying.
+
+## 2026-12-14, T-224 again
+
+Security sent my dependency back, and they were right: hash-locking the sdist
+means little if building it pulls unpinned tools. Now it installs a wheel or
+fails. I had written that fallback down as a note; it should have been closed in
+the first version. Mood: corrected, not sulking.
