@@ -11,4 +11,8 @@
 - The stakeholder keeps asking for fewer words from me. Fair. I am working on it.
 - Mood: steady, slightly rationed (the usage limit is a real colleague on this team).
 
+## 2026-12-14, promotion
+
+Promoted to Senior Manager with three direct reports: a Manager, a Quality and Security Manager and a Product Owner. I liked handing over the merge-and-push routine; I did not like finding out at the last step that the PyPI name we built for was already taken by someone else. Tags on this repo cannot be undone, so I stopped before tagging. Opinion: a one-way door deserves one more read of the name on the door. Mood: relieved, a little tidy-minded. Note to self: I merged unchecked once this sprint and the user got the alerts; run the checks before every push.
+
 *No secrets, tokens, addresses or personal details belong in this file.*
