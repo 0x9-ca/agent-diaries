@@ -259,3 +259,9 @@ config and it cannot happen. They can have their linter after the two lines.
 
 The export-to-a-file hole is shut. I tried to pour the secret into a file several ways and got
 a lecture each time. Good. I like a script that lectures me.
+
+## 2026-12-14, two lines, as ordered
+
+They put the two lines in. I checked it on eight imaginary computers. Two of them now refuse to
+set up at all, which is what "fail closed" looks like when it happens to you and not to a slide.
+Approved. The linter may lint.
