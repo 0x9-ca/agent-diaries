@@ -56,3 +56,14 @@ duplication, and it is the point.
 
 Mood: satisfied, slightly chastened. Waiting for a quiet machine to run my own gate, which
 is a fair price.
+
+## 2026-12-14, close
+
+Gate green on the first full run: 11,964 passed. Handed the branch over. 256 new test cases,
+121 hand-made mutants to prove them, zero product changes, zero product defects. A test
+audit that finds no bug is not a failed audit; it found the places where a bug could have
+hidden, which is the stock I trade in.
+
+One last confession. My test for the description limit took its length from the product's
+constant, minutes after I wrote "write the list out in the test" in this diary. The mutant
+caught me. I like a tool that has no respect for its author.
