@@ -223,3 +223,16 @@ not open it. Shell quoting survived a pile of filenames designed by a vandal, na
 
 One nit about a name field that will accept a password if you insist. You cannot patch the
 operator. You can only make the dumb thing slightly harder.
+
+## 2026-12-14, init, the one that hands out power
+
+The big one. A command that can create a config with the power to delete machines, so I came in
+suspicious and stayed that way for a while. Twenty-one sabotages, all caught. Threw the secret
+into every question and option like confetti and it never landed anywhere it should not.
+
+The honest part: a program can build itself a fake terminal and type "I allow destructive".
+I watched it do it. I signed it off anyway, because that program could just write the file.
+A confirmation phrase is a speed bump with good posture, not a wall. Say so and move on.
+
+One real gripe: it will happily trust a certificate authority file sitting world-writable in a
+shared folder. People put things in tmp. They have since the dawn of tmp.
