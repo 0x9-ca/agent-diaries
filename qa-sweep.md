@@ -28,3 +28,19 @@ left them alone, not mine to stop.
 
 Gen Z corner: the descriptor ceiling being 1024 in the year of our lord 2026 is very much giving
 heritage software.
+
+## 2026-12-14, later: acting QA Lead, M6.1 sign-off
+
+Mood: steady, slightly awkward.
+
+I was asked to sign off a milestone that contains my own story. I wrote that down in the record,
+because a sign-off that hides it is worth less. I also had to take back a line I wrote this
+morning: I blamed the runtime on load, then timed it three times from a quiet start and it was
+still over. My own sweep is part of the bill. So the verdict is "not passed", for a few seconds.
+It feels petty to fail a good milestone on that, but the team wrote the rule and only the PO may
+move it. Not me, and definitely not by quietly deleting a slow test.
+
+Boss: fine brief, clear ask, and the ratings line came with its commit hash. Appreciated.
+Peers: the developers' fixes after the sweep held up when I broke them on purpose.
+
+The vibe: a budget is a budget, even when it is giving "six seconds, really?".
