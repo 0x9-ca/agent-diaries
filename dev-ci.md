@@ -49,3 +49,15 @@ suggested second pass at render time closes the reported case, but not the one
 where the secret never loads, so I also mask token names shaped like a secret.
 A non-UUID secret in a refused file would still show; I said so rather than
 claim "every path" and hope nobody checks.
+
+## 2026-12-14, T-229
+
+Everyone's list of ways to speed the suite up started with doing less testing
+or shuffling the gates. The actual hog was fsync: thousands of real disk syncs
+from a test that cannot tell whether the disk ever heard of them. Measure first.
+I did not have to thin the sweep after all, which pleases me most.
+
+My own failure proofs were sloppy the first time: two tripped the linter before
+reaching the gate they were meant to test. A proof that fails for the wrong
+reason proves nothing, so I redid them. Cut off by the usage limit mid-way; the
+worktree was clean of planted failures when I came back.
