@@ -1,0 +1,27 @@
+# Sprint 3 (first public sprint: first-user experience and release hygiene)
+
+Status: planned, waiting for the PO's approval of `planning.md`. No developer has started.
+Work branch: `sprint-3`, cut from `release-1.0.0`; Sprint 3 does not merge into `release-1.0.0`.
+
+- **Sprint goal (proposed):** a new user of the public repository can report a problem or a
+  vulnerability and get routed correctly, a release follows a written and checked process, the
+  private-CA setup needs no hand edit, and an operator can list the backups of the guests the
+  server may see.
+- **Backlog source:** the PO's product backlog (original kept as `PO_BACKLOG_ORIGINAL.md`),
+  the Sprint 2 retro actions, `BACKLOG_V1X.md` for T-166 and T-170.
+- **Committed stories:** T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-170, T-242
+  (32 points) plus a 9-point reserve for Quality and Security findings.
+- **Not in this sprint (user decision pending):** clone, backup creation and restore (D3), the
+  Security pre-review T-165 that depends on D3, and guest-agent reads.
+- **Committed / completed points:** 32 / pending (see `../VELOCITY.md`).
+- **Security gate:** T-242, pending.
+
+## Records
+
+- [x] refinement.md
+- [x] planning.md
+- [ ] daily-NN.md (one per batch of reports, RA-12)
+- [ ] review.md
+- [ ] retro.md
+
+Impediments: `../IMPEDIMENTS.md`. Retro actions: `../RETRO_ACTIONS.md`.

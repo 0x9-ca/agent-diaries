@@ -1,0 +1,102 @@
+# Sprint 3 planning
+
+Date: 2026-12-14 | PO: manager (mgr-dev) | SM: scrum | Work branch: `sprint-3` (from `release-1.0.0`)
+Source: the PO's backlog, the manager's scope and order, `refinement.md`. Commitment and order
+are the PO's; the waves are the SM's proposal. Status: **proposed, waiting for approval**.
+
+**Sprint goal (proposed):** a new user of the public repository can report a problem or a
+vulnerability and be routed correctly; a release follows a written, checked process; a private CA
+needs no hand edit; and an operator can list the backups of the guests the server may see.
+
+## Committed stories (in the PO's order)
+
+| Rank | Story | Pts | Owner (role) | QA | Security gate | Ready? |
+|------|-------|-----|--------------|----|---------------|--------|
+| 1 | T-236 Community health files | 3 | docs | link and content scan | review of text | after D4 |
+| 2 | T-237 Security policy flow | 2 | docs + sec | mock advisory | Security owns the text | yes |
+| 3 | T-238 Release hygiene | 3 | docs + dev | dry run on `dist/` | sign the text | yes; verification part needs the tag |
+| 4 | T-228 Private CA in `token import` | 2 | dev | mutants in the story | yes, before merge (trust path) | yes |
+| 5 | T-239 Hygiene bundle (T-230, T-231, T-232) | 4 | dev | mutants in the story | batch review | yes |
+| 6 | T-241 `--help` lists the subcommands | 1 | dev | test in the story | batch review | yes |
+| 7 | T-233 Test harness debt | 3 | qa | QA Lead audit | none | yes |
+| 8 | T-166 Fix or explain F-2 | 3 | dev + qa | lab | pre-read of V-8 | yes; lab needed |
+| 9 | T-170 `pve_list_backups` | 8 | dev (5), qa + docs + live (3) | forged-volid corpus, live | yes, before merge; goldens | after T-166 and G-1 |
+| 10 | T-242 Security review and gate | 3 | sec | - | is the gate | yes |
+
+Committed points: **32** | Reserve for Quality and Security findings: **9** | Total: 41 |
+Velocity: 44, 46 (average 45). The 32 are about 71 % of the average, so a sprint that gains
+unplanned fix work, as Sprints 1 and 2 both did, still fits.
+
+Not in the sprint: T-165 (needs D3), T-240 (1 point, the README "if something goes wrong"
+section and weekly triage; the brief did not list it, see decision 4), clone, backup creation,
+restore, guest-agent reads.
+
+## Waves
+
+WIP limit 5 agents; aim for 2 to 3 developers. A developer story counts as closed only after its
+Security review. One developer takes the CLI chain (T-228, T-239, T-241) so the parser and
+`doctor` files do not collide; a second takes T-166 then T-170.
+
+| Wave | Stories | Agents | Start condition |
+|------|---------|--------|-----------------|
+| 0 | T-236, then T-237 (writer); T-228 (dev A); T-166 (dev B, with lab-ops); T-233 (QA) | writer, 2 dev, qa, sec | PO approves this plan; D4 for T-236; nodes up and V-8 started by Security |
+| 1 | T-239 then T-241 (dev A); T-170 starts when T-166 answers (dev B); T-238 policy part (writer) | writer, 2 dev, qa, sec | T-228 merged; T-166 reported; D5 for T-238 |
+| 2 | T-170 QA, docs and live run (both nodes); T-238 verification when the artifacts exist; T-233 close | qa, writer, lab-ops, sec | T-170 merged on `sprint-3`; a real backup on each node |
+| 3 | T-242 gate; rest of the reserve | sec | stories merged or descoped |
+
+Critical path (SM): T-166, T-170 dev, T-170 QA and live, T-242 (3 + 5 + 3 + 3 = 14 points). The
+docs chain (T-236, T-237, T-238) is the largest block of effort for one writer (8 points) and can
+run beside it.
+
+Golden order: only T-170 may change a golden (registry, surface, output model), with Security,
+and the sha256 is checked after the merge (RA-03). Every other story changes CLI, docs or tests.
+
+## Descope order (proposed)
+
+T-241, then T-239 (T-232 and T-231 first, T-230 last), then T-233 (keep the stuck-test traceback
+and the `select()` removal, drop the rest), then T-238's verification part (carries over). If T-166
+shows F-2 cannot be fixed inside the privilege model, **T-170 is dropped the same day** (8 points
+come off), the PO is told, and the freed points stay in the reserve. Never descoped: T-236, T-237,
+T-238 policy part, T-228, T-242.
+
+## Risks
+
+- **Nothing reaches users until a merge to `main`** (G-2): issue forms, the PR template,
+  `CODEOWNERS` and `SECURITY.md` apply only on the default branch.
+- T-170 is the largest estimate (8) and rests on an unanswered fact (V-8). If the answer is "no" the
+  sprint loses its only feature and is mostly process work; that is acceptable, but it should be
+  said to the user now.
+- The 1.0.0 tag and the `pypi` reviewer (D2) are outside the sprint. T-238's verification cannot
+  finish without them.
+- Lab nodes cost money and can be lost; results are written per block (RA-19).
+- Security review capacity: one stream for ten stories; T-242 has 3 points (SM: light, as in
+  Sprint 2). Batch the small reviews.
+- Usage-limit pauses (IMP-003): commit small and early (RA-13).
+- Estimates are the PO's, not the team's; T-241 and T-170 have not been looked at by a developer.
+
+Open impediments carried in: IMP-003. IMP-004 is now a target (D-31), not a gate.
+
+## Decisions needed
+
+**PO (manager):**
+1. Approve the story set, order, waves and descope order above.
+2. G-1: fold the list-backups registry and golden step into T-170 (recommended).
+3. G-3: accept T-242 (3 points) as part of the 32.
+4. T-240: add it (1 point, total 33) or leave it out. Recommended: add it, since it closes the loop
+   between T-236 and the backlog.
+5. G-5: G0-2 (PyPI name) first, or 3 points from the reserve.
+6. G-8: lab nodes kept up for T-166 and T-170, with lab-ops creating one backup by hand per node.
+7. Rule on T-233 and D-31 (G-6): a figure over 180 s is reported, not a gate.
+
+**User:**
+1. D4 (contribution policy) and D5 (support and versioning promise), before T-236 and T-238 text is
+   final; the PO's recommendations are in the backlog.
+2. G-2: may the docs-only community files and `SECURITY.md` reach `main` ahead of the rest of the
+   sprint, so users see them now?
+3. D2 (required reviewer on `pypi`, secret scanning with push protection, Dependabot alerts) and D1
+   before the tag; T-238's verification waits for the result.
+4. D3 and D3b stay open; this sprint does not depend on them. T-165 and everything after it wait.
+
+## Retro actions taken into this sprint
+
+See the table in `refinement.md`.
