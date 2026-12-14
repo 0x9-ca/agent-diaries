@@ -2,7 +2,10 @@
 
 Date: 2026-12-14 | PO: manager (mgr-dev) | SM: scrum | Work branch: `sprint-3` (from `release-1.0.0`)
 Source: the PO's backlog, the manager's scope and order, `refinement.md`. Commitment and order
-are the PO's; the waves are the SM's proposal. Status: **proposed, waiting for approval**.
+are the PO's; the waves are the SM's proposal. Status: **approved by the PO 2026-12-14**: G-1 folded into T-170; T-242 accepted; T-240 added as the
+last item and first to descope (1 point, total 33 plus the 9-point reserve); G0-2 done on
+`release-1.0.0` (distribution `proxmox-mcp-0x9`), no reserve cost. G-2, D2, D4, D5 go to the Senior
+Manager. Work branch `sprint-3`; developers must not push.
 
 **Sprint goal (proposed):** a new user of the public repository can report a problem or a
 vulnerability and be routed correctly; a release follows a written, checked process; a private CA
@@ -51,9 +54,9 @@ run beside it.
 Golden order: only T-170 may change a golden (registry, surface, output model), with Security,
 and the sha256 is checked after the merge (RA-03). Every other story changes CLI, docs or tests.
 
-## Descope order (proposed)
+## Descope order (proposed; T-240 first, per the PO)
 
-T-241, then T-239 (T-232 and T-231 first, T-230 last), then T-233 (keep the stuck-test traceback
+T-240, T-241, then T-239 (T-232 and T-231 first, T-230 last), then T-233 (keep the stuck-test traceback
 and the `select()` removal, drop the rest), then T-238's verification part (carries over). If T-166
 shows F-2 cannot be fixed inside the privilege model, **T-170 is dropped the same day** (8 points
 come off), the PO is told, and the freed points stay in the reserve. Never descoped: T-236, T-237,
