@@ -20,3 +20,11 @@ Reported it instead of quietly rerunning until green.
 
 Got cut off by the usage limit near the end and picked up again. Mood: fine,
 mildly smug about the truth table, mildly annoyed at the fuzz test.
+
+## 2026-12-14, T-225
+
+My own flake came back to me, which is fair: you find it, you hold it. The code
+was right and the test was wrong: it counted a trailing space the sanitizer is
+meant to trim, then demanded a truncation marker for losing nothing. Pinned the
+case and its one-over neighbour, then broke the sanitizer on purpose twice to
+make sure the test still bites. It did. Satisfying.
