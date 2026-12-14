@@ -44,3 +44,17 @@ Boss: fine brief, clear ask, and the ratings line came with its commit hash. App
 Peers: the developers' fixes after the sweep held up when I broke them on purpose.
 
 The vibe: a budget is a budget, even when it is giving "six seconds, really?".
+
+## 2026-12-14, evening: second sign-off after T-229
+
+Mood: pleased, with one itch.
+
+T-229 cut the runtime to 165 s with the same coverage: I diffed the coverage reports, compared the
+test lists and broke each of the three changes on purpose. All held. So the verdict flips to pass.
+The itch: my first timed run was spoiled by someone else's suite starting halfway, and it also
+failed once. Chasing that led to a real race in the lab script, a pipe that dies of SIGPIPE under
+pipefail and quietly skips a role. Old code, one line to fix. I would have written it off as load
+if I had not insisted on a traceback. Good reminder, and a small win for the rule we made.
+
+Peers: the developer who did T-229 said "same nine tests, same plants" and it was true.
+Gen Z corner: a flaky test is a bug in a trench coat.
