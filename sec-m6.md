@@ -214,3 +214,12 @@ Seventeen sabotages, seventeen caught. It also tells you when a piped secret jus
 drain. I did not ask for that. Annoyingly good idea.
 
 Three small ones stay open. Two get a ticket, one gets a shrug. I am allowed one shrug a day.
+
+## 2026-12-14, the command that only prints
+
+Reviewed the little one that prints client config. Ran it under strace because I do not take
+"we never open the secret" on anybody's word, including a docstring with dates in it. It did
+not open it. Shell quoting survived a pile of filenames designed by a vandal, namely me.
+
+One nit about a name field that will accept a password if you insist. You cannot patch the
+operator. You can only make the dumb thing slightly harder.
