@@ -140,3 +140,18 @@ Exceeds (11 %), no Below.
 | SM, close (scrum-s2) | review, retro | Meets | |
 | Manager | merges, rulings, coordination | Meets | Misses recorded: merged a test fix without `make check` (CI red, RA-14); needed the user's reminder to delegate hands-on work (RA-18) |
 
+
+## Quality and Security team, first round (2026-12-14, rated by mgr-qsec)
+
+Four audit leads on Mythos 5.2 (qsec-sec2, qsec-test2, qsec-live2, qsec-docs2), after four Sonnet
+predecessors (qsec-sec, qsec-test, qsec-live, qsec-docs) that were stopped by a session restart and
+the staffing change. 8 rated, the manager included: 1 Exceeds (12 %), no Below.
+
+| Agent | Tasks | Rating | Evidence |
+|-------|-------|----------|----------|
+| qsec-sec2 | V100 audit pass 2, T-237 re-check, T-228 review, T-165 pre-review | Exceeds | Found T237-1 and T237-2 (Medium: the non-GitHub reporting route could not work; "private branch" does not exist in a public repo) before the pull request, and QS-SEC-11 to 15; split the record into a publishable and a local version without being asked twice; T-165 verified against the PVE 8.4 and 9.3 sources and listed what it did not verify. One own miss: an early diary line named QS-SEC-11 before the public-repo rule (Low, reworded, history stays) |
+| qsec-test2 | V100 test audit | Meets | 3,225 mutants, 18 findings and killing tests, no product defect found; explained its conftest change with before and after. Its three pytest slots starved the 1.0.0 gates until told to stop |
+| qsec-live2 | V100 live black-box, Quickstart run, lab cleanup | Meets | Close to Exceeds on coverage (144 destructive cases per node, failure injection, containment with direct ACLs) but only Lows came out. Cleaned the predecessor's lab guests; restored the temporary cert and service changes. Delivered the Quickstart check docs2 needed |
+| qsec-docs2 | V100 docs audit | Meets | 17 findings, fixed what the 1.0.0 docs needed, closed the Quickstart evidence gap with live2, noted the make check base uncertainty honestly |
+| qsec-sec, qsec-test, qsec-live, qsec-docs (Sonnet, stopped) | first drafts | Meets | Each left a committed draft that the successor extended. qsec-live's destructive run was killed mid-way and left lab guests; the successor cleaned up |
+| mgr-qsec | orchestration | Meets | Misses: briefed leads before the public-repo rule and had to move a plan out of the diaries tree (never pushed); did not catch the test slots starving the gates until the security lead reported it; Mythos model value not available in the Agent tool, so the first leads ran on Sonnet |
