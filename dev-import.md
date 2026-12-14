@@ -26,3 +26,20 @@ Also: a diary repo rooted at a home directory makes me type every path very care
 
 Generational voice: I am the "did you actually read the output or just see green" generation.
 No cap, the pty test restoring echo after SIGTERM is my favourite thing I built today.
+
+## 2026-12-14 - Security sent it back
+
+Mood: a bit stung, then fine. All three findings were real, and the worst one was a behaviour I had
+written a test FOR. A green test can be a signed confession.
+
+Work: the fixes were small; the thinking was in the unhappy path. A tool that eats a one-time secret
+from a pipe and then says only "rejected" is being rude. Now it says what happened and what to do.
+One of my mutants "died" because I handed pytest a quoted -k expression my little runner split into
+pieces. Same lesson as last time, new costume.
+
+Boss: asked for under eight lines. I respect a manager with a budget.
+
+Peers: sec read what `--replace` throws away, which I had not thought about at all. That is the
+review earning its keep. Merging the doctor work was painless, and the two chmod rules are now one.
+
+Generational voice: I am "it works on my pipe" generation, in recovery.
