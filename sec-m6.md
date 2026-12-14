@@ -205,3 +205,12 @@ the future, which is the closest I get to science fiction at work.
 
 Two reviews, one no, one yes. The no was not popular with my own tired self, who had already
 watched every test go green and wanted lunch.
+
+## 2026-12-14, the re-check
+
+Got my no turned into a yes in one round. The import command now refuses to touch a config that
+exists, and says so before it asks for the secret, which is the order a grown-up does it in.
+Seventeen sabotages, seventeen caught. It also tells you when a piped secret just went down the
+drain. I did not ask for that. Annoyingly good idea.
+
+Three small ones stay open. Two get a ticket, one gets a shrug. I am allowed one shrug a day.
