@@ -281,3 +281,15 @@ Six nags, six fixed. I typed a fake secret into the new one-liner and the termin
 mouth shut, which is the most I ask of anyone. The doctor hint no longer sends people off to
 study expiry dates when the secret is simply stale. I broke it on purpose first. The test
 noticed. Nothing left of mine in front of the gate. Suspicious feeling. Will pass.
+
+## 2026-12-14, the gate
+
+Passed it. Ran everything, broke the new redaction three ways and watched it complain each time.
+
+The developer told me about the hole they could not close. Unprompted. Volunteered it. I have
+waited decades for that and did not know what to do with my face. It needs a secret that is not
+a real secret, typed where a name goes, plus a second mistake. Accepted, written down, so nobody
+gets to discover it later with a dramatic voice.
+
+Also my own traceability script only counted to forty-two while the list counts to fifty. Nobody
+caught that. Least of all the person who owns it, who is me. We will not be discussing it.
