@@ -25,7 +25,9 @@ needs no hand edit; and an operator can list the backups of the guests the serve
 | 6b | T-165 Security pre-review of M7 (clone, backup, restore; Security side, docs only) | 5 | sec | - | is a review | yes; user said D3 yes |
 | 7 | T-233 Test harness debt | 3 | qa | QA Lead audit | none | yes |
 | 8 | T-166 Explain F-2 (re-scoped: docs and a test asserting the limit) | 3 | dev + qa | lab | V-8 answered | yes |
-| 9 | T-170 `pve_list_backups` | 8 | dev (5), qa + docs + live (3) | forged-volid corpus, live | yes, before merge; goldens | **ON HOLD**, not dropped; waits for a decision on a privileged role |
+| 9a | T-170a Backup policy first: `backup_tools` file-only switch (default off), privcheck tables, SR-35 and SR-37 text, `allowed_storages` mandatory when on, tests | 3 | dev (dev-B, after T-166) + sec | mutants per table row | yes, before merge | yes; T-165 passed |
+| 9b | T-170b `pve_list_backups` tool: registry and goldens (storage content pinned to backups, no new endpoint), strict volume-id pattern, owner VMID through `allowed_vmids` and pool check, `notes` untrusted | 5 | dev | forged-volid corpus | yes, before merge; goldens | after T-170a; **stretch** |
+| 9c | T-170c Docs (what the privilege pair allows), QA corpus, live check on PVE 8 and 9 with a real backup and the three path-split roles | 4 | qa + docs + lab-ops | live | review | after T-170b; **stretch** |
 | 10 | T-242 Security review and gate | 3 | sec | - | is the gate | yes |
 
 Committed points: **41** (33 active, 8 on hold) | Reserve for Quality and Security findings: **9** | Total: 50, or 42 while T-170 is on hold |
@@ -74,6 +76,31 @@ when the pre-review reports. The sprint goal's "list backups" clause stays suspe
 QS-SEC-11, QS-SEC-12, QS-LIVE-2 and QS-LIVE-1 are queued as fix stories after the docs stories. They
 get IDs and points when their text arrives; they come out of the 8 points of headroom and the
 reserve, and the PO places them. Their plans are local-only, so records here stay generic.
+
+### Re-plan of T-170 after the T-165 pre-review (2026-12-14)
+
+T-165 passed with eight conditions: a file-only `backup_tools` switch (default off); privcheck tables
+and SR-35 and SR-37 text first, with tests; `allowed_storages` mandatory when on; no new endpoint
+(storage content pinned to backups); a strict volume-id pattern, owner VMID through `allowed_vmids`
+and the pool check, `notes` untrusted; docs say what the privilege pair allows; a live check on PVE 8
+and 9 with a real backup; Security reviews the implementation. Three optional path-split roles
+(MCPBackupStorage, MCPGuestBackup, MCPGuestClone). Clone is `destructive` tier, create-backup is
+`lifecycle`; both are next sprint.
+
+The conditions make T-170 larger: 3 + 5 + 4 = **12 points** (was 8; the SM's estimate, not the
+team's). Capacity:
+
+| Option | Committed now | With reserve (9) | Against 45 |
+|--------|---------------|------------------|------------|
+| A (recommended): T-170a only in Sprint 3; T-170b and T-170c to Sprint 4 | 33 + 3 = 36 | 45 | at the average, no headroom |
+| B: all of T-170 | 33 + 12 = 45 | 54 | 9 over; needs T-240, T-241, T-239 and T-233 (11) descoped |
+| C: T-170a, and T-170b and c as a stretch that starts only when T-170a is merged and the reserve is not being used | 36 | 45 | stretch goes in only by PO decision |
+
+SM recommendation: A or C. T-170a has value on its own (the privilege model for Sprint 4's clone and
+create-backup rests on it), keeps Security's text first, and Sprints 1 and 2 both spent their slack on
+unplanned fixes. Under A the goal's "list backups" clause moves to Sprint 4. Dev capacity: dev-A is on
+the T-228, T-243, T-239, T-241 chain (10 points); dev-B takes T-166 then T-170a; T-170b would need
+dev-B again or a third developer. The PO decides.
 
 ## Waves
 
