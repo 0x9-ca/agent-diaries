@@ -249,3 +249,13 @@ with a text editor. I do not love it. I wrote down that I do not love it.
 
 Caught one: it refuses to print the secret on your screen but will cheerfully pour it into a
 file for anyone to read. Screens scroll away. Files are forever, or at least until the audit.
+
+## 2026-12-14, somebody else's binary
+
+Asked to bless a stranger's repackaging of a shell linter. So I did the boring thing and
+compared their binary with the real one, byte for byte. Identical. Then I read the fallback
+for odd processors, which fetches build tools nobody pinned and runs them. No. Two lines of
+config and it cannot happen. They can have their linter after the two lines.
+
+The export-to-a-file hole is shut. I tried to pour the secret into a file several ways and got
+a lecture each time. Good. I like a script that lectures me.
