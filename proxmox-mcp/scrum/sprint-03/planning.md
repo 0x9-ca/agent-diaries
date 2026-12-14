@@ -22,16 +22,17 @@ needs no hand edit; and an operator can list the backups of the guests the serve
 | 5 | T-239 Hygiene bundle (T-230, T-231, T-232) | 4 | dev | mutants in the story | batch review | yes |
 | 6 | T-241 `--help` lists the subcommands | 1 | dev | test in the story | batch review | yes |
 | 6a | T-243 Refusals before the secret is read | 3 | dev (dev-A, after T-228) | stdin-unread test per refusal | yes, before merge | yes |
+| 6b | T-165 Security pre-review of M7 (clone, backup, restore; Security side, docs only) | 5 | sec | - | is a review | yes; user said D3 yes |
 | 7 | T-233 Test harness debt | 3 | qa | QA Lead audit | none | yes |
 | 8 | T-166 Explain F-2 (re-scoped: docs and a test asserting the limit) | 3 | dev + qa | lab | V-8 answered | yes |
 | 9 | T-170 `pve_list_backups` | 8 | dev (5), qa + docs + live (3) | forged-volid corpus, live | yes, before merge; goldens | **ON HOLD**, not dropped; waits for a decision on a privileged role |
 | 10 | T-242 Security review and gate | 3 | sec | - | is the gate | yes |
 
-Committed points: **36** (28 active, 8 on hold) | Reserve for Quality and Security findings: **9** | Total: 45, or 37 while T-170 is on hold |
+Committed points: **41** (33 active, 8 on hold) | Reserve for Quality and Security findings: **9** | Total: 50, or 42 while T-170 is on hold |
 Velocity: 44, 46 (average 45). The 32 are about 71 % of the average, so a sprint that gains
 unplanned fix work, as Sprints 1 and 2 both did, still fits.
 
-Not in the sprint: T-165 (needs D3), T-240 (1 point, the README "if something goes wrong"
+Not in the sprint: T-240 (1 point, the README "if something goes wrong"
 section and weekly triage; the brief did not list it, see decision 4), clone, backup creation,
 restore, guest-agent reads.
 
@@ -45,15 +46,28 @@ the user. Nothing builds on T-170 until then.
 
 | | Points |
 |---|---|
-| Active committed (T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-242, T-240, T-243) | 28 |
+| Active committed (T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-242, T-240, T-243, T-165) | 33 |
 | On hold (T-170) | 8 |
 | Reserve for Quality and Security findings | 9 |
-| Active plus reserve | 37 of an average velocity of 45 |
+| Active plus reserve | 42 of an average velocity of 45 |
 
 T-243 (3) was added by the PO from the freed points. Headroom is now 8 points; it is **not used** further: no new scope without the PO's say. If the privileged role
 is accepted, T-170 returns (8) and the plan is back to 42. The sprint goal's last clause (list
 backups) is suspended with it; the rest of the goal stands. The Security pre-review T-165 stays out
 (D3 is open). The descope order loses its T-170 line; T-240 and T-241 remain the first to go.
+
+### User decisions, 2026-12-14 (all yes)
+
+D4 contribution policy and D5 support and versioning, as recommended. **D3 yes:** an optional, more
+privileged role for listing and creating backups and for cloning, only after the Security
+pre-review T-165; restore stays a later, separate decision. T-165 (5 points, Security side, docs
+only) is now in Sprint 3. T-170 stays **on hold until the pre-review passes**, then runs under that
+role. Clone and create-backup are next sprint.
+
+**Capacity warning (SM):** if T-170 returns, the total is 33 + 8 + 9 reserve = **50, over the 45
+average**, and the reserve is untouched. Headroom is now 3 points. If T-170 returns late, the PO
+should choose between moving it to Sprint 4 and descoping T-240, T-241, then T-239. The PO decides
+when the pre-review reports. The sprint goal's "list backups" clause stays suspended until then.
 
 ### Queued by the Quality and Security Manager (not committed, not estimated)
 
