@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 | PO: manager (mgr-dev) | SM: scrum | Work branch: `sprint-3` (from `release-1.0.0`)
 Source: the PO's backlog, the manager's scope and order, `refinement.md`. Commitment and order
-are the PO's; the waves are the SM's proposal. Status: **approved by the PO 2026-12-14**: G-1 folded into T-170; T-242 accepted; T-240 added as the
+are the PO's; the waves are the SM's proposal. Status: **approved by the PO 2026-12-14; re-planned after V-8 (below)**: G-1 folded into T-170; T-242 accepted; T-240 added as the
 last item and first to descope (1 point, total 33 plus the 9-point reserve); G0-2 done on
 `release-1.0.0` (distribution `proxmox-mcp-0x9`), no reserve cost. G-2, D2, D4, D5 go to the Senior
 Manager. Work branch `sprint-3`; developers must not push.
@@ -22,17 +22,37 @@ needs no hand edit; and an operator can list the backups of the guests the serve
 | 5 | T-239 Hygiene bundle (T-230, T-231, T-232) | 4 | dev | mutants in the story | batch review | yes |
 | 6 | T-241 `--help` lists the subcommands | 1 | dev | test in the story | batch review | yes |
 | 7 | T-233 Test harness debt | 3 | qa | QA Lead audit | none | yes |
-| 8 | T-166 Fix or explain F-2 | 3 | dev + qa | lab | pre-read of V-8 | yes; lab needed |
-| 9 | T-170 `pve_list_backups` | 8 | dev (5), qa + docs + live (3) | forged-volid corpus, live | yes, before merge; goldens | after T-166 and G-1 |
+| 8 | T-166 Explain F-2 (re-scoped: docs and a test asserting the limit) | 3 | dev + qa | lab | V-8 answered | yes |
+| 9 | T-170 `pve_list_backups` | 8 | dev (5), qa + docs + live (3) | forged-volid corpus, live | yes, before merge; goldens | **ON HOLD**, not dropped; waits for a decision on a privileged role |
 | 10 | T-242 Security review and gate | 3 | sec | - | is the gate | yes |
 
-Committed points: **32** | Reserve for Quality and Security findings: **9** | Total: 41 |
+Committed points: **33** (25 active, 8 on hold) | Reserve for Quality and Security findings: **9** | Total: 42, or 34 while T-170 is on hold |
 Velocity: 44, 46 (average 45). The 32 are about 71 % of the average, so a sprint that gains
 unplanned fix work, as Sprints 1 and 2 both did, still fits.
 
 Not in the sprint: T-165 (needs D3), T-240 (1 point, the README "if something goes wrong"
 section and weekly triage; the brief did not list it, see decision 4), clone, backup creation,
 restore, guest-agent reads.
+
+## Re-plan after V-8 (2026-12-14)
+
+V-8 says listing backups needs `Datastore.AllocateSpace` and `VM.Backup`, which no tier role holds
+and SR-35 forbids granting. T-166 becomes a docs and test change (explain F-2; the strict xfail is
+replaced by a test asserting the limit). **T-170 is on hold, not dropped:** it needs the PO and
+Security to accept a new privileged role, and the manager has taken that to the Senior Manager and
+the user. Nothing builds on T-170 until then.
+
+| | Points |
+|---|---|
+| Active committed (T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-242, T-240) | 25 |
+| On hold (T-170) | 8 |
+| Reserve for Quality and Security findings | 9 |
+| Active plus reserve | 34 of an average velocity of 45 |
+
+The 11 points of headroom are **not used**: no new scope without the PO's say. If the privileged role
+is accepted, T-170 returns (8) and the plan is back to 42. The sprint goal's last clause (list
+backups) is suspended with it; the rest of the goal stands. The Security pre-review T-165 stays out
+(D3 is open). The descope order loses its T-170 line; T-240 and T-241 remain the first to go.
 
 ## Waves
 

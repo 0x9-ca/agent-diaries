@@ -11,6 +11,8 @@ Work branch: `sprint-3`, cut from `release-1.0.0`; Sprint 3 does not merge into 
   the Sprint 2 retro actions, `BACKLOG_V1X.md` for T-166 and T-170.
 - **Committed stories:** T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-170, T-242
   plus T-240 (33 points) plus a 9-point reserve for Quality and Security findings.
+- **On hold:** T-170 `pve_list_backups` (8 points) after V-8: listing backups needs privileges no role may
+  hold (SR-35). T-166 is now docs and a test.
 - **Not in this sprint (user decision pending):** clone, backup creation and restore (D3), the
   Security pre-review T-165 that depends on D3, and guest-agent reads.
 - **Committed / completed points:** 33 / pending (see `../VELOCITY.md`).

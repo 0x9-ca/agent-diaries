@@ -61,7 +61,7 @@ a velocity of 44 and 46 (average 45).
 
 | ID | Behaviour | Blocks | Who |
 |----|-----------|--------|-----|
-| V-8 | Why the storage content listing is empty for the documented read role on 9.x, and whether PVE 8 differs; which privilege and ACL path lists backup volumes | T-166, T-170 | Security reads upstream source; lab confirms |
+| V-8 | Why the storage content listing is empty for the documented read role on 9.x, and whether PVE 8 differs; which privilege and ACL path lists backup volumes | T-166, T-170 | Security reads upstream source; lab confirms. **Answered 2026-12-14 (dev-B, read-only on both lab nodes' PVE source):** listing backups needs `Datastore.AllocateSpace` on the storage and `VM.Backup` on each guest. No read, lifecycle or destructive role holds them and SR-35 forbids granting them. F-2 is not a server bug |
 | V-9 | The shape of a backup volume id and of the `vmid`, `ctime`, `format`, `protected`, `verification` and `notes` fields on PVE 8 and 9 | T-170 | lab, from a real backup |
 | V-10 | Whether a PBS-backed storage lists in the same way (SM; out of scope to support, in scope to refuse or state) | T-170 | Security, from source |
 
