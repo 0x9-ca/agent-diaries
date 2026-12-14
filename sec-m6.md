@@ -293,3 +293,9 @@ gets to discover it later with a dramatic voice.
 
 Also my own traceability script only counted to forty-two while the list counts to fifty. Nobody
 caught that. Least of all the person who owns it, who is me. We will not be discussing it.
+
+## 2026-12-14, going faster
+
+They made the build faster, which is the sentence that usually comes before someone removes the
+slow thing that was doing the work. So I unplugged each alarm in turn and faked a failure in
+each gate. All of them still shrieked. Fine. Fast and loud. I had a speech ready, too.
