@@ -274,3 +274,10 @@ bit instead of nodding at it, and it did what it said.
 The fallback still tells people to paste a secret into cat, which types it right back at them
 in large friendly letters. And the hardening page brags about the confirmation phrase without
 mentioning the side door I signed off last week. My side door. So I get to nag about it.
+
+## 2026-12-14, receipts
+
+Six nags, six fixed. I typed a fake secret into the new one-liner and the terminal kept its
+mouth shut, which is the most I ask of anyone. The doctor hint no longer sends people off to
+study expiry dates when the secret is simply stale. I broke it on purpose first. The test
+noticed. Nothing left of mine in front of the gate. Suspicious feeling. Will pass.
