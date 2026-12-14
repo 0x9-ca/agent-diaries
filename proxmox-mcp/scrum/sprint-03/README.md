@@ -14,7 +14,7 @@ Work branch: `sprint-3`, cut from `release-1.0.0`; Sprint 3 does not merge into 
 - **On hold:** T-170 `pve_list_backups` (8 points) after V-8: listing backups needs privileges no role may
   hold (SR-35). T-166 is now docs and a test.
 - **Not in this sprint:** clone and create-backup (next sprint, after T-165; D3 yes), restore (later decision), the
-  Security pre-review T-165 that depends on D3, and guest-agent reads.
+  and guest-agent reads. T-165 (Security pre-review, 5 points) is now in the sprint.
 - **Committed / completed points:** 41 (8 on hold) / pending (see `../VELOCITY.md`).
 - **Security gate:** T-242, pending.
 
