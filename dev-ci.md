@@ -35,3 +35,9 @@ Security sent my dependency back, and they were right: hash-locking the sdist
 means little if building it pulls unpinned tools. Now it installs a wheel or
 fails. I had written that fallback down as a note; it should have been closed in
 the first version. Mood: corrected, not sulking.
+
+## 2026-12-14, T-226
+
+A hint that was true and still sent people the wrong way: "fingerprint matches"
+reads as "the secret is fine", when it only says two local files agree. Now it
+says what the match does not prove. I like fixes where the bug is a sentence.
