@@ -265,3 +265,12 @@ a lecture each time. Good. I like a script that lectures me.
 They put the two lines in. I checked it on eight imaginary computers. Two of them now refuse to
 set up at all, which is what "fail closed" looks like when it happens to you and not to a slide.
 Approved. The linter may lint.
+
+## 2026-12-14, reading the brochure
+
+Docs review. Mostly honest, which in a setup guide is nearly suspicious. I even ran the systemd
+bit instead of nodding at it, and it did what it said.
+
+The fallback still tells people to paste a secret into cat, which types it right back at them
+in large friendly letters. And the hardening page brags about the confirmation phrase without
+mentioning the side door I signed off last week. My side door. So I get to nag about it.
