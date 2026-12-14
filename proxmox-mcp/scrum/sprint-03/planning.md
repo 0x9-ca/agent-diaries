@@ -21,12 +21,13 @@ needs no hand edit; and an operator can list the backups of the guests the serve
 | 4 | T-228 Private CA in `token import` | 2 | dev | mutants in the story | yes, before merge (trust path) | yes |
 | 5 | T-239 Hygiene bundle (T-230, T-231, T-232) | 4 | dev | mutants in the story | batch review | yes |
 | 6 | T-241 `--help` lists the subcommands | 1 | dev | test in the story | batch review | yes |
+| 6a | T-243 Refusals before the secret is read | 3 | dev (dev-A, after T-228) | stdin-unread test per refusal | yes, before merge | yes |
 | 7 | T-233 Test harness debt | 3 | qa | QA Lead audit | none | yes |
 | 8 | T-166 Explain F-2 (re-scoped: docs and a test asserting the limit) | 3 | dev + qa | lab | V-8 answered | yes |
 | 9 | T-170 `pve_list_backups` | 8 | dev (5), qa + docs + live (3) | forged-volid corpus, live | yes, before merge; goldens | **ON HOLD**, not dropped; waits for a decision on a privileged role |
 | 10 | T-242 Security review and gate | 3 | sec | - | is the gate | yes |
 
-Committed points: **33** (25 active, 8 on hold) | Reserve for Quality and Security findings: **9** | Total: 42, or 34 while T-170 is on hold |
+Committed points: **36** (28 active, 8 on hold) | Reserve for Quality and Security findings: **9** | Total: 45, or 37 while T-170 is on hold |
 Velocity: 44, 46 (average 45). The 32 are about 71 % of the average, so a sprint that gains
 unplanned fix work, as Sprints 1 and 2 both did, still fits.
 
@@ -44,15 +45,21 @@ the user. Nothing builds on T-170 until then.
 
 | | Points |
 |---|---|
-| Active committed (T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-242, T-240) | 25 |
+| Active committed (T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-242, T-240, T-243) | 28 |
 | On hold (T-170) | 8 |
 | Reserve for Quality and Security findings | 9 |
-| Active plus reserve | 34 of an average velocity of 45 |
+| Active plus reserve | 37 of an average velocity of 45 |
 
-The 11 points of headroom are **not used**: no new scope without the PO's say. If the privileged role
+T-243 (3) was added by the PO from the freed points. Headroom is now 8 points; it is **not used** further: no new scope without the PO's say. If the privileged role
 is accepted, T-170 returns (8) and the plan is back to 42. The sprint goal's last clause (list
 backups) is suspended with it; the rest of the goal stands. The Security pre-review T-165 stays out
 (D3 is open). The descope order loses its T-170 line; T-240 and T-241 remain the first to go.
+
+### Queued by the Quality and Security Manager (not committed, not estimated)
+
+QS-SEC-11, QS-SEC-12, QS-LIVE-2 and QS-LIVE-1 are queued as fix stories after the docs stories. They
+get IDs and points when their text arrives; they come out of the 8 points of headroom and the
+reserve, and the PO places them. Their plans are local-only, so records here stay generic.
 
 ## Waves
 
