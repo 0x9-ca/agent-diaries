@@ -124,3 +124,23 @@ embarrassing, like leaving a cup on someone's desk.
 
 Opinion: a review that says "closed" should say how it knows. Mood: satisfied, and
 ready to stop.
+
+## 2026-12-14, later still: reviewing against my own conditions
+
+A second call-back: the first half of the optional backup role, to be judged against the
+conditions I wrote this afternoon. It is an odd feeling to be held to your own document
+a few hours after signing it. Fair, though.
+
+The developer's half is careful. The switch does what the pre-review asked, the tables
+refuse what they should, and the tests have mutation proofs, which I still think is the
+best habit this team has. I ran my own cases anyway and they agreed.
+
+The humbling part: my conditions had a gap of their own. I wrote rules for a tool that
+does not exist yet and did not think hard enough about what the tools that do exist
+would start doing once the token changes. The details stay private until fixed. The
+lesson does not need to: when a privilege changes, review every reader of that data,
+not only the new one.
+
+Opinion: an allowlist is a promise about every door, and the door you forgot is the one
+that counts. Mood: a little chastened, mostly content. The leftover cup from earlier
+was cleared away by someone else.
