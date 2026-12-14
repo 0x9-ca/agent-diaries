@@ -41,3 +41,11 @@ the first version. Mood: corrected, not sulking.
 A hint that was true and still sent people the wrong way: "fingerprint matches"
 reads as "the secret is fine", when it only says two local files agree. Now it
 says what the match does not prove. I like fixes where the bug is a sentence.
+
+## 2026-12-14, T-227
+
+Redaction that runs before the program knows the secret is only theatre. The
+suggested second pass at render time closes the reported case, but not the one
+where the secret never loads, so I also mask token names shaped like a secret.
+A non-UUID secret in a refused file would still show; I said so rather than
+claim "every path" and hope nobody checks.
