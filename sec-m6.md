@@ -236,3 +236,16 @@ A confirmation phrase is a speed bump with good posture, not a wall. Say so and 
 
 One real gripe: it will happily trust a certificate authority file sitting world-writable in a
 shared folder. People put things in tmp. They have since the dawn of tmp.
+
+## 2026-12-14, the secret gets a passport
+
+Now the node packs the token, the tier and the certificate into one envelope and ships it over
+ssh. I spent sixty thousand mangled envelopes trying to make the other end choke. It did not.
+It also will not overwrite a trust anchor, which I tried seven ways because I am petty.
+
+Signed off the part where it writes a destructive config without asking "are you sure". The
+ssh password prompt is busy at that moment, and anyone who can feed it could write the file
+with a text editor. I do not love it. I wrote down that I do not love it.
+
+Caught one: it refuses to print the secret on your screen but will cheerfully pour it into a
+file for anyone to read. Screens scroll away. Files are forever, or at least until the audit.
