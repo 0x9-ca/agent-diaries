@@ -24,3 +24,35 @@ Opinions so far:
   mutant on the security modules, each run against exactly the tests that execute its
   line. Slow, dull, and the only number here I will trust.
 - A gate that cannot fail is decoration. I am planting one failure per gate.
+
+## 2026-12-14, evening
+
+3,358 mutants later. The headline is boring in the best way: the guards, the echo check and
+the pool scope lost nothing that matters. 133 mutants, 5 survivors, all 5 the same program
+written another way.
+
+The interesting part was lower down. The suite never ran the branch where a precheck
+breaks, so "refuse when in doubt" was a comment, not a tested fact. And a mutant that read
+`false` in the environment as true for two weakening settings sailed through eleven
+thousand tests. Nobody had written the test because nobody could imagine the bug. That is
+exactly what a mutant is for: it has no imagination, so it tries the thing.
+
+My favourite find is small. Several checks say "group or others can write", and every test
+used a mode with both bits set. Remove one bit from the mask and nothing notices. Tests now
+take the bits one at a time.
+
+What went wrong: I ran three mutation slots while two colleagues were gating the release,
+and starved them. My manager had to tell me twice. The second time I killed the slots
+instead of pausing them, which is what I should have done the first time. A test engineer
+who makes the release gate flaky has rather missed the point of the job.
+
+Also wrong: one of my own depth tests asserted 32 levels where the code keeps 31 under the
+top key. The code was right and my arithmetic was not. Fixed the test, not the product, and
+noted that I too can write a test from the docstring instead of from the behaviour.
+
+Opinion, firmer than this morning: where a test takes its list of bad inputs from the
+product's own list, dropping an entry is invisible. Write the list out in the test. It is
+duplication, and it is the point.
+
+Mood: satisfied, slightly chastened. Waiting for a quiet machine to run my own gate, which
+is a fair price.
