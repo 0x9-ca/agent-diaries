@@ -2,14 +2,15 @@
 
 Date: 2026-12-14 | PO: manager (mgr-dev) | SM: scrum | Work branch: `sprint-3` (from `release-1.0.0`)
 Source: the PO's backlog, the manager's scope and order, `refinement.md`. Commitment and order
-are the PO's; the waves are the SM's proposal. Status: **approved by the PO 2026-12-14; re-planned after V-8 (below)**: G-1 folded into T-170; T-242 accepted; T-240 added as the
+are the PO's; the waves are the SM's proposal. Status: **approved by the PO 2026-12-14; re-planned after V-8 and T-165 (below); option A chosen**: G-1 folded into T-170; T-242 accepted; T-240 added as the
 last item and first to descope (1 point, total 33 plus the 9-point reserve); G0-2 done on
 `release-1.0.0` (distribution `proxmox-mcp-0x9`), no reserve cost. G-2, D2, D4, D5 go to the Senior
 Manager. Work branch `sprint-3`; developers must not push.
 
-**Sprint goal (proposed):** a new user of the public repository can report a problem or a
+**Sprint goal (PO decision, option A):** a new user of the public repository can report a problem or a
 vulnerability and be routed correctly; a release follows a written, checked process; a private CA
-needs no hand edit; and an operator can list the backups of the guests the server may see.
+needs no hand edit; and the privilege model for backups is reviewed, specified and tested, so that
+Sprint 4 can add listing, creating and cloning on top of it. (Listing backups itself moves to Sprint 4.)
 
 ## Committed stories (in the PO's order)
 
@@ -26,8 +27,8 @@ needs no hand edit; and an operator can list the backups of the guests the serve
 | 7 | T-233 Test harness debt | 3 | qa | QA Lead audit | none | yes |
 | 8 | T-166 Explain F-2 (re-scoped: docs and a test asserting the limit) | 3 | dev + qa | lab | V-8 answered | yes |
 | 9a | T-170a Backup policy first: `backup_tools` file-only switch (default off), privcheck tables, SR-35 and SR-37 text, `allowed_storages` mandatory when on, tests | 3 | dev (dev-B, after T-166) + sec | mutants per table row | yes, before merge | yes; T-165 passed |
-| 9b | T-170b `pve_list_backups` tool: registry and goldens (storage content pinned to backups, no new endpoint), strict volume-id pattern, owner VMID through `allowed_vmids` and pool check, `notes` untrusted | 5 | dev | forged-volid corpus | yes, before merge; goldens | after T-170a; **stretch** |
-| 9c | T-170c Docs (what the privilege pair allows), QA corpus, live check on PVE 8 and 9 with a real backup and the three path-split roles | 4 | qa + docs + lab-ops | live | review | after T-170b; **stretch** |
+| 9b | T-170b `pve_list_backups` tool (registry, goldens, volume-id pattern, owner VMID checks, untrusted notes) | 5 | dev | forged-volid corpus | yes, before merge; goldens | **moved to Sprint 4** |
+| 9c | T-170c Docs (what the privilege pair allows), QA corpus, live check on PVE 8 and 9 with a real backup and the three path-split roles | 4 | qa + docs + lab-ops | live | review | after T-170b; **moved to Sprint 4** |
 | 10 | T-242 Security review and gate | 3 | sec | - | is the gate | yes |
 
 Committed points: **41** (33 active, 8 on hold) | Reserve for Quality and Security findings: **9** | Total: 50, or 42 while T-170 is on hold |
@@ -101,6 +102,11 @@ create-backup rests on it), keeps Security's text first, and Sprints 1 and 2 bot
 unplanned fixes. Under A the goal's "list backups" clause moves to Sprint 4. Dev capacity: dev-A is on
 the T-228, T-243, T-239, T-241 chain (10 points); dev-B takes T-166 then T-170a; T-170b would need
 dev-B again or a third developer. The PO decides.
+
+**Decision (PO, option A):** only T-170a stays in Sprint 3, after the T-166 merge, with dev-B. T-170b and
+T-170c move to Sprint 4 with clone and create-backup. Sprint 3 commits **36 points** (T-170a 3 in, T-170b
+and c out), 45 with the reserve. Developers start on the manager's signal, once `release-1.0.0b` is
+final. Descope order: T-240, T-241, T-239 (T-232 and T-231 first), T-233 keep-the-essentials.
 
 ## Waves
 
