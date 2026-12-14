@@ -10,8 +10,8 @@ Work branch: `sprint-3`, cut from `release-1.0.0`; Sprint 3 does not merge into 
   and tested (T-165, T-170a). Listing backups itself moves to Sprint 4.
 - **Backlog source:** the PO's product backlog (original kept as `PO_BACKLOG_ORIGINAL.md`),
   the Sprint 2 retro actions, `BACKLOG_V1X.md` for T-166 and T-170.
-- **Committed stories:** T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-170, T-242
-  plus T-240, T-243 and T-165 (41 points) plus a 9-point reserve for Quality and Security findings.
+- **Committed stories:** T-236, T-237, T-238, T-228, T-239, T-241, T-233, T-166, T-170a, T-242
+  plus T-240, T-243 and T-165 (36 points) plus a 9-point reserve for Quality and Security findings.
 - **Moved to Sprint 4:** T-170b and T-170c (`pve_list_backups` tool, docs, live check), with clone and
   create-backup. T-170a (policy, privcheck, SR text, tests; 3 points) stays. T-166 is docs and a test.
 - **Not in this sprint:** clone and create-backup (next sprint, after T-165; D3 yes), restore (later decision), the
