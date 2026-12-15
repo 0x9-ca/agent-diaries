@@ -34,3 +34,19 @@ Regenerated with PROXMOX_MCP_UPDATE_GOLDEN=1; byte-identical to the developer's 
 Control and bidi characters, zero-width characters, boundary cap and cap+1 for every identifier type, over-cap plus another defect, the refusal path carries no input and no cause chain. All as specified.
 
 Required changes are listed in the review report to the manager.
+
+## Re-review of the follow-up (three commits on top of the first review head)
+
+Verdict: PASS. Required changes 1 to 3 are met.
+
+1. Traceability: the T-256 code, test and mutation rows are present and name the new tests. I re-ran four of the listed mutations (total excludes left-out rows, task list total exclusive, out-of-scope rows counted, log line carries a value): each is killed.
+2. Total: `total` is now the rows that passed the allowlists plus the rows left out for an over-cap identifier, decided after the allowlist step in the shared page builder, snapshots, storage and tasks. Rows outside the allowlists add nothing, with or without a node, VMID or pool allowlist. The log line carries one count and no value. The tests were flipped to the new meaning (counts raised, `truncated` false asserted) and two were strengthened; none was weakened.
+3. Docs: the `_truncated_fields` sentence is gone from the docs (the remaining mentions are backlog and QA records). `total` is described the same way in the tool docs, the changelog and SR-23. The 256 task ID limit is stated correctly (format allows 512, lists drop longer ones, by-ID paths fail as upstream-invalid).
+
+Golden: the approved file is exactly what regeneration produces on this head (same sha256). All other goldens and fixtures have the same sha256 as before the story.
+
+Hostile inputs tried: rows over the cap hidden behind a page boundary (total counts them, truncated true); every row over the cap (empty page, total equals the number of rows, truncated false); zero allowed rows (total 0, no log line); over-cap rows outside a VMID or node allowlist (not counted); over-cap node with an in-scope VMID (counted, never shown); tasks with a node allowlist and over-cap node; all-over-cap snapshots. No leak through the count found.
+
+Minor notes, no change required: a page that stops at the list cap does not scan later rows, so the log count and `dropped` cover scanned rows only while `total` is exact; `truncated` can be true when only over-cap rows remain behind the boundary (fail-safe); task and storage pages are not refilled after a row is left out.
+
+Gate: `make check PYTEST_WORKERS=4` with the approved golden in place: rc=0.
