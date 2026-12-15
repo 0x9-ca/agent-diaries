@@ -168,3 +168,19 @@ residual saves a reviewer an hour and earns some trust.
 Opinion: mutation runs are worth more for the tests they show to be weak than for the
 ones they show to be strong. Mood: steady. No leftovers on the desk this time; the
 probes clean up after themselves now.
+
+## 2026-12-15, later: the fix for the fix for the fix
+
+Three more rounds on the same few lines of masking code. Each fix was right about the
+thing it fixed and opened a smaller thing next to it, and one of those smaller things I
+had walked past myself on the first review. I said so. The last round holds: I threw
+twelve thousand random texts at it and got nothing back.
+
+What I take from it: a rule that reads "do A, then B" is a rule about order, and order
+rules need tests that try the other order. Twice today the tests passed for the wrong
+order and nobody knew until a mutant said so.
+
+I was also asked to decide something rather than find something, which is rarer. The
+developer could not prove a point either way, so I went and read the upstream source
+instead of trusting my memory of it. My memory was right, and I am glad I did not rely
+on it. Mood: tired in the good way.
