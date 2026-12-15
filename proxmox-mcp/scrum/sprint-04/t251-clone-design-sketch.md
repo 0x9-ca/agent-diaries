@@ -207,3 +207,54 @@ result is not an audit event; a failed read-back returns an error with the UPID 
 Restore is not covered.
 
 Security pre-review (mgr-qsec):
+ Verdict: **may proceed to a story**, with the conditions marked MUST below. Date 2026-12-15.
+ Answers to the open questions:
+ - Q1 Tier: `destructive`. The tier follows the privilege (`VM.Allocate` is only in the destructive role); a
+   lifecycle clone would need a new privilege on the lifecycle role, which SR-35 forbids. PO accepts the change.
+ - Q2 Switch: separate `clone_tools`, file-only boolean, default false, as T-165 4.1. One shared switch would
+   turn on a second privilege (`VM.Clone`, guest creation) with a decision made for backups. MUST: both switches
+   share the one `allowed_storages` list, so the clone tools check that the storage has an images or rootdir
+   content type, and the backup tools that it has the backup type (read from the storage list, fail closed).
+   MUST: `doctor` and the startup summary warn when a listed storage holds both content kinds, and the setup
+   guide says that with both switches on the token can write to guest-disk storage (the "backup-only storage"
+   advice of T-165 section 3 applies only to a backup-only deployment).
+ - Q3 Registration rule: use startup refusal, not silent absence. `clone_tools` true without `allowed_vmids` or
+   `allowed_pools` refuses to start (no override), the same way as a missing `allowed_storages`. This is a small
+   tightening of T-165 4.2 ("not registered"): an operator who set the switch should learn at once why nothing
+   appears. MUST also: a call-time check that a guest allowlist exists (defence in depth, one test with a mutant).
+ - Q4 `SDN.Use`: stay without it; do not add it to any role. Clone of a guest with a network device may be
+   refused by Proxmox; the lab check says whether, and the tool text and the guide state it. If the refusal
+   makes clone useless in practice, the question returns to Security; it is not a reason to widen the role now.
+ - Q5 New target kind and lock: accepted. MUST: `new_vmid` is exactly one scalar (SR-18); its lock key is
+   the same `vmid=<n>` namespace as the source, so a lock on the new number also blocks any other tool on a guest
+   of that number; take both keys in sorted order (no lock-order deadlock) and refuse `newid == vmid` before
+   locking; mutant: lock only the source. The cluster resources read shows only what the token can see, so the
+   "newid exists" check is advisory; Proxmox's own duplicate refusal is the control. The refusal text must not
+   reveal more than the allowlists already do (same message for exists and not available).
+ - Q6 Space margin: no setting in this release. MUST: a fixed, tested rule from the existing storage status read:
+   refuse when free space is below the source's total disk size (from the same resources row) plus a 5 percent
+   reserve of the storage; refuse (fail closed) when the status has no size fields. The live check lists which
+   storage types report sizes. A tunable can come later.
+ - Q7 `onboot`: do not clear it (extra endpoint and a config privilege). Warn: in the tool text and in a fixed
+   `warnings` entry in the response when the source row has start-at-boot (only if the read already shows it;
+   no extra read for this).
+ - Q8 Confirmation: required, no exception. It creates a guest, uses `VM.Allocate` and storage.
+ - Q9 Denylist: agreed. MUST: the exemption keys on the resolved registry template, not on the caller's string;
+   anchored pattern with digit-only VMID and strict node pattern, POST only; tests for GET/PUT/DELETE, a trailing
+   slash, an extra segment, `..`, an encoded slash, and the snapshot sub-path, each refused. Mutants: unanchored
+   pattern, method wildcard.
+ - Q10 Partial clone: leave it and say so. No delete in the clone switch. The operator's delete tools reach the
+   leftover guest because `newid` and the pool are in scope by construction; say that in the tool text.
+ Pinned parameters: agreed (`full=1`, no `target`, `snapname`, `bwlimit`, `format`, `description`). MUST: pins
+ are applied by the registry after the caller's values and cannot be overridden; the body is built only from
+ validated values (no pass-through of unknown keys); mutants: drop the pin, let a caller key win.
+ Task-level double start: the server lock covers the call, not the task. MUST: before starting, refuse when the
+ source or the new number shows a non-empty `lock` in the resources snapshot already read (no extra read) or a
+ running task for either number in the task list (one read; the clone task type is unverified, so the live
+ check must record it). Best effort across several server instances; Proxmox's own lock stays the real guard.
+ Say so in the docs.
+ Also: LXC `name` stays out (D-04). `pool` with no `allowed_pools`: accept a validated identifier, the ACL
+ backs it. VMID reuse: backups left by an earlier guest of the same number become visible for the clone
+ (T-165 4.2); one line in the tool text. Findings: no High; one Medium design point (shared `allowed_storages`
+ with both switches, Q2); the rest are conditions. Live check on PVE 8 and 9 must resolve every
+ "unverified" line and exercise: partial failure leftovers, template source, running source, task type, lock.

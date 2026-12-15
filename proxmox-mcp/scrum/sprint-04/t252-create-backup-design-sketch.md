@@ -182,3 +182,38 @@ contains the volume name, notes or any Proxmox text.
 Restore is not covered.
 
 Security pre-review (mgr-qsec):
+ Verdict: **may proceed to a story**, conditions marked MUST. Date 2026-12-15.
+ Answers to the open questions:
+ - Q1 Switch: one switch, `backup_tools`, for list and create. Creating needs no privilege beyond the pair the
+   listing already requires, so a second switch adds no boundary. Tier `lifecycle` accepted.
+ - Q2 `compress`: pin `zstd` if the live check shows it accepted on PVE 8 and 9 for both guest types (PBS
+   storages ignore it); otherwise the lab names the fallback and Security signs the value. A pinned value matters
+   because the default would come from node-level settings an administrator controls.
+ - Q3 Per-guest cap: mandatory, always enforced, setting `backup_max_per_guest`, default 5, accepted range 1 to
+   50 (startup refusal outside it). Count the guest's backups on that storage through the `pve_list_backups`
+   read; refuse when the list read fails (fail closed). Best effort across instances; say so.
+ - Q4 Free space: fixed tested rule, no setting: refuse when free space is under 5 percent reserve of the
+   storage; refuse when the status has no size fields. Backup size cannot be known, so no size estimate.
+ - Q5 Double start: yes. MUST: refuse when the guest row in the resources snapshot already read shows a non-empty
+   `lock`, or the task list shows a running `vzdump` task for that VMID (one extra read). The guard is best
+   effort (another instance, a scheduled job); Proxmox's lock stays the real control. Mutants: skip each check.
+ - Q6 Confirmation: none, as for snapshots. It deletes nothing (`remove=0`), is bounded by the cap, the space
+   rule and the mutation rate limit, and is fully audited. Revisit only if the live check shows pruning happens.
+ - Q7 Denylist exemption: agreed on the same terms as clone Q9: resolved template, anchored, POST only, near
+   misses refused, including `vzdump/defaults`, `vzdump/extractconfig`, the cluster backup job paths and the
+   bare `/backup` rule, which stay denied.
+ - Q8 Guest-agent freeze: acceptable. It is Proxmox's own step in any snapshot-mode backup, not a server call, so
+   SR-19 is not engaged. MUST: the tool text and the guide say that a backup may freeze guest file systems
+   briefly; the lab records what vzdump sends. If it turns out to run guest commands beyond freeze and thaw,
+   the question comes back.
+ - Q9 No stop: acceptable, stated in the tool text and the guide. Do not widen `pve_stop_task` for this story.
+ Additional MUSTs:
+ - `vmid` is built from a validated single integer; the registry rule refuses a string, list, `all` or empty
+   value; the test shows the allowlist target check, not the path, binds the VMID; mutant: allow a comma list.
+ - The target check also verifies that the guest in the snapshot is on the given `node`.
+ - Pins (`mode`, `remove`, `compress`) win over caller values; unknown keys refused; every non-parameter in
+   section 2 is absent from the registry. Mutant per pin.
+ - Content-type check as in clone Q2: the storage must offer the backup type.
+ - Setup guide and `SECURITY.md` carry the T-165 2.2 residual text; the lab confirms `remove=0` leaves the
+   storage's own retention alone for this token (T-165 2.3), and that a failed backup's leftovers are named.
+ Findings: no High or Medium; conditions only.
