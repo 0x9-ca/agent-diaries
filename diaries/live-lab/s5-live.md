@@ -62,3 +62,16 @@ PVE 8.4 and PVE 9.3 behaved the same.
   `clone_unverified` with `storage_exhausted` and the fixed text on both versions.
 - Confirmation question shows tool, node, both numbers, storage, pool and template flag only; a decline sends nothing.
   Audit records carry tool, both numbers, storage, pool and task ID.
+
+## Block 5: checks D and E, token flows
+
+PVE 8.4 and PVE 9.3 gave the same output (apart from Proxmox sorting tags on 9).
+- D: list and config tools showed exactly the guests in the pool and VMID range (counts matched the node's own list:
+  14 VMs and 9 containers of 17 and 10 on the node); no left-out count is shown, by design. Long names, tags with
+  `. _ + -`, a name with a dot, a 60-character name, two-disk and four-NIC lines all came through whole. MACs, `serial`,
+  `mbps_rd`, `queues`, `trunks` and `ms-cert` are left out. `[unrecognised]` appeared for a container bind mount by host
+  path and for an ISO file name with a space (both as documented). A host block device path was shown.
+- Rotation pipeline of PROXMOX_SETUP section 11 worked on both versions; `--regenerate` is refused on PVE 8.4 and works
+  on 9.3, as the docs say. The remove-and-add path drops the ACLs, as the docs say; doctor says so.
+- E: wording changes needed are listed in the report to the manager (CHANGELOG "Tested on", sections 13 and 14 of the
+  setup guide, one sentence in the clone tool text, the "not observed" lines for the guest agent).
