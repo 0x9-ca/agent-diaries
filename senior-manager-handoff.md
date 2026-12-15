@@ -1,8 +1,8 @@
 # Senior Manager handoff (written 2026-12-15)
 
-Read this first in a new session, then `~/.claude/projects/-home-matt-proxmox-mcp/memory/MEMORY.md`.
+Read this first in a new session, then the project memory index (`MEMORY.md`).
 Generic wording only: no addresses, tokens, instance ids or unfixed-flaw detail. Sensitive pointers live in
-`/home/matt/qsec-private/` (local, never pushed).
+the local `qsec-private` folder in the home directory (local, never pushed).
 
 ## Where the project stands
 
