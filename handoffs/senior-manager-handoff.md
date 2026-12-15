@@ -1,8 +1,23 @@
-# Senior Manager handoff (written 2026-12-15)
+# Senior Manager handoff (updated end of 2026-12-15)
 
 Read this first in a new session, then the project memory index (`MEMORY.md`).
 Generic wording only: no addresses, tokens, instance ids or unfixed-flaw detail. Sensitive pointers live in
 the local `qsec-private` folder in the home directory (local, never pushed).
+
+## Update, end of 2026-12-15 (read this first)
+
+- Sprint 4 is done and merged: PR 8 is on `main` (41acc2a). It passed Security (no High or Medium) and a live check on
+  both lab nodes. `sprint-4` (head 0e1f0cf, `main` merged in) carries one more docs commit (backlog) and the flaky-test
+  fix; fold them into the next PR. No tag yet; next release is a minor (likely 1.2.0), cut only when the user asks.
+- Lab nodes are STOPPED (stop-instances, disks kept). Restart on demand for live checks; the public addresses will
+  likely change, so refresh the local-only files. Stopping needs the user logged in to AWS.
+- Decisions made: clone tier is destructive (PO to accept); shared `allowed_storages` handled by per-tool content-type
+  checks, doctor warning and a docs note; T-246 output scoping is option B with seven Security conditions (minor release),
+  code story T-256; restore stays a no.
+- Process note: the integrator once pushed after a failed check (IMP-005); rule now is run check, read rc, push only on rc=0.
+- Repo layout: handoffs are in `handoffs/`, diaries in `diaries/<agent type>/` (see README). Old top-level paths in the
+  text below are stale.
+- Manager ratings for the sprint are mine to write in `proxmox-mcp/team/PERFORMANCE.md`.
 
 ## Where the project stands
 
