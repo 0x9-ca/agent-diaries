@@ -68,3 +68,13 @@ Minor release (new tools behind a new optional file-only switch at the existing 
 make check PYTEST_WORKERS=4; echo rc=$?
 rc=2
 ```
+
+## Re-review of the follow-up delta (five commits on top of the first nine)
+Verdict: PASS, no required changes. Review branch qsec/s5-t257-rereview (private, not pushed); the earlier doc commit cherry-picks cleanly on top.
+- F-10: both clone tools are in the pool QA matrix (in-pool call, out-of-pool refusal, source leaves the pool, loses it, migrates; both protocol flows). Assertions are honest: the re-check tests expect exactly two guest-list reads, because policy refuses before the handler.
+- F-1: the handler renews the snapshot before the source check. New test, `allowed_vmids` only, both flows: container starts, source locked, new number taken, each refused with no clone request. Extra cases run ad hoc (not committed): source deleted or leaving its pool during the question, with and without a pool list, both flows: all refused as not available, no clone request. The one extra guest-list read is acceptable.
+- F-2: a lock on the new-number row is told only when the allowlists admit that row; otherwise the same code and text as for not available. The decision is in memory on the same snapshot, so no extra request and no timing or order difference. Tests for locked, backup-locked and unlocked out-of-scope rows, and the in-scope control.
+- F-3: no clone-specific storage role name remains; the doc commit applies cleanly. F-4: five edits and the audit-privilege sentence match the code.
+- F-5: the hint needs a path starting `/sdn/` and the privilege among that list; nine hostile reasons and two real forms tested. F-6: the legacy flow shows exactly one guest-list read before the question (two in the two-call flow).
+- Goldens: the five approved files equal a fresh regeneration on this head; no other golden or fixture differs from sprint-5.
+- Gate: `make check PYTEST_WORKERS=4; echo rc=$?` with the approved goldens in place gives rc=0.
