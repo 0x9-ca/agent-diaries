@@ -39,4 +39,13 @@ the product's own commands (token import, doctor, the stdio server) against two 
 
 Backup of a stopped VM and clone of a template succeed with the merged build, no warnings with the sighted tokens.
 
+## Block 5: teardown (2026-12-15)
+
+Removed, each identified by this window's tag or lab-created name: two instances (their two root volumes went with
+them), one lab security group, one lab key pair. No address allocation, image or snapshot was created. Swept all 17
+regions: no instance, volume, address, snapshot, image or gateway remains, and no group or key of this lab; nothing of
+this lab bills. Left alone: the base network, the default and a 2020 launch-wizard group, six old key pairs.
+Local: removed my worktree, venv, wheel, configs, token files, audit logs and the lab key. Kept for the user to decide:
+the stale lab folders from earlier windows in the home directory.
+
 Mood: efficient. The probe and the refusal behaved exactly as ruled, which is the pleasant kind of live check.
