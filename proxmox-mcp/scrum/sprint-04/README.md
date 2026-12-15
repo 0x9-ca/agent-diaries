@@ -36,8 +36,8 @@ pushed by developers; only the integrator pushes non-main branches. Nobody opens
 - [x] technical-plan.md (PM)
 - [x] planning.md
 - [ ] daily-NN.md (one per batch of reports, RA-12)
-- [ ] review.md
-- [ ] retro.md
+- [x] review.md
+- [x] retro.md
 - [ ] sm-diary.md
 
 Impediments: `../IMPEDIMENTS.md`. Retro actions: `../RETRO_ACTIONS.md`.
