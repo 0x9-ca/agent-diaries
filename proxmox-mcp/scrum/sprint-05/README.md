@@ -1,6 +1,6 @@
 # Sprint 5 (clone and create-backup code, output scoping, toward 1.2.0)
 
-Status: planning written 2026-12-15 (refinement and planning proposed, not yet approved). User decisions are final and listed in `refinement.md`. Generic wording only; flaw detail stays in the Security team's private folder.
+Status: work done on `sprint-5` (tip fa9ed27), 36 of 39 points counted; review and retro written 2026-12-15. Release 1.2.0 is not tagged: the last lab re-check, the version bump and the PR remain. User decisions are final and listed in `refinement.md`. Generic wording only; flaw detail stays in the Security team's private folder.
 Work branch: `sprint-5`, cut from `origin/main` (after the open `sprint-4` leftovers go in as their own PR).
 
 ## Starting state
@@ -17,9 +17,10 @@ Committed 39 points, reserve 6, stretch 6 (T-253 to T-255). Four stages: no-cost
 - [x] README.md
 - [x] refinement.md
 - [x] planning.md
-- [ ] daily-NN.md (one per batch of reports, RA-12)
-- [ ] review.md
-- [ ] retro.md
+- [ ] daily-NN.md (not written this sprint; RA-12 not met)
+- [x] security-rulings-lab.md, security-rulings-live.md
+- [x] review.md
+- [x] retro.md
 
 ## Housekeeping
 - Clean merged worktrees and local branches (s4-*, worktree-agent-*, qsec/*); remote branch deletion only with the user's say-so.
