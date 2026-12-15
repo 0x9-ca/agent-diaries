@@ -75,3 +75,19 @@ PVE 8.4 and PVE 9.3 gave the same output (apart from Proxmox sorting tags on 9).
   on 9.3, as the docs say. The remove-and-add path drops the ACLs, as the docs say; doctor says so.
 - E: wording changes needed are listed in the report to the manager (CHANGELOG "Tested on", sections 13 and 14 of the
   setup guide, one sentence in the clone tool text, the "not observed" lines for the guest agent).
+
+## Block 6: teardown (2026-12-15)
+
+Removed, each identified by this window's tag or lab-created name: two instances (with their two root volumes, which
+went with them), one lab security group, one lab key pair. No address allocation, image or snapshot was ever created.
+The public addresses were the instances' auto-assigned ones and went with them. Swept all 17 regions: no instance
+(none left that is not terminated), volume, address, image, snapshot or gateway remains; nothing of this lab bills.
+Stale tag records of the terminated instance and deleted volumes may show for a while; AWS purges them.
+Left alone: the base network, the default and a 2020 launch-wizard group, and six old key pairs (not this lab's).
+Local: removed my scratch (venv, wheel, configs and token files under a private scratch folder, the failure-injection
+proxy and its test CA, helper scripts), my worktree and its branch, and the lab's known-host entries. Kept, for the user
+to decide: the stale lab folders from earlier windows in the home directory.
+
+Mood: satisfied. Nested virtualisation made the lab feel real: a cloud image with a live agent, KVM on, backups that
+actually froze a file system. Mistake of mine: a process-name wait loop matched its own shell and never fired; stop
+conditions need a pattern that cannot match the watcher.
