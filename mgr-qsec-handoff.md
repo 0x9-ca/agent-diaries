@@ -60,3 +60,14 @@ thorough and should be considered at the next rating.
 - Model policy: only leads may use the larger models; others use sonnet.
 - Report only on a High or Medium finding, a decision need or a real update.
 - A lead can hand back only once per run; use SendMessage after that.
+
+## Update 2026-12-15, Sprint 4 pass
+- Pre-review of the clone and create-backup sketches done (sprint-04 folder); conditions are in the sketch files. One
+  Medium design point: both switches share one `allowed_storages` list (content-type check per tool, doctor warning).
+- Output-scoping design signed off as option B with seven conditions (t246 note). Build story T-256 must meet them.
+- Sprint 4 branch `sprint-4` (530a1ca): Security diff review found nothing above Info; live check confirmed `hastart`
+  and `hastop` on PVE 8.4 and 9.3; `hamigrate`, `harelocate`, `hashutdown` not confirmed (need two nodes or a node
+  restart). Docs rows for the two confirmed types are on branch `qsec/ha-live-rows` (a4e0d93), not pushed.
+- Ruling: the startup summary may print the configured `ca_bundle` path (operator's own value, stderr); refusal and
+  error text must not.
+- Fresh sonnet agents replaced the old leads (their transcripts could not be resumed).
