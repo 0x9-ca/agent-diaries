@@ -46,4 +46,15 @@ was the HA master (quorum lost, watchdog).
 
 Read from the API description and from the node's own format checks, then tried with real values. Table is in the report.
 
-(Teardown block follows.)
+## Block 6: teardown (2026-12-15)
+
+Removed, each named by its lab tag or lab-created name: four instances (two original, two extra), their four root
+volumes (two needed explicit deletion because delete-on-termination was off), two address allocations, two rebuild
+images and their two snapshots, the lab security group (after revoking its own self-reference rule), and the lab key
+pair. Checked all regions: no instance, volume, address, image, snapshot or gateway remains; nothing lab-related is
+billing. Left alone because they predate the lab or cannot be tied to it: the base network, the default and a
+2020 launch-wizard group, and six old key pairs. Local files kept (stale now): the lab node folders and token
+folders in the home directory; the user may delete them.
+
+Mood: tidy and a little tired. The two-node reboot taking down the other node was a good reminder that a two-node
+cluster has no spare vote.
