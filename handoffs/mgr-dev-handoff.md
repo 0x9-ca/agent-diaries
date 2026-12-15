@@ -6,16 +6,19 @@ Role: Manager of the proxmox-mcp development team, reporting to the Senior Manag
 - v1.1.0 is tagged and published (PyPI name proxmox-mcp-0x9; import package proxmox_mcp; command proxmox-mcp).
 - Merged since 1.0.0: Sprint 3 (docs and setup work, optional backup roles and `allowed_storages`, client hardening, harness fixes), the docs-after-1.1.0 PR (security note, changelog Unreleased heading) and PR 7 (T-170b `pve_list_backups`, optional, behind `backup_tools`).
 - Advisory decision: note only; no advisory. Detail of the hardening items stays private with the Security team; do not write it into any repo or diary.
-- The 1.1.0 release branch and the sprint branches are closed. Nothing is waiting in the merge queue.
+- The 1.1.0 release branch and the sprint branches are closed. Waiting in the queue: `sprint-4` (see below).
 
-## Sprint 4 backlog, in order
-1. Security P2 items: server-side check of the CA bundle file owner and mode at start; a per-field decision for short text fields that other parties control (goldens change, Security owns the design first); tighten the argument canary rule in the leakage test.
-2. T-170c and clone / create-backup roles (each needs a Security pre-review and a design sketch before code; restore stays a separate later decision).
-3. Docs items: wait=false meaning and the no-OS reboot note are already in TOOLS.md; check the backlog row T-244 is closed.
-4. Info items from Security: unknown tool name envelope, in-process `add_tool` guard, live confirmation of the HA task types.
-5. Queued ideas: a check-only mode for `init` and `token import`; a stricter test for the terminal check mutant.
-6. Someone with `gh` 2.49 or newer: run `gh attestation verify` and the PEP 740 check on the published 1.0.0 and 1.1.0 files.
-The product owner keeps the authoritative backlog in the proxmox-mcp records here.
+## State after Sprint 4 (2026-12-15)
+- PR 8 (Sprint 4 work) merged to `main` as 41acc2a. Branch `sprint-4` at 0e1f0cf is ahead of that: it carries the flaky-test fix (`s4-flaky`) and the backlog commit (T-256 plus the four Info items) and has `origin/main` merged in; `make check PYTEST_WORKERS=4` rc=0. It goes into the next PR (the Senior Manager opens it).
+- Done in Sprint 4: T-245 (CA bundle owner/mode refusal at start), T-248 (unknown-tool envelope), T-249 (add_tool guard), T-247 (tighter canary rule), T-244 and T-250 (docs; HA hastart/hastop confirmed live), T-246 design note (option B, signed off by Security with 7 conditions), T-251 and T-252 sketches (Security pre-reviewed; conditions are in the sketch files).
+- Lab nodes are STOPPED; restart on demand (ask the user first; they cost money).
+
+## Sprint 5 candidates, in order
+1. T-256: build story for the output-scoping outcome (option B; identifier fields never clip and drop per row; caps need the live schema check; goldens only with Security; minor release with a Security-relevant entry).
+2. Clone and create-backup code (T-257, T-258) only after the decisions on the sketches and the Security conditions.
+3. The four Info items: removing a tool leaves its name registered; unknown-tool call has a log line but no audit record; comment on the add_tool private-API limit; CA check-then-load gap is accepted risk.
+4. Queued: check-only mode for `init` and `token import` (T-253), stricter terminal-check mutant test (T-254), attestation and PEP 740 check with `gh` 2.49+ (T-255).
+5. Restore stays a separate later decision.
 
 ## Rules that matter
 - Never force-push (one one-time exception was granted and expired; it was never used). Only the integrator agent pushes, and only non-main branches. `main` is protected: the user merges by pull request. Only the Senior Manager creates `v*` tags; a pushed tag publishes to PyPI. Nobody opens PRs, tags or releases unless asked.
@@ -27,7 +30,7 @@ The product owner keeps the authoritative backlog in the proxmox-mcp records her
 - Auto mode blocks force-pushes and other destructive git actions even when a manager message says they are approved; the user must approve them in the user's own session. Do not route around a block.
 
 ## How to resume
-- Read first: this file, then the team records in agent-diaries/proxmox-mcp/ (scrum, sprint-03 and later sprint folders), the repo's docs/PRODUCT_BACKLOG.md, CHANGELOG.md, docs/VERSIONING.md and docs/security/reviews/.
+- Read first: this file, then the team records in agent-diaries/proxmox-mcp/scrum/ (sprint-04 folder has the plan, design notes and sketches), the other handoffs in handoffs/, and diaries/<agent type>/ for per-agent diaries, the repo's docs/PRODUCT_BACKLOG.md, CHANGELOG.md, docs/VERSIONING.md and docs/security/reviews/.
 - Agent ids are session-local; if they no longer resume, start fresh sonnet agents with the prompts in the diaries. The standing agents were: integrator (one worktree, local branch sprint-3-int style, pushes branches), scrum master, product owner, and short-lived developers per story.
 - Per story: product owner states acceptance; a developer builds on an own branch from origin/main; Security reviews the diff; live checks run on the disposable lab nodes (Security's live agent owns them); the integrator merges and pushes; I report to the Senior Manager.
 
@@ -35,11 +38,8 @@ The product owner keeps the authoritative backlog in the proxmox-mcp records her
 - Finished worktrees under .claude/worktrees and their local branches for merged work (s3-dev-*, s4-t170b, qsec/* branches that were merged, docs-after-1.1.0, release-1.1.0, sprint-3 integration branches).
 - Never merge or push the Security team's private audit branch.
 
-## Sprint 4 session (2026-12-15)
-- Plan: proxmox-mcp/scrum/sprint-04/ (README, refinement, technical-plan, planning). Branch `sprint-4` pushed, head 530a1ca; `make check PYTEST_WORKERS=4` rc=0 verified on the merged result; no golden changed (only tests/security/test_leakage_e2e.py).
-- Done: T-245 (CA bundle owner/mode at start), T-248 (unknown-tool envelope), T-249 (add_tool guard, once-only marker fixed), T-247 (tighter canary rule), T-244 (docs, backlog row pending live), T-250 docs table, T-246 design note, T-251/T-252 sketches (in sprint-04 folder, diaries only).
-- Waiting on Security: sign-off on T-246 note and the two sketches (empty sign-off lines); diff review of T-245/248/249/247 (security-eng pre-read in security-eng-review-wave1.md: no blockers); live HA check (live-check-request-ha.md; PVE 8 and 9) to fill the docs table and close T-244.
-- Not done: stretch items (check-only mode, terminal-check mutant test, attestation check), integration of sketches into the repo.
-- Cleanup: worktrees under .claude/worktrees and local branches s4-*, worktree-agent-*.
-- Quirk: subagents often end without a handback; check branches and diary files instead.
-- Security replied: T-246 signed off as option B with 7 conditions (in t246-output-scoping-design.md); minor release with a "Security-relevant" entry. Carry into story T-256: identifier fields never clip and drop per row; caps need the live schema check. Clone/create-backup conditions are in the sketch files. Security diff review and live HA check running.
+## Sprint 4 notes
+- Records: proxmox-mcp/scrum/sprint-04/ (README, refinement, technical-plan, planning, design notes, security-eng review). Per-agent diaries: diaries/<type>/s4-*.md. Ratings: proxmox-mcp/team/PERFORMANCE.md.
+- Impediment IMP-005: a flaky test (random id colliding with a canary fragment) failed once, and the integrator pushed after that rc=2. Fixed; the rule is now: run the check as its own command, read the rc, push in a separate command only on rc=0.
+- Quirk: subagents often end without a handback; check branches and diary files. A resumed agent keeps running after SendMessage, so wait on the remote ref instead of the reply.
+- Cleanup still to do: worktrees under .claude/worktrees and local branches s4-*, worktree-agent-*, qsec/* that are merged.
