@@ -177,3 +177,27 @@ Open impediments carried in: IMP-003. IMP-004 is now a target (D-31), not a gate
 ## Retro actions taken into this sprint
 
 See the table in `refinement.md`.
+
+## Sprint 3 status log
+
+2026-12-14 to 15 (from the manager's report; the SM has not checked the branches):
+
+| Item | State |
+|------|-------|
+| T-165 pre-review, T-170a | on `sprint-3` |
+| T-228, T-243, T-239, T-241 (dev-A chain) | pending merge; a review fix in progress |
+| QS-SEC-11, QS-SEC-12, QS-LIVE-1, QS-LIVE-2 and a canary fix (dev-C) | pending merge |
+| T-233 | developer running |
+| T-238 verification run | running |
+| Two QA-side branches (black-box live check, test audit) | already in `main` |
+| T-236, T-237, T-240, T-166, T-242 | no status reported yet |
+
+The four QS items have no IDs or points in these records yet; they draw on the reserve.
+
+## Inputs for Sprint 4
+
+- T-170b and T-170c (list backups tool, docs, live check), clone and create-backup, on the optional
+  roles from the T-165 pre-review.
+- Security's pre-work note for T-170b is local only. Its detail stays out of these records. It asks
+  for a short design sketch before any coding, and says that changes to Security-owned goldens and
+  to an old tool's description need Security's say-so.
