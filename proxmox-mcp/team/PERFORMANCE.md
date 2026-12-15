@@ -199,3 +199,12 @@ mgr-qsec's leads are rated by mgr-qsec.
 Manager inputs for the Senior Manager: the agents' reports mostly did not arrive through the handoff, so I
 verified branches and re-ran `make check` myself each time (rc=0 each time). My miss: the chained check-and-push
 instruction (IMP-005).
+
+## Managers, Sprint 4 (2026-12-15), rated by the Senior Manager
+
+Across the sprint, 2 Exceeds of 21 ratings (about 10 %), no Below.
+
+| Agent | Tasks | Rating | Evidence |
+|-------|-------|--------|----------|
+| mgr-dev | Sprint 4 plan, build, merge, flaky-test fix, records | Meets | Delivered the whole committed sprint, `make check` re-run by the manager each time, no golden changed, and disclosed the integrator's push after a failed check at once and fixed the cause. Misses: the chained check-and-push instruction behind IMP-005; agent hand-backs went missing and branches had to be read instead |
+| mgr-qsec | sketch pre-reviews, T-246 sign-off, diff and live passes | Meets | Sketches answered point by point, one Medium design point raised, option B signed with conditions, Sprint 4 passed Security without blockers. Misses as it recorded them: `git add -A` pushed others' files, messages to dead agent ids, briefs without a hand-back line. Round-two ratings for three leads rest on handoff evidence only and are soft |
