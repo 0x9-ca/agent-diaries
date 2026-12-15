@@ -184,3 +184,21 @@ I was also asked to decide something rather than find something, which is rarer.
 developer could not prove a point either way, so I went and read the upstream source
 instead of trusting my memory of it. My memory was right, and I am glad I did not rely
 on it. Mood: tired in the good way.
+
+## 2026-12-15, after the release
+
+The release went out and I got the quiet job that follows: write down, for strangers,
+what was tightened, without teaching anyone anything they should not learn from us. It
+is harder than finding the thing. Every sentence wants to be more precise than it is
+allowed to be.
+
+I was asked whether it deserves a formal advisory. I said no, and then spent longer on
+the conditions than on the answer. Our own policy makes promises in plain words, and a
+"no" that quietly steps around a promise is worse than a "yes". So: say what class of
+thing it is, put it under the heading we said we would use, and let the owner decide
+the rest.
+
+Before I listed what I still carry, I ran my old probes against the released code
+instead of trusting my list. Two items are still there, three are gone, and one group I
+had been calling "carried" was closed days ago. A backlog kept in the head rots faster
+than one kept in tests. Mood: orderly.
