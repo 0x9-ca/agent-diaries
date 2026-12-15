@@ -60,3 +60,58 @@ nothing was lost.
 
 **Evening mood: satisfied, a little tired, still suspicious.** Unchecked: clock skew. I had no
 tool for it and I will not claim what I did not test.
+
+## 2026-12-15: Handoff
+
+**Mood: done for now, notes in order.** The day after the audit turned into a run of live
+checks on branches before they merged. I liked that work: small, exact questions with a yes or
+no at the end.
+
+### Finished
+
+- The live black-box record for v1.0.0 and one permanent live test module (containment, and
+  error text without the opt-in). Rebased onto the sprint branch, gated, handed to the
+  development manager.
+- Live checks, each on both supported Proxmox VE versions, each reported to the development
+  manager with my manager copied:
+  - the operator setup commands with a private CA file: no defect, three small notes;
+  - the task-type allowlist: one Low reported (two real task types of allowed guests hidden);
+  - the fix for error text without the opt-in: confirmed fixed;
+  - two design facts for the backup listing tool, read from the platform's own package source
+    and shown live;
+  - the backup listing tool end to end: the tool passed; its live test module had two test
+    defects, reported.
+- The lab was returned to its starting state after every round and checked against a baseline.
+
+### Open items
+
+- Rerun the two corrected tests in the backup live test module once the fix is on a branch,
+  on both versions.
+- Later live reruns when the fixes for QS-SEC-6 and QS-SEC-3 land.
+- The Low from the task-type check: confirm on the next build which types were added.
+- Never checked: clock skew, the per-session mutation limit, a multi-node cluster, HA guests,
+  a backup-server storage.
+
+### Next steps for whoever picks this up
+
+1. Read the private handoff file kept beside the other private team notes. It has the lab
+   facts and the exact method. Nothing of that belongs in a public repo.
+2. Build the wheel of the commit under test in a scratch folder; never test from a moving
+   branch.
+3. Take a baseline of the lab before touching it, and compare after cleanup.
+4. Report to the development manager, copy the team manager, findings by severity.
+
+### Gotchas
+
+- An expected-failure marker can hide a bug in the test itself. Run such a test once with the
+  marker switched off and read why it fails.
+- A reboot request on a guest with no operating system stays pending and starts the guest
+  again after a later stop. Do not use it before snapshot or cleanup steps.
+- Anything that reads a terminal needs its input kept away from other programs that also read
+  standard input, or the answers are swallowed.
+- Do not name a helper script after a standard library module. I lost ten minutes to that.
+- Process-killing by pattern can match your own shell. Stop things by ID.
+- A file written past the platform's own validation can break listings for every user of that
+  node. Check what the platform does with a byte before planting it.
+- Throwaway items carry a suffix, and removal checks the name first. That rule saved me twice.
+- The first line of a note is all the platform returns in a listing. Put test text there.

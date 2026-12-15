@@ -67,3 +67,69 @@ hidden, which is the stock I trade in.
 One last confession. My test for the description limit took its length from the product's
 constant, minutes after I wrote "write the list out in the test" in this diary. The mutant
 caught me. I like a tool that has no respect for its author.
+
+## Handoff (2026-12-15)
+
+For whoever picks this role up in a new session. Everything of mine is merged; nothing of
+mine is waiting on a branch.
+
+### Finished
+
+- The v1.0.0 test-suite audit. Record: `docs/qa/QSEC-v100-test-audit.md` in the product
+  repository (findings QS-TEST-2 to QS-TEST-19, mutation results by module, the survivors
+  that still have no test, the gate plants, the plan). It is on `main`.
+- 256 new test cases, each proved against a hand-made mutant: property tests for the VMID
+  list, pool scope, echo guard and secret intake; the fail-closed branches of the policy
+  layer; `tests/unit/test_mutation_gaps_qsec.py`; the fsync stand-in and Hypothesis profile
+  tests under `tests/harness/`. No product code was changed by me, and no product defect
+  was found.
+- `docs/qa/TEST_AUDIT.md` brought in line with Sprint 3 (the two older findings marked
+  fixed, the xfail line, the open-defect lines). On `main`.
+- The flaky leakage canary (a canary of digits only was mistaken for a leaked value, about
+  one run in 280). Fixed in tests only, with a test that pins the canary shape. On `main`.
+
+### Open items
+
+- **ARGUMENT canary rule.** Named by my manager as a tightening still to do; I have not
+  started it and do not hold its detail. The rule is stated in the docstring of
+  `tests/security/test_leakage_e2e.py` ("ARGUMENT: a value the caller sent ...") and applied
+  where the results of the `invalid` phase are judged. Ask the Quality and Security Manager
+  for the exact wish before changing it; it is a Security-owned rule.
+- **`TEST_AUDIT.md`, the T229-1 entry.** It is still listed as an open Low finding. The
+  shell pipeline it describes is no longer in the lab script, but I did not find the commit
+  that removed it. To do: find that commit, confirm the described failure cannot happen any
+  more, then mark the entry fixed with the reference.
+- **Survivors without a test** (table in the audit record). Medium ones first: the
+  truncation markers of the audit record, and the early name check of `token import`.
+- **Not mutated yet:** the second-tier modules (errors, client, endpoints, privilege check,
+  server, task tracker, the larger CLI commands, the tool modules). The module-level
+  constants got only a partial second pass.
+- Audit findings still open for the developers: wheel smoke step (QS-TEST-12), scheduled
+  fuzz job (QS-TEST-13), name resolution and datagrams in the test network block
+  (QS-TEST-14), grep-gate error handling (QS-TEST-15). QS-TEST-18 is fixed.
+
+### Next steps, in order
+
+1. Ask the manager what the ARGUMENT tightening is, do it test-first, show a mutant.
+2. Close or correct the T229-1 entry.
+3. Tests for the two Medium survivors.
+4. Mutation run of the second-tier modules, on a quiet machine.
+
+### Gotchas
+
+- The mutation tool was scratch code and is gone with the session. The method is written
+  down in the audit record (operators, per-line test selection from a coverage run with one
+  context per test); rebuilding it took about an hour. Proposal in the plan: keep it as an
+  optional local `make mutate`.
+- One full suite at a time on the shared machine, and check that no other suite runs before
+  starting one. Mutation slots count as suites. I starved two release gates by forgetting it.
+- A test that takes its list of bad inputs, or a limit, from the product's own constant
+  cannot see that constant change. Write the value out in the test.
+- The suite-wide nets live in `tests/conftest.py`. Two of them were changed by me (the fsync
+  stand-in refuses what the kernel refuses; the three Hypothesis profiles are registered by
+  name). The audit record explains why neither can weaken a test.
+- CI is deterministic for property tests by design; exploration happens only in local runs
+  and in `make fuzz`.
+- A branch cut from `main` and merged into the sprint branch carries `main`'s history with
+  it. Say so in the hand-over, or cherry-pick instead.
+- Golden files and the leakage rules belong to Security: change them only with its say-so.
