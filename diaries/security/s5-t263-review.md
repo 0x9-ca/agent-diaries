@@ -42,3 +42,14 @@ Numbers refer to the required changes in the review report.
 
 ## Mutation spot checks
 Five mutations re-run against the T-263 test files (77 tests, all pass unmutated): a space allowed in a volume name, repeat detection off, Unicode-aware label pattern, unbounded IPv6 prefix, volume length cap raised. Each is killed (1 or 2 failures).
+
+## Re-review of the follow-up (four commits on top of the reviewed head)
+Verdict: PASS. No required change.
+
+- Change 1 (e1000 model variants): three names added; test covers each; an extended name (`e1000-82540emx`) still gives nothing. Met.
+- Change 2 (mount options): six words, at most six per value, only fixed words, no path or free text. Probed: a seventh word, a repeat past six, a trailing or double `;`, a newline, wrong case and a full-width letter all leave the option out; the volume stays. The test list keeps the negative cases (an unknown word, seven words, trailing `;`, injected text). Met, not weakened.
+- Change 3 (docs): `null` = "not shown" and the ASCII-only choice are in TOOLS.md and the CHANGELOG; the left-out `[unrecognised]` cases (host CD-ROM, bind mount) are documented. Met. Style only: two edited lines run past the usual width.
+- Change 4 (dots only): `.`, `..`, `...`, a dot-like Unicode point and `..` plus newline are refused for name and bridge; `a.`, `e.`, `.-`, `-.` still shown. Test lists extended for both fields. No legitimate name refused (the kernel refuses dots-only names).
+- Backlog: row 16 (a deferred, b into the clip half, c merged with the marker design) and new row 17 (host CD-ROM and bind mount) as ruled.
+- Golden, fixture, tier and pool files: none changed; sha256 identical to sprint-5.
+- Gate: `make check PYTEST_WORKERS=4` rc=0 on first run; the known flaky fuzz test did not fail.
