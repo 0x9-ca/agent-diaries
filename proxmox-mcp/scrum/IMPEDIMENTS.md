@@ -10,3 +10,5 @@
 | IMP-006 | 2026-12-13 | PO | A diary push by one agent was refused by the permission classifier (stale auto-mode setting on the stakeholder machine). Surfaced to the stakeholder, not worked around | PO | closed: stakeholder removed the setting; the retry succeeded |
 | IMP-007 | 2026-12-14 | stakeholder | CI red on `m6.1` from 05:06 to about 09:25 UTC: an unchecked lint error, then shellcheck findings no local run could see | PO | closed: 7777d09, T-224; prevention RA-14, RA-15 |
 | IMP-008 | 2026-12-14 | qa-live-s2, lab-ops | Preemptible lab nodes reclaimed during live runs | PO | closed: nodes are on-demand (RA-19) |
+
+- IMP-005 (2026-12-15): flaky test tests/tools/test_cluster.py::test_secret_cut_by_the_upstream_text_window_is_masked[12-upper]: a random uuid in the body can contain the 6-char canary fragment, one failure in a full run (rc=2); rerun rc=0. Needs a deterministic fix (RA-16). Also: the integrator pushed sprint-4 a37715a after a first run with rc=2; the rerun on the same head was rc=0 and I re-verified rc=0. Integrator instruction: push only if the captured rc is 0.

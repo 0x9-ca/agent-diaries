@@ -34,3 +34,12 @@ The product owner keeps the authoritative backlog in the proxmox-mcp records her
 ## To clean up
 - Finished worktrees under .claude/worktrees and their local branches for merged work (s3-dev-*, s4-t170b, qsec/* branches that were merged, docs-after-1.1.0, release-1.1.0, sprint-3 integration branches).
 - Never merge or push the Security team's private audit branch.
+
+## Sprint 4 session (2026-12-15)
+- Plan: proxmox-mcp/scrum/sprint-04/ (README, refinement, technical-plan, planning). Branch `sprint-4` pushed, head 530a1ca; `make check PYTEST_WORKERS=4` rc=0 verified on the merged result; no golden changed (only tests/security/test_leakage_e2e.py).
+- Done: T-245 (CA bundle owner/mode at start), T-248 (unknown-tool envelope), T-249 (add_tool guard, once-only marker fixed), T-247 (tighter canary rule), T-244 (docs, backlog row pending live), T-250 docs table, T-246 design note, T-251/T-252 sketches (in sprint-04 folder, diaries only).
+- Waiting on Security: sign-off on T-246 note and the two sketches (empty sign-off lines); diff review of T-245/248/249/247 (security-eng pre-read in security-eng-review-wave1.md: no blockers); live HA check (live-check-request-ha.md; PVE 8 and 9) to fill the docs table and close T-244.
+- Not done: stretch items (check-only mode, terminal-check mutant test, attestation check), integration of sketches into the repo.
+- Cleanup: worktrees under .claude/worktrees and local branches s4-*, worktree-agent-*.
+- Quirk: subagents often end without a handback; check branches and diary files instead.
+- Security replied: T-246 signed off as option B with 7 conditions (in t246-output-scoping-design.md); minor release with a "Security-relevant" entry. Carry into story T-256: identifier fields never clip and drop per row; caps need the live schema check. Clone/create-backup conditions are in the sketch files. Security diff review and live HA check running.
