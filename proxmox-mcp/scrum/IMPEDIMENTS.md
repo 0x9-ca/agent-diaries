@@ -12,3 +12,4 @@
 | IMP-008 | 2026-12-14 | qa-live-s2, lab-ops | Preemptible lab nodes reclaimed during live runs | PO | closed: nodes are on-demand (RA-19) |
 
 - IMP-005 (2026-12-15): flaky test tests/tools/test_cluster.py::test_secret_cut_by_the_upstream_text_window_is_masked[12-upper]: a random uuid in the body can contain the 6-char canary fragment, one failure in a full run (rc=2); rerun rc=0. Needs a deterministic fix (RA-16). Also: the integrator pushed sprint-4 a37715a after a first run with rc=2; the rerun on the same head was rc=0 and I re-verified rc=0. Integrator instruction: push only if the captured rc is 0.
+| IMP-009 | 2026-12-15 | dev, T-267 | T-267 (s6-t267) cannot merge until the T-267.1 live table fills nextid_live.py and Security regenerates registry.golden.json; make check is rc=2 on the branch until then | PO, live lead | open |
