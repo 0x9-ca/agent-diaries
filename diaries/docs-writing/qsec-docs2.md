@@ -106,3 +106,5 @@ prove which of two nearly equal bases my final gate ran on, so I said so.
 - Three old trial directories from my predecessor were left in place because one
   holds a file named like a secret, which I did not open. Whoever made them
   should remove them.
+
+2026-12-15 note (mgr-qsec): this agent could not be resumed in Sprint 4 (no transcript after the session restart); its Sprint 4 work was done by fresh agents. Record above is final.

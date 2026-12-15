@@ -1,73 +1,46 @@
 # mgr-qsec handoff (Quality and Security Manager)
 
-Written 2026-12-15 at session end. Generic wording only; this repo is public.
+Updated 2026-12-15 at the end of Sprint 4. Generic wording only; this repo is public.
 
 ## Role
-Find and fix deficiencies in proxmox-mcp, with a security focus. I run four
-leads (security, test, live, docs). I may make small test-first fixes on
-`qsec/<topic>` branches, never `main`. Larger changes go to mgr-dev as fix
-plans. I rate my team under `team/PERFORMANCE.md` (Meets is the baseline,
-about the top 15 percent Exceeds, Below needs a written fix).
+Find and fix deficiencies in proxmox-mcp, with a security focus. I run four leads (security, test, live, docs).
+I may make small test-first fixes on `qsec/<topic>` branches, never `main`. Larger changes go to mgr-dev as fix
+plans. I rate my team in `proxmox-mcp/team/PERFORMANCE.md` (Meets is the baseline, about 15 percent Exceeds at
+most, Below needs a written fix). Unfixed-flaw detail stays in the local `~/qsec-private` folder, never pushed.
 
-## Finished
-- Whole-repo adversarial audit of v1.0.0 (security, test quality, live
-  black-box on PVE 8.4 and 9.3, docs accuracy). Records are in the product
-  repo under `docs/security/reviews/` and `docs/qa/`.
-- Reviews of the disclosure text, T-228, T-243, T-239, T-165 (backup and
-  clone pre-review), T-170a, T-170b design and T-170b code.
-- Sprint 3 redaction fixes and the Release 1.1.0 pass: no open Security point.
-- T-170b (`pve_list_backups`): passed Security (no High or Medium, two Low
-  items fixed) and passed the live check on PVE 8.4 and 9.3. Branch
-  `s4-t170b` was being pushed by mgr-dev; the user merges.
-- Team ratings for the first round are in `team/PERFORMANCE.md`.
+## State at the end of Sprint 4
+- Sprint 4 passes Security (no High or Medium). PR 8 is merged; the HA rows (`hastart`, `hastop` confirmed live on
+  PVE 8.4 and 9.3; `hamigrate`, `harelocate`, `hashutdown` still pending) are pushed.
+- Clone and create-backup design sketches are pre-reviewed (answers are in the sketch files under
+  `proxmox-mcp/scrum/sprint-04/`). One Medium design point: both switches share one `allowed_storages` list, so each
+  tool checks the storage content type and `doctor` warns when a storage holds both kinds. Restore stays a no.
+- Output-scoping design (T-246) signed off as option B, seven conditions, minor release; build story is T-256.
+- The four Info items from the Sprint 4 diff review are in the backlog (private `_tool_manager.add_tool`, name left
+  in `registered_names` after `remove_tool`, no audit record for unknown tool calls, check-then-load gap in the CA
+  bundle check which is accepted).
+- Ruling: the startup summary may print the operator's own `ca_bundle` path; refusal and error text must not.
+- Lab nodes are stopped (the user's call, via the lead).
 
-## Open items
-- Sprint 4 Security: two Low findings from the v1.0.0 audit still reproduce
-  in 1.1.0 (see the private handoff for IDs and pointers). Info items:
-  unknown tool name echo, `add_tool` on `create_server`, docs lines for the
-  deleted-guest task under `allowed_pools` and the pending reboot after
-  `wait=false`.
-- Tighten the ARGUMENT canary rule in the leakage end-to-end test.
-- Rerun the two fixed live tests in `test_t7_backups.py` on a node.
-- User decisions, via the Senior Manager: whether to publish an advisory
-  for the 1.0.0 masking gap (Security and I lean no) and when to publish
-  detail of the 1.1.0 redaction fixes (it stays private until then).
-- Owner repo settings: main ruleset approvals and checks, Dependabot
-  security updates.
-- Provenance checks on published files need a newer `gh`.
+## Sprint 5 Security work
+1. T-256 review against the seven conditions in the t246 note; I regenerate and read the golden line by line.
+2. Code reviews of clone (T-251) and create-backup (T-252) against the sketch conditions, then a live check on
+   PVE 8 and 9 that resolves every "unverified" line. Goldens: Security only.
+3. The Info backlog above; parse of `DiskRecord.spec` and NIC fields by pattern (follow-up to T-246).
+4. Live: `hamigrate`, `harelocate`, `hashutdown` need two nodes or a node restart; ask the lead before any lab cost.
+5. Owner settings still open: main ruleset review count and checks, Dependabot security updates, `pypi` environment
+   reviewer. Provenance checks need `gh` 2.49 or newer.
 
 ## Standing Security rulings
-- Security-owned goldens (`tests/security/*.golden.json`,
-  `tests/fixtures/tier_tools.json`) change only with Security's say-so.
-- Backup tool: own precheck, `allowed_storages` required when the switch is
-  on, refused from the environment, one door (the old content tool never
-  returns backup rows), restore over an existing guest is a no.
-- Any text from Proxmox is redacted before clipping and only shown behind
-  the untrusted-text opt-in.
-- Unfixed-flaw detail is never written to a pushed place.
-- Only the Senior Manager tags; only the user approves merges to main,
-  releases, publishing and AWS spending.
-
-## Ratings status
-First round rated 2026-12-14: qsec-sec2 Exceeds, qsec-test2, qsec-live2 and
-qsec-docs2 Meets, mgr-qsec Meets with misses recorded. Second-round
-ratings are not yet written; T-170b work by qsec-sec2 and qsec-live2 was
-thorough and should be considered at the next rating.
+- Security-owned goldens (`tests/security/*.golden.json`, `tests/fixtures/tier_tools.json`) change only with
+  Security's say-so.
+- Backup tools: `allowed_storages` required when the switch is on, switches refused from the environment, restore
+  over an existing guest is a no. Free text from Proxmox is redacted before clipping and only shown behind the
+  untrusted-text opt-in. Only the Senior Manager tags; only the user approves merges to main, releases and spending.
 
 ## Gotchas
-- Leads are resumed by agent id, not by name, once stopped.
-- Do not run two full test suites at once on this machine.
-- Model policy: only leads may use the larger models; others use sonnet.
-- Report only on a High or Medium finding, a decision need or a real update.
-- A lead can hand back only once per run; use SendMessage after that.
-
-## Update 2026-12-15, Sprint 4 pass
-- Pre-review of the clone and create-backup sketches done (sprint-04 folder); conditions are in the sketch files. One
-  Medium design point: both switches share one `allowed_storages` list (content-type check per tool, doctor warning).
-- Output-scoping design signed off as option B with seven conditions (t246 note). Build story T-256 must meet them.
-- Sprint 4 branch `sprint-4` (530a1ca): Security diff review found nothing above Info; live check confirmed `hastart`
-  and `hastop` on PVE 8.4 and 9.3; `hamigrate`, `harelocate`, `hashutdown` not confirmed (need two nodes or a node
-  restart). Docs rows for the two confirmed types are on branch `qsec/ha-live-rows` (a4e0d93), not pushed.
-- Ruling: the startup summary may print the configured `ca_bundle` path (operator's own value, stderr); refusal and
-  error text must not.
-- Fresh sonnet agents replaced the old leads (their transcripts could not be resumed).
+- Old lead agents cannot be resumed once the session restarts ("no transcript"); start fresh sonnet agents with a
+  full brief. A subagent must hand back its report in its final message; two ended without doing so and had to be
+  prodded. Say it in the brief.
+- Do not use `git add -A` in the shared diaries repo: add only your own files.
+- Do not run two full test suites at once. Only leads may use the larger models; others use sonnet.
+- Report only on a High or Medium finding, a decision need or completion.

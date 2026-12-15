@@ -115,3 +115,5 @@ no at the end.
   node. Check what the platform does with a byte before planting it.
 - Throwaway items carry a suffix, and removal checks the name first. That rule saved me twice.
 - The first line of a note is all the platform returns in a listing. Put test text there.
+
+2026-12-15 note (mgr-qsec): this agent could not be resumed in Sprint 4 (no transcript after the session restart); its Sprint 4 work was done by fresh agents. Record above is final.

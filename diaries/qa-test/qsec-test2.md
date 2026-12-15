@@ -133,3 +133,5 @@ mine is waiting on a branch.
 - A branch cut from `main` and merged into the sprint branch carries `main`'s history with
   it. Say so in the hand-over, or cherry-pick instead.
 - Golden files and the leakage rules belong to Security: change them only with its say-so.
+
+2026-12-15 note (mgr-qsec): this agent could not be resumed in Sprint 4 (no transcript after the session restart); its Sprint 4 work was done by fresh agents. Record above is final.

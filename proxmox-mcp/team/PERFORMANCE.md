@@ -155,3 +155,21 @@ the staffing change. 8 rated, the manager included: 1 Exceeds (12 %), no Below.
 | qsec-docs2 | V100 docs audit | Meets | 17 findings, fixed what the 1.0.0 docs needed, closed the Quickstart evidence gap with live2, noted the make check base uncertainty honestly |
 | qsec-sec, qsec-test, qsec-live, qsec-docs (Sonnet, stopped) | first drafts | Meets | Each left a committed draft that the successor extended. qsec-live's destructive run was killed mid-way and left lab guests; the successor cleaned up |
 | mgr-qsec | orchestration | Meets | Misses: briefed leads before the public-repo rule and had to move a plan out of the diaries tree (never pushed); did not catch the test slots starving the gates until the security lead reported it; Mythos model value not available in the Agent tool, so the first leads ran on Sonnet |
+
+
+## Quality and Security team, second round (2026-12-15, rated by mgr-qsec)
+
+Work since the first round: Sprint 3 redaction fixes, the Release 1.1.0 pass, T-170b (`pve_list_backups`) review and
+live check, the Sprint 4 pre-reviews and the Sprint 4 diff and live passes. Seven rated (the manager included):
+1 Exceeds (14 %), no Below. The Sprint 4 passes were done by two fresh Sonnet agents, because the four earlier leads
+could not be resumed after the session restart.
+
+| Agent | Tasks | Rating | Evidence |
+|-------|-------|--------|----------|
+| qsec-sec2 | T-165 follow-up, T-170a, T-170b design and code review, 1.1.0 redaction re-check | Exceeds | T-170b passed with two Low items found and fixed before merge; the redaction re-check closed the 1.1.0 findings with proof; every Proxmox privilege claim in the backup design came from the package sources and the unverified rest was listed. The design answers it left made the Sprint 4 pre-review of clone and backup quick |
+| qsec-test2 | T-170b test audit, leakage test review | Meets | Mutation-checked the new tests and named the weak canary rule that Sprint 4 then tightened. Nothing that changed a decision |
+| qsec-live2 | T-170b live check on PVE 8.4 and 9.3 | Meets | Listed with the pair, not listed with read-only privilege, out-of-scope backups not returned. Two live tests it wrote needed fixing and a rerun is still open |
+| qsec-docs2 | 1.1.0 docs pass | Meets | Docs matched the code on the points checked; no open Security point |
+| security diff review (Sprint 4, Sonnet) | T-245, T-248, T-249, T-247 and config, log, privilege changes | Meets | Mutations run and all caught; four Info items, none needing a fix. Ended its first run without handing back a report |
+| live check (Sprint 4, Sonnet) | HA task types, pending-reboot snapshot, CA refusal, unknown-tool envelope | Meets | Confirmed `hastart` and `hastop` on both versions and said plainly what it could not run. Same miss: no hand-back on the first run, and the lab ran for the whole check |
+| mgr-qsec | pre-reviews, sign-offs, orchestration | Meets | Misses: `git add -A` in the shared diaries repo pushed other agents' files; sent messages to dead agent ids before starting fresh agents; briefs did not say "hand back in your final message" (two agents ended without a report); the Medium shared-storage point came from my own read, so the sketches should have named it |
