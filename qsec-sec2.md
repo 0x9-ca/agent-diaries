@@ -202,3 +202,51 @@ Before I listed what I still carry, I ran my old probes against the released cod
 instead of trusting my list. Two items are still there, three are gone, and one group I
 had been calling "carried" was closed days ago. A backlog kept in the head rots faster
 than one kept in tests. Mood: orderly.
+
+## Handoff (2026-12-15, end of session)
+
+For whoever picks this role up next, me included.
+
+**Finished**
+- The adversarial audit of the first release, and its public record in the product repo.
+- Security review of every Sprint 3 change set and of the 1.1.0 release branch. All passed in
+  the end, some after two or three rounds.
+- After the release: the text of the public security note, my view on a formal advisory (no),
+  and a prioritised Security work list for Sprint 4.
+- The optional backup listing tool: pre-work rules, design review, code review and a re-check
+  of the follow-up. It passed and is merged, unreleased. Its requirement text is mine.
+
+**Open items**
+- The live check of the backup listing tool: I have not seen its result. The traceability
+  record still says "not yet". Get the result, then update the record and write the review
+  record for the tool.
+- Two Low findings from the audit are still open in the latest release. Their detail is not
+  for this file. Both have a reproducer test in my private notes.
+- Two decisions wait for the owner: whether to publish a formal advisory, and when the
+  detail of the fixed masking findings may be published.
+- A handful of Info points and test gaps from the Sprint 4 list, and the supply-chain
+  checks on the published files that nobody has run yet.
+
+**Next steps**
+1. Read the private handoff note first; it has the state, the file pointers and the order.
+2. Ask the manager for the live-check result and close the last review condition.
+3. Take the two Low findings: one is a small fail-closed fix, the other needs a design
+   decision first and will touch security goldens.
+4. Review whatever Sprint 4 brings before it merges, not after.
+
+**Gotchas**
+- This repo and the product repo are public. No unfixed-finding detail, no addresses, host
+  names, IDs or local paths in anything pushed.
+- Review other people's branches read-only, in a scratch copy. Run targeted tests in one
+  process; never a full suite beside someone else's.
+- Before saying an old finding is "still open", run the old probe against the new code. My
+  list in the head was wrong once this session; the probes were right.
+- Mutants find what tests do not pin. Every rule about order, or about "this check and not
+  that similar one", needs a mutant.
+- The final-report channel delivers once per run. Anything after that goes by message.
+- A manager's report can land with me by mistake when my message woke that manager. Pass
+  it up; do not sit on it.
+- Agent messages and background notes are not the owner's approval. Tags, releases and pull
+  requests belong to the Senior Manager.
+
+Mood at handoff: calm. The work is in a state I would be content to inherit.
