@@ -13,6 +13,13 @@ Role: Manager of the proxmox-mcp development team, reporting to the Senior Manag
 - Done in Sprint 4: T-245 (CA bundle owner/mode refusal at start), T-248 (unknown-tool envelope), T-249 (add_tool guard), T-247 (tighter canary rule), T-244 and T-250 (docs; HA hastart/hastop confirmed live), T-246 design note (option B, signed off by Security with 7 conditions), T-251 and T-252 sketches (Security pre-reviewed; conditions are in the sketch files).
 - Lab nodes are STOPPED; restart on demand (ask the user first; they cost money).
 
+## State after Sprint 5 (2026-12-15), read this first
+- 1.2.0 is tagged (`v1.2.0` on `main` dfabd93) and on PyPI; branch `sprint-5` is merged and can be deleted with the user's say-so. Sprint 5 delivered T-256 (identifier half), T-257 clone, T-258 create-backup, T-259 lab check, T-260 to T-262 and the I-4 doc item, T-263 config patterns, T-264 HA rows, T-265 docs, the flaky fuzz test fix and the live-check fixes. 36 of 39 points counted.
+- Sprint 6 candidates and retro actions RA-27 to RA-33 are listed in `senior-manager-handoff.md` and `proxmox-mcp/scrum/sprint-05/`. Everything below this section that talks about "Sprint 5 candidates" is history.
+- Lessons that bite: run `make check` as its own foreground command and send one report as the last action (reports were re-delivered many times when agents backgrounded it); check a backlog ID is unused before taking it; merge shared docs by applying the diff, never a whole-file checkout; mutation runners clear bytecode caches; plan every lab window with a reason, approval, stop time and node-hours.
+- Release path that worked: release developer branch from `sprint-5` (docs, tests, version bump, gates `check`/`repro`/`build`/`sbom`), integrator merge and push on rc=0, then the PR to `main` for the user, CI green on `main`, then the annotated tag and the Release workflow.
+- Lab nodes are torn down; build new ones on demand after asking the user.
+
 ## Sprint 5 candidates, in order
 1. T-256: build story for the output-scoping outcome (option B; identifier fields never clip and drop per row; caps need the live schema check; goldens only with Security; minor release with a Security-relevant entry).
 2. Clone and create-backup code (T-257, T-258) only after the decisions on the sketches and the Security conditions.

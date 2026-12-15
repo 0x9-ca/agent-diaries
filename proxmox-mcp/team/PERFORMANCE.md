@@ -208,3 +208,26 @@ Across the sprint, 2 Exceeds of 21 ratings (about 10 %), no Below.
 |-------|-------|--------|----------|
 | mgr-dev | Sprint 4 plan, build, merge, flaky-test fix, records | Meets | Delivered the whole committed sprint, `make check` re-run by the manager each time, no golden changed, and disclosed the integrator's push after a failed check at once and fixed the cause. Misses: the chained check-and-push instruction behind IMP-005; agent hand-backs went missing and branches had to be read instead |
 | mgr-qsec | sketch pre-reviews, T-246 sign-off, diff and live passes | Meets | Sketches answered point by point, one Medium design point raised, option B signed with conditions, Sprint 4 passed Security without blockers. Misses as it recorded them: `git add -A` pushed others' files, messages to dead agent ids, briefs without a hand-back line. Round-two ratings for three leads rest on handoff evidence only and are soft |
+
+## Sprint 5 (2026-12-15), rated by the Senior Manager
+
+Sprint 5 had no standing mgr-dev or mgr-qsec agent: I ran the manager work and the quality-and-security
+coordination directly, so the roles below are rated together, from the facts in
+`scrum/sprint-05/review.md` ("Manager performance data"). 11 ratings: 1 Exceeds (9 %), no Below. 1.2.0 shipped
+on 2026-12-15 (36 of 39 committed points counted; the clip half of T-256 moved to Sprint 6 by the user's decision).
+
+| Role | Tasks | Rating | Evidence |
+|------|-------|--------|----------|
+| live lab agents (three windows) | T-259 lab check, wave-3 live check, final re-check | Exceeds | The wave-3 run found a real Medium that no test or review had seen (the backup busy check was blind for a token without `Sys.Audit`), plus a Low and an Info; the final window proved both fixes on both versions with wire evidence and found one more Low. Each window was scripted, torn down and swept across all regions. This is the one rating the sprint's release gate depended on |
+| Security team (lead, reviewers) | reviews of T-256, T-257, T-258, T-263, Info items, live fixes; rulings | Meets | Two Medium findings in T-257 that the developer's own run could not see, 19 mutants on the live fixes, denylist fuzz of millions of strings, clear rulings including the cross-kind case. Misses: reports re-delivered many times after backgrounded gate runs |
+| developers | T-256, T-257, T-258, T-263, T-260 to T-262, flaky test, live fixes, release pass | Meets | Named mutants in every commit body, review changes closed one commit each, no golden changed without Security. Misses: an invented role name (ruled out), `git checkout` of a file discarded uncommitted edits (T-256), a stale-bytecode mutation rerun |
+| integrator | eight integration rounds | Meets | Plain pushes only, push only on rc=0, goldens checked by sha256, applied a shared-document diff instead of a whole-file checkout after seeing it would delete a paragraph. Miss: one trailer redo |
+| QA Lead | mutation checks, test review | Meets | Work is visible in the developers' and Security's diaries; no separate Sprint 5 diary, so the evidence is soft (RA-30 on bytecode caches) |
+| technical writers | 1.2.0 notes, setup sections, TEST_REPORT | Meets | Statements checked by running where possible and the unrunnable ones listed; the final TEST_REPORT section was written from a diary and said so |
+| PO | refinement, backlog | Meets | Honest counting (36 of 39, T-256 as 5 of 8) and clear sub-items. Miss: proposed an ID that was already in use (T-264) and rank collisions reached `sprint-5` before the integrator fixed them (RA-28) |
+| SM | planning, ceremonies, records | Meets | Planning and the closing records were complete and marked what could not be verified. Sprint 3 completion is still unrecorded |
+| records agent | review, retro, velocity | Meets | Marked the unverifiable items (lab window count, repeated reports) instead of filling them in; the lab window count was corrected afterwards from the diaries |
+| Manager (me, acting directly) | Sprint 5 plan, build, merge, release | Meets | Whole committed scope delivered, every gate rc read before each push, three lab windows with the user's approval each time, cleanup scoped conservatively. Misses: I said "T-263's prerequisite work" was in `sprint-5` before it was; I let repeated reports run before telling agents to run gates in the foreground and report once; the T-264 duplicate reached `sprint-5` |
+| Quality and Security coordination (me, acting directly) | rulings routing, live-fix cycle | Meets | The probe re-check was routed to a lab window as Security required before the tag. Miss: the lab-window count and cost were not tracked (RA-31) |
+
+Fix expected next sprint: gates run in the foreground with one report (RA-27), backlog IDs checked before use (RA-28), shared documents merged by diff (RA-29), lab windows planned with node-hours (RA-31).

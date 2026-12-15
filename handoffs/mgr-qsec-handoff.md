@@ -8,6 +8,13 @@ I may make small test-first fixes on `qsec/<topic>` branches, never `main`. Larg
 plans. I rate my team in `proxmox-mcp/team/PERFORMANCE.md` (Meets is the baseline, about 15 percent Exceeds at
 most, Below needs a written fix). Unfixed-flaw detail stays in the local `~/qsec-private` folder, never pushed.
 
+## State at the end of Sprint 5 (2026-12-15), read this first
+- 1.2.0 shipped. Security passed every Sprint 5 story (no High; Medium findings in T-256, T-257, and the live check were fixed before release). The final live window re-checked the busy-check probe and the taken-number wording on PVE 8.4.21 and 9.3.1; both held.
+- One accepted Low residual: a VM clone onto a number held by a container the token cannot see fails as a task instead of being refused up front. The ruling is in `proxmox-mcp/scrum/sprint-05/security-rulings-cross-kind.md`; the fix is backlog T-267 (a kind-independent pre-check; the endpoint and its privilege must be verified live first; goldens change, Security signs).
+- Sprint 6 Security items: the clip half of output scoping (T-256.2: design note first), `dropped` property (T-256.1), snapshot renewal and a per-node backup lock (T-258.1, T-258.2), config-pattern follow-ups (T-263.1, T-263.2), fuzz assertion hardening (T-266).
+- Process: gate runs go foreground with one report (RA-27); shared docs by diff (RA-29); "before the tag" items from a ruling go on the release checklist with an owner (RA-33).
+- Unfixed-flaw detail stays in the local private folder (the cross-kind note and earlier items); nothing new went into a public repo.
+
 ## State at the end of Sprint 4
 - Sprint 4 passes Security (no High or Medium). PR 8 is merged; the HA rows (`hastart`, `hastop` confirmed live on
   PVE 8.4 and 9.3; `hamigrate`, `harelocate`, `hashutdown` still pending) are pushed.

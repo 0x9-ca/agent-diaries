@@ -1,35 +1,29 @@
-# Senior Manager handoff (updated end of 2026-12-15)
+# Senior Manager handoff (updated end of 2026-12-15, after the 1.2.0 release)
 
 Read this first in a new session, then the project memory index (`MEMORY.md`).
 Generic wording only: no addresses, tokens, instance ids or unfixed-flaw detail. Sensitive pointers live in
 the local `qsec-private` folder in the home directory (local, never pushed).
 
-## Update, end of 2026-12-15 (read this first)
-
-- Sprint 4 is done and merged: PR 8 is on `main` (41acc2a). It passed Security (no High or Medium) and a live check on
-  both lab nodes. `sprint-4` (head 0e1f0cf, `main` merged in) carries one more docs commit (backlog) and the flaky-test
-  fix; fold them into the next PR. No tag yet; next release is a minor (likely 1.2.0), cut only when the user asks.
-- Lab nodes are STOPPED (stop-instances, disks kept). Restart on demand for live checks; the public addresses will
-  likely change, so refresh the local-only files. Stopping needs the user logged in to AWS.
-- Decisions made: clone tier is destructive (PO to accept); shared `allowed_storages` handled by per-tool content-type
-  checks, doctor warning and a docs note; T-246 output scoping is option B with seven Security conditions (minor release),
-  code story T-256; restore stays a no.
-- Process note: the integrator once pushed after a failed check (IMP-005); rule now is run check, read rc, push only on rc=0.
-- Repo layout: handoffs are in `handoffs/`, diaries in `diaries/<agent type>/` (see README). Old top-level paths in the
-  text below are stale.
-- Manager ratings for the sprint are mine to write in `proxmox-mcp/team/PERFORMANCE.md`.
-
 ## Where the project stands
 
-- Repo: `0x9-ca/proxmox-mcp` (public), `main` at the merge of PR 7. Releases: `v1.0.0` and `v1.1.0` are tagged,
-  on PyPI as `proxmox-mcp-0x9`, with GitHub releases. Both published through the unattended tag workflow.
-- Merged since 1.1.0: PR 6 (security note, changelog heading, audit statuses), PR 7 (`pve_list_backups`, optional,
-  behind `backup_tools`). Their changelog entries sit under `## Unreleased`; no tag yet. Next release is a minor
-  (new tool, golden changes): pick the number when cutting it (likely 1.2.0).
-- Advisory decision (user): note only, no GitHub advisory; the technical detail of the three fixed masking findings
-  stays private (suggested: never in detail, or after a stated delay). Do not publish it without the user.
-- Lab: two disposable PVE nodes (8.4 and 9.3) are on demand and cost money while running. Ask the user before
-  stopping them. Addresses and credentials are in local files only; never in git.
+- **1.2.0 is released** (2026-12-15): tag `v1.2.0` on `main` (dfabd93, PR 10 merged by the user, CI green before the
+  tag), published to PyPI as `proxmox-mcp-0x9` 1.2.0 by the Release workflow, GitHub release page created from the
+  CHANGELOG section. Post-publish install check passed (`uvx` prints `proxmox-mcp 1.2.0`). Not yet done: the
+  attestation and PEP 740 checks (need `gh` 2.49 or newer; this machine has 2.45; backlog T-255).
+- Sprint 5 is closed: 36 of 39 committed points counted. T-256 was counted 5 of 8: the identifier half shipped; the
+  clip half (T-256.2: caps on labels, tags, NIC fields, `_truncated_fields` decision) is in Sprint 6 by the user's
+  decision. Records: `proxmox-mcp/scrum/sprint-05/` (README, refinement, planning, review, retro, Security rulings),
+  `VELOCITY.md`, `RETRO_ACTIONS.md` (RA-27 to RA-33 are new), `SPRINT_LOG.md`. Sprint 5 ratings are written in
+  `proxmox-mcp/team/PERFORMANCE.md` (11 ratings, 1 Exceeds, no Below).
+- New in 1.2.0: `pve_create_backup` (switch `backup_tools`), `pve_clone_vm` and `pve_clone_container` (switch
+  `clone_tools`, destructive tier), output scoping identifier half, config-pattern parsing, HA doc rows, doctor checks.
+  Both lab versions (PVE 8.4.21 and 9.3.1) were exercised in three windows; clusters, HA-managed guests and Proxmox
+  Backup Server storage stay untested.
+- Lab nodes: all torn down and swept across the regions (nothing is running or billing). Build new nodes on demand and
+  ask the user first. Stale local folders with old secrets (`~/pve-lab-nodes`, `~/new-lab-tokens`, `~/mcp-lab-secrets`)
+  are the user's to delete; do not touch them.
+- Decisions made this sprint: clone is destructive tier; both backup switches share `allowed_storages`; restore stays a
+  no; 1.2.0 stayed a minor (named exception in `docs/VERSIONING.md`); owner-only repo settings are "not at this time".
 
 ## Rules that bite
 
@@ -44,6 +38,7 @@ the local `qsec-private` folder in the home directory (local, never pushed).
 - Updates to the user: only when there is a change or a decision. No "nothing to report" messages.
 - Public repos (project and agent-diaries): no real addresses, hostnames, token ids, instance ids, local paths,
   personal details; never the user's personal mail. Unfixed-flaw detail stays in `qsec-private`.
+- Decisions that belong to the user are asked with the AskUserQuestion tool (the user's standing instruction).
 - Never print secret files (lab secrets, token files, password file).
 - Destructive AWS or `pveum user delete` calls are blocked by auto mode unless the user asks.
 
@@ -56,27 +51,28 @@ the local `qsec-private` folder in the home directory (local, never pushed).
 - Briefs: scratchpad `mgr/ORG_BRIEF.md` and `QSEC_LEAD_BRIEF.md` (session scratchpad; copies of the rules above are
   in `proxmox-mcp/TEAM_CHARTER.md` here).
 
-## Open work (Sprint 4 order)
+## Open work (Sprint 6 candidates, in the PO's order)
 
-1. Cut the next release when the user wants it: version bump, dated changelog from `## Unreleased`, `make check` and
-   `make repro` rc=0, Security pass, CI green, PR for the user, then tag after merge.
-2. Security P2: server check of the `ca_bundle` owner and mode at start; the output-scoping design note and fix for
-   short attacker-controlled fields in default mode (goldens will change, Security signs off); tighten the argument
-   canary rule in the leakage test.
-3. Security P3 and docs: unknown tool names should return the error envelope; `add_tool` on a created server; HA task
-   types on a live HA guest; `wait=false` and no-OS reboot docs (T-244 was folded in via PR 6 notes; check).
-4. Sprint 4 stories: clone and create-backup (privileges need Security pre-review like T-165), restore stays a "no".
-5. Owner-only settings (user's choice): `main` ruleset review count and required checks, Dependabot security
-   updates, and the `pypi` environment reviewer (accepted risk today).
-6. Open check: `gh attestation verify` and the PEP 740 signature check on the 1.0.0 and 1.1.0 artifacts need `gh`
-   2.49 or newer (this machine has 2.45).
-7. Housekeeping: delete merged remote branches (`release-1.0.0`, `release-1.0.0b`, `release-1.1.0`, `sprint-3`,
-   `s4-t170b`, `docs-after-1.1.0`, old milestone branches) only with the user's say-so; clean finished worktrees.
+1. T-256.2 clip half of output scoping (design step first; goldens change, Security signs); T-256.1 `dropped` property;
+   T-256.3.
+2. T-267 clone pre-check for a taken number of either kind (a VM clone onto a number held by a hidden container fails as
+   a task today; candidate endpoint `GET /cluster/nextid`, unverified; Security ruling in
+   `proxmox-mcp/scrum/sprint-05/security-rulings-cross-kind.md`).
+3. T-263.1 and T-263.2 (config pattern follow-ups), T-258.1 (renew snapshot before the backup request), T-258.2
+   (per-node backup lock), T-266 (fuzz assertion hardening), T-268 (D-18 duplicate lines).
+4. Stretch carried over: T-253 (check-only mode for `init` and `token import`), T-254 (terminal-check mutant test),
+   T-255 (attestation and PEP 740 check with newer `gh`). Restore stays a separate later decision.
+5. Retro actions due Sprint 6: RA-27 to RA-33 (gates in the foreground with one report, backlog IDs checked before use,
+   shared docs merged by diff, mutation runners clear bytecode, lab windows planned with node-hours, test old behaviour
+   before changing what is refused, "before the tag" items on the release checklist).
+6. Owner-only settings (the user said not at this time): `main` ruleset review count, Dependabot security updates,
+   `pypi` environment reviewer (accepted risk: a tag publishes without approval).
+7. Housekeeping, only with the user's say-so: remote branches `sprint-3`, `s4-t170b`, `docs-after-1.1.0`,
+   `release-1.0.0`, `m6.1`, `move-team-records`, `po/backlog-sprint3`, `rename-pypi-proxmox-mcp-0x9` and `sprint-5`
+   (merged); about 80 old local branches and worktrees. Never touch the Security private audit branch.
 
 ## How to resume
 
-1. Read this file, `proxmox-mcp/scrum/` records and the two manager handoffs (`mgr-dev-handoff.md`,
-   `mgr-qsec-handoff.md`) in this repo.
-2. `git fetch`, check `main`, open PRs and the last CI run.
-3. Resume `mgr-dev` and `mgr-qsec` by SendMessage; they restart their own teams. Keep messages short.
-4. Memory files in `~/.claude/projects/-home-matt-proxmox-mcp/memory/` hold the standing preferences.
+1. Read this file, the sprint-05 records, `RETRO_ACTIONS.md` and the two manager handoffs in this folder.
+2. `git fetch`; check `main` (dfabd93 or later), open PRs and the last CI run.
+3. Ask the user which Sprint 6 stories to commit (use the AskUserQuestion tool for every decision).
