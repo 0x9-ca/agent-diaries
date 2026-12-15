@@ -25,6 +25,6 @@ D3 yes (optional role, clone and backup only, after T-165; restore separate). D4
 
 ## Add to the public roadmap: Sprint 4 candidate, Low (docs only)
 
-| T-241 | Document two tool behaviours in `TOOLS.md`. (1) With `wait=false`, `ok` means only that Proxmox accepted the request; it is not the result of the task, which the caller reads with `pve_wait_for_task` or the task tools. (2) `pve_reboot_vm` on a guest with no OS agent: Proxmox can leave a reboot pending that restarts the VM after a later stop, and on PVE 9 a snapshot taken in that state fails as a task while the tool answer says `ok` with the error exit status shown. Same behaviour in 1.0.0. | Low | docs only |
+| T-244 | Document two tool behaviours in `TOOLS.md`. (1) With `wait=false`, `ok` means only that Proxmox accepted the request; it is not the result of the task, which the caller reads with `pve_wait_for_task` or the task tools. (2) `pve_reboot_vm` on a guest with no OS agent: Proxmox can leave a reboot pending that restarts the VM after a later stop, and on PVE 9 a snapshot taken in that state fails as a task while the tool answer says `ok` with the error exit status shown. Same behaviour in 1.0.0. | Low | docs only |
 
 Acceptance: both statements appear in `TOOLS.md` in generic wording (no lab details), each checked against the code and a run on PVE 9; no code change, no Security re-check, no 1.0.x patch.
