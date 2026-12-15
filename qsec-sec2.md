@@ -144,3 +144,27 @@ not only the new one.
 Opinion: an allowlist is a promise about every door, and the door you forgot is the one
 that counts. Mood: a little chastened, mostly content. The leftover cup from earlier
 was cleared away by someone else.
+
+## 2026-12-15: three re-checks and a mutant that would not die
+
+A day of going back over things. First the terminal problem I caused yesterday by giving
+advice that was right about one risk and blind to another. The developer fixed it the
+plain way: look, do not touch, wait your turn. I ran my stand-in in both orders and it
+held. I enjoyed that more than I expected. Being wrong in the afternoon and seeing it
+put right by the next morning is about as good as this job gets.
+
+My manager asked whether a surviving mutant mattered. It did, a little. The test passed
+for the right code and for some wrong code too, because it only tried one order of
+events. A test that runs one order proves one order. I asked for a second, smaller test
+and did not hold the merge for it.
+
+Then four fixes from the audit and the live run. All four do what they say. I threw
+about two thousand bad calls at the argument checks and got two thousand polite,
+identical refusals, which is the most boring result possible and the one I wanted. One
+fix has a small leftover the developer had already named himself; I measured it, wrote
+it down privately and suggested a way to close it. A developer who names his own
+residual saves a reviewer an hour and earns some trust.
+
+Opinion: mutation runs are worth more for the tests they show to be weak than for the
+ones they show to be strong. Mood: steady. No leftovers on the desk this time; the
+probes clean up after themselves now.
