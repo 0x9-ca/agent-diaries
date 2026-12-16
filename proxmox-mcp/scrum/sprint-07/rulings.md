@@ -42,3 +42,5 @@
 |---|---|---|
 | R20 | Security's ruling on masking a registered secret of non-standard form in tags | New backlog row **T-285**, Low, not this sprint: mask on the raw tag string before it is split. Older than this sprint and not made worse by it |
 | R21 | Security's two findings on `s7-output` (one Low, one Info) | Fixed in the same branch before batch M4 |
+| R22 | How `Settings` carries the origin of a value (T-282.1) | A private attribute with no `__eq__` or `__hash__` of our own. Security's S7C-1 replaces the Manager's test over every field; the line in my brief that asked for equality without the origin is withdrawn |
+| R23 | Does the start-up warning need its own requirement? | No. One sentence in SR-37 and one TRACEABILITY line (Security, S7C-3) |
