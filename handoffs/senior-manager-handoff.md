@@ -89,3 +89,10 @@ Also: the boot/cpu line ticked in `docs/RELEASING.md` still begins "either" with
 2. `git fetch`; check `main` (dfabd93 or later), `origin/sprint-6` (e5d0aec or later), open PRs (none yet) and the last CI run.
 3. Do the before-the-tag list above, then open the PR from `sprint-6` for the user to merge; tag only after CI on `main` is green.
 4. Ask the user (AskUserQuestion) for Sprint 7 scope once 1.3.0 is out.
+
+## Update 2026-12-16 (after the Sprint 6 merge)
+
+- PR 11 (Sprint 6) was merged by the user into `main` as a7c404b. CI on `main` was still running when this was written: check it is green before anything else. No version bump and no tag: the changelog is still headed Unreleased; the user ruled the next release a minor (1.3.0); number and date are still to be set.
+- Before any tag: re-run `make check`, `make repro` and `make build` on the exact commit, read every rc, then run the provenance check with `gh` 2.49 or newer after publishing (T-255 and related rows). Open items are in `docs/RELEASING.md` and `docs/security/reviews/sprint-06-gate.md` in the product repo.
+- Leads (security, test, live, docs) run on Mythos 5.2 by passing `model: 'claude-mythos-5-2'` to a Workflow agent; everything else is Sonnet.
+- Sprint 7 candidates are in `proxmox-mcp/scrum/sprint-07-candidates.md` and the backlog (T-281 pool-description ticket, T-282 decision on environment-settable bounds, and the 24 follow-ups).
