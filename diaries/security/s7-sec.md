@@ -144,3 +144,25 @@ rule across two requirements.
 
 Hand-off (RA-39): s7-config read at 300ca2b, findings S7C-1 (Low), S7C-2 (Low, the Manager's), S7C-3 (Info); next: s7-output
 fix commit and its golden.
+
+## 2026-12-16, s7-output final read (5a01ba1) and its golden; s7-config signed (e7eb7bc)
+
+s7-output: PASS. The digest is bound to the signed form. The raw value is matched whole before any cleaning, and the
+cleaned value is matched again, so a digest that holds a registered secret is refused, not shown masked. A single read with
+an off-form digest fails as `upstream_invalid_data` with nothing of the value attached. I ran five mutants on the form (no
+raw check, a prefix match, no second check, lower case only, a 40-to-64 range); all were killed. My S7O-1 fix cuts where
+the split pattern ends, so the cut and the split can no longer disagree. Removing the empty-tag guard is safe today: I fed
+masked secrets, secret fragments, separator runs, a separator at the bound and over-long items through it outside the repo,
+and no tag came out empty. But nothing in the repository pins that, so I asked for one small test: no shown tag is empty,
+including a masked secret item. Info, test only.
+Golden: `s7-output-golden` from 5a01ba1, commit f72b6a3. Exactly four added `pattern` lines on `digest` (config and pending
+tools, VM and container), nothing else (JSON walk). sha256 of tests/security/output_models.golden.json:
+9fb0d5369b7c5faec9ab35323aac3c356b157e4d4c2bee405b8b06269563674b
+Checks: output, clip, redaction, dropped, qemu, lxc and pending read tests, 2463 passed; static checks rc=0. No full gate.
+
+s7-config at e7eb7bc: signed. The equality override is gone (pydantic's own `==` and generated hash are back), the warning
+line is true with no value in the file, the SR-37 sentence and the traceability line are in, and the threat model, attack
+surface, TOOLS and CONFIGURATION say "takes precedence". Config and doctor tests: 1141 passed; static checks rc=0.
+
+Hand-off (RA-39): s7-output-golden at f72b6a3 (local, scratch worktree wt-out); s7-config signed at e7eb7bc; next: whatever
+the coordinator queues (closing gate record, AC-04 entry).
