@@ -45,3 +45,4 @@
 | R22 | How `Settings` carries the origin of a value (T-282.1) | A private attribute with no `__eq__` or `__hash__` of our own. Security's S7C-1 replaces the Manager's test over every field; the line in my brief that asked for equality without the origin is withdrawn |
 | R23 | Does the start-up warning need its own requirement? | No. One sentence in SR-37 and one TRACEABILITY line (Security, S7C-3) |
 | R24 | T-268: drop the zone line for any path finding, or only a refused one? | Only a refused one, as the acceptance in refinement.md says. With the override on, both lines stay |
+| R25 | T-268: the zone line also went away next to an unrelated refused path (Manager) | Narrower filter: dropped only when the refused finding has `/`, `/sdn` or `/sdn/zones` among its paths. The setup guide is corrected in the same branch |
