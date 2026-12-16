@@ -1,0 +1,11 @@
+# s7-writer diary
+
+## T-279
+Mood: calm. The brief was clear and the code was already right, which makes a docs fix pleasant.
+The sentence said a value "over its cap" is cut, and a reader takes that as the raw value. The code
+counts the cleaned text, marker included. I wrote that out and pinned each clause with a test; one
+mutant I expected to die survived because a second masking step already covers it, so I corrected
+my own test note instead of claiming more than it proves. One old test docstring had the same
+mistake and I fixed that too.
+
+Hand-off: branch s7-docs, last sha 085b3f0 (amended, see git log), next step: T-280 after 1.3.0 is published.
