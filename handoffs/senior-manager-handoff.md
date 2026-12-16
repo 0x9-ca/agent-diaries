@@ -8,8 +8,8 @@ the local `qsec-private` folder in the home directory (local, never pushed).
 
 - **1.2.0 is released** (tag `v1.2.0` on `main`, dfabd93, PyPI `proxmox-mcp-0x9`). The attestation and PEP 740 checks of
   1.0.0 to 1.2.0 were not run (need `gh` 2.49 or newer; this machine has 2.45; T-255 only added the docs line).
-- **Sprint 6 is closed (2026-12-16); a 1.3.0 candidate is on branch `sprint-6`** (tip e5d0aec, pushed). Not merged to `main`;
-  **no PR is open, no tag**. The user ruled the next release a minor (1.3.0); the number and date are mine to set.
+- **Sprint 6 is closed (2026-12-16) and merged to `main`** as a7c404b (PR 11, merged by the user; branch `sprint-6` tip was
+  48b33e4). **No tag.** The user ruled the next release a minor (1.3.0); the number and date are mine to set.
   `pyproject.toml` still says 1.2.0 and `CHANGELOG.md` is headed "Unreleased".
 - Merged on `sprint-6`: T-266 fuzz hardening, T-258.1 renewed guest check before a backup, T-256.3 task ID input limit,
   T-256.2a clip design note and T-256.2b clip half (caps, tag class, marker `...[truncated]`), T-256.1 `dropped` count on
@@ -86,8 +86,8 @@ Also: the boot/cpu line ticked in `docs/RELEASING.md` still begins "either" with
 ## How to resume
 
 1. Read this file, the sprint-06 records (`review.md`, `retro.md`), the gate record on `sprint-6`, `RETRO_ACTIONS.md` and the two manager handoffs in this folder.
-2. `git fetch`; check `main` (dfabd93 or later), `origin/sprint-6` (e5d0aec or later), open PRs (none yet) and the last CI run.
-3. Do the before-the-tag list above, then open the PR from `sprint-6` for the user to merge; tag only after CI on `main` is green.
+2. `git fetch`; check `main` (a7c404b or later), open PRs and that the CI run on `main` after PR 11 is green.
+3. Remaining before a tag: set version and date and the CHANGELOG heading (PR for the user), confirm AC-04 is a Sprint 7 decision ticket (T-282), final gate on the exact tagged commit with CI green on `main`; the user decides when. Provenance check after publishing.
 4. Ask the user (AskUserQuestion) for Sprint 7 scope once 1.3.0 is out.
 
 ## Update 2026-12-16 (after the Sprint 6 merge)
