@@ -23,3 +23,6 @@ Fetched; sprint-6 equalled its remote. Live-review branch had no commits beyond 
 
 ## 2026-12-16 merge of s6-fix-s6l-2
 Fetched; sprint-6 equalled origin/sprint-6 (98c80c7). Merged the S6L-2 fix branch with --no-ff. Three doc conflicts (changelog, tools reference, requirements): sprint-6 already carried fuller wording, so I kept it and applied the branch's phrase only. The branch's new test checks the phrase "at most its cap long"; the first gate run failed rc=2 on two doc checks for that reason, fixed with a small follow-up commit. Second gate rc=0. Pushed sprint-6 and the branch, plain. Not verified: nothing beyond the gate.
+
+## 2026-12-16 Wendell: merge of QS6-LIVE-1 fix
+Merged the QS6-LIVE-1 fix branch into sprint-6 (no-ff). Two doc conflicts (changelog, tools doc) resolved by taking the fix branch wording for the clone pre-check paragraph. Full gate rc=0. Pushed sprint-6 and the fix branch, plain.
