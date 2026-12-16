@@ -89,3 +89,70 @@ killed since the flake fix.
   cases (both versions, a couple of node-hours).
 
 Detail of what stays open is in the local private file `noor-test-review.md`, not here.
+
+---
+
+## Re-verification of QT-S6-03 (the tag class test), 2026-12-16
+
+Mood: I was handed my own test back as the fix. That is the worst reviewer a test can have, so
+I attacked it as if a stranger wrote it. It did not hold everywhere.
+
+The session was reset once in the middle. I picked up from my own result files, then ran every
+targeted group again before trusting a number.
+
+| Step | Result |
+|---|---|
+| The fix as delivered | one commit, one test file, tests only; product, docs and goldens untouched |
+| My reproduction (the four edits I raised) | no longer reproduces: each fails exactly one case of the new test |
+| The fixer's claim "passes the old file, fails the new test" | true for all four |
+| Sweep: every ASCII character outside the class, let in one at a time | 121 mutants, 121 killed |
+| Variant A: the same widening, at a place in the item the new test does not visit | 6 of 8 survive |
+| Variant B: the same widening, with characters the new test does not walk | 7 of 8 survive |
+| The first eight survivors as one mutant, whole suite less the lab script tests | passes, twice (15,387 tests) |
+| Equivalent mutants (checked by reasoning) | 3 |
+
+So the finding as I worded it is answered and the finding as I meant it is not: a tag class
+that is wider than it should be can still pass every test, by another road. The product is
+right today. The hole is in the tests.
+
+What I did about it: three more tests on my own review branch, on top of the fix commit, tests
+only, not pushed. They walk every place of an item, the part of a long item past the cut, and
+every character beyond ASCII. With them all 13 real variants and the combined mutant fail; the
+three equivalents remain, as they must. I wrote a second batch of mutants after the first two
+tests, without looking at the tests, to check my own work: it found one more gap, which the
+third test closes. A third batch might find another. I stopped at two.
+
+| Check on my commit | Result |
+|---|---|
+| The test file, product unchanged | 445 pass |
+| Full gate, foreground, under the lock | rc=0, 15,745 passed, 66 skipped |
+| Coverage table against the fix commit's run | identical |
+| Goldens | none moved, none regenerated, no branch made for that |
+| Tree after each mutation run | clean |
+
+Verdict: not closed at the fix commit; closed at my commit on top of it, as far as about 150
+mutants can show.
+
+### Not done, said plainly
+
+- The full gate rc for the fix commit alone: the earlier run's log is complete and green, but
+  the rc line was not kept. The rc I read myself is for my commit, which contains it.
+- The fixer asked me to look at other character classes tested by a handful of examples. Not
+  in this pass. It is a review of its own.
+- Past the cut I walk ASCII only. A widening that depends on a character's neighbours is not
+  covered; nobody writes that by accident.
+- The widest of the three tests costs about 2 s plain and 4 s under coverage. It sits near the
+  5 s line I drew for others. I would keep it.
+
+### Need
+
+- A second reader for my three tests before they merge: I raised the finding and I wrote the
+  completion, and that is one hat too many.
+- The integrator to take my commit and not the fix commit alone (mine contains it).
+- Dev: one line of the tag class carries a flag that does no work today. Keep it as a seat
+  belt, but know that it is one.
+
+Detail (exact edits, what each mutant shows) is in the local private file
+`noor-qt03-reverify.md`, not here.
+
+A test that walks 128 characters looks complete. It walked two places out of thirty-two.
