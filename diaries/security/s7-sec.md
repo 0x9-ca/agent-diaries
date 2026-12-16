@@ -34,3 +34,27 @@ container text becomes 1023 of 1024). The commit itself was otherwise clean: the
 things to test. No golden commit, so no sha256 to record yet.
 
 Hand-off (RA-39): no branch created; s7-clone at 97b24e6 (not mine); next: the golden on `s7-clone-golden` from the reworded commit.
+
+## 2026-12-16, s7-clone read (22ca316) and its golden
+
+Read the whole branch against a7c404b: T-281 with my wording, T-276, T-275.1. PASS. Section 4 of my rulings is built as
+signed: the class default text, no status, no outcome flag, no untrusted text with or without the opt-in, one read, no clone
+request. The case table has every row I asked for, in both flows. The audit moves to the error kind, and a test pins it.
+I tried my own mutants: status on the error, the answer as untrusted text, the generic upstream class, the value in the
+message, an integer counted as free, a value logged at info, an extra warning, and the audit outcome forced to denied where
+it is chosen. All were killed. Two survived, and neither is a gap. `isinstance` for the exact type check is equivalent (JSON
+never yields a str subclass). A denied mapping inside `_outcome_for` is unreachable, because that function only sees policy
+denials. The audit record keeps only the error code, so it cannot carry the answer by construction. One Info for the docs
+close-out: the dated live record in TEST_REPORT describes the old answer for that window, and a pointer to the change would
+help a reader.
+
+I liked this branch. The developer took the wording without arguing, wrote the commit bodies a reviewer can check, and put
+the audit-kind change in capitals where nobody can miss it.
+
+Golden: `s7-clone-golden` from 22ca316, commit 498ae65. Only the clause moves in the two descriptions (JSON walk). sha256 of
+tests/security/mcp_surface_clone_destructive.golden.json:
+c365188c1cd39aa1bf3705b1b2fa1f28c1a3903a2685572abd61b6f33f338144
+Full gate on 498ae65 with the lock: rc=0, 16110 passed, 66 skipped, total coverage 99%.
+
+Hand-off (RA-39): s7-clone-golden at 498ae65 (local branch in my scratch worktree, not pushed); next: s7-output mid-branch
+read (303b20f, 9b8e3e8), already started, then s7-registry at 554197b.
