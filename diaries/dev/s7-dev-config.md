@@ -9,3 +9,5 @@ Wrote the failing tests first, then the code, then killed five mutants by hand. 
 Wording: kept it plain, saying what is happening and what to do. The boss's brief was clear and the owner's decision left no room for guessing.
 
 Hand-off: branch s7-config, commit 300ca2b, next step: Manager check, Security read, merge batch M6.
+
+Review fixes: branch s7-config, fix commit 26d1cd1 on top of 300ca2b. Dropped my equality override (a hand-written == on the limits class is where a limit can quietly stop counting; fair), and the line now says precedence, not replaces, since the file may not set the key. Next step: integrator batch M6.
