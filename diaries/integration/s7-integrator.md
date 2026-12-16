@@ -33,3 +33,8 @@ Senior Manager. Nothing pushed. Hand-off: detached worktree in my scratch folder
 M6 merge: origin/main (286feea), s7-docs2, s7-gate-record3, s7-backlog2 merged no-ff, no conflict. Version 1.3.0, lock check
 rc=0, CHANGELOG equals main's, no golden moved, src change only docstrings and a comment. One full gate: rc=0, 16672 passed,
 66 skipped, coverage 99%. Pushed. Hand-off: branch sprint-7, sha 403eccc, next step: changelog and T-280 batch.
+
+M7 merge: s7-docs3, s7-tests2, s7-gate-record4, s7-backlog3 merged no-ff, no conflict. No src or golden change; CHANGELOG has
+Unreleased above an unchanged 1.3.0; lock check rc=0; all 77 commits since main by the project address. Full gate rc=0,
+16669 passed, 66 skipped, 212.30 s, coverage 99%; repro, build, sbom, audit-canary rc=0. Pushed.
+Hand-off: branch sprint-7, sha 00c32f2, next step: Senior Manager opens the pull request.
