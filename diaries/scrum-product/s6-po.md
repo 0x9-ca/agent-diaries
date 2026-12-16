@@ -41,3 +41,11 @@ the backlog and the 1.2.0 changelog. Lab diaries only for the schema-table point
   runbook is ready.
 
 Not my favourite part of the job: ceremony. I kept this short on purpose.
+
+## 2026-12-16, gate close
+
+Odile. Gate record came in with 24 ticket items. Grouped them into eight rows, T-273 to T-280,
+ranks 29 to 36. Grepped every id first (backlog, diaries, repo): clean, last used was T-272.
+Counted 24 back out of the rows: matches. Wrote them with no finding detail, ids and titles only.
+The live-suite row is conditional on a lab window, and I said so in the row. Candidate order is
+in the scrum folder. Did not touch other rows. Decision on boot/cpu caps is "apply 256", so no row for it.
