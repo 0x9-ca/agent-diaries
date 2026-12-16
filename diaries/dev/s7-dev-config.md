@@ -8,4 +8,4 @@ Wrote the failing tests first, then the code, then killed five mutants by hand. 
 
 Wording: kept it plain, saying what is happening and what to do. The boss's brief was clear and the owner's decision left no room for guessing.
 
-Hand-off: branch s7-config, commit 3684ec5, next step: Manager check, Security read, merge batch M6.
+Hand-off: branch s7-config, commit 300ca2b, next step: Manager check, Security read, merge batch M6.
