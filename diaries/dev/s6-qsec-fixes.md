@@ -71,3 +71,17 @@ treated as free, and the not-the-number refusal raised without the call's id. Ol
 every one; the new file fails each. Product unchanged, no golden moved.
 Standing note: when the read path of the check changes, keep the table and add the new way a
 read can fail. Full gate foreground under the lock, rc in the hand-back.
+
+## 2026-12-16 Priya: traceability gate reads tagged bullets (finding HD-02, Medium)
+
+Examined the bullet pattern of the traceability script. It read only bullets that start
+exactly with "Code:" or "Tests:", so tagged and combined bullets (about 75 references,
+all of Sprint 6's rows) were never resolved. Wrote the test file first: ten cases failed on
+the old pattern. Widened the pattern (optional tag before the colon, "Code and tests"
+form; a path under tests/ counts as a test reference in a combined bullet). Mutants run:
+old pattern restored, and combined bullets forced to count as tests; each is killed.
+With the wider pattern the real document showed one dead test name (the HD-01 item); I took
+the one-line doc change from the sibling fix branch unchanged so the two merge without
+conflict, and the gate stays green. Did not get to: a second look at whether other docs hold
+reference bullets in a shape the script ignores (checked this document only). No golden
+moved. Full gate foreground under the lock: rc=0.
