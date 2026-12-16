@@ -27,7 +27,7 @@ where the Senior Manager judges the task needs or allows it.
 - [x] technical-plan.md (PM)
 - [x] manager-review.md (Manager)
 - [x] planning.md (SM)
-- [ ] daily-NN.md (one per batch of reports; RA-12): daily-01 written
+- [ ] daily-NN.md (one per batch of reports; RA-12): daily-01, daily-02 written
 - [ ] review.md
 - [ ] retro.md
 - [ ] VELOCITY.md row (RA-26), naming the counting rule (RA-37)

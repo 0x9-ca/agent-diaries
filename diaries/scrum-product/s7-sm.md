@@ -16,3 +16,7 @@ Hand-off (RA-39): branch none (records only, in ~/agent-diaries), last sha see t
 ## 2026-12-16, daily-01
 Wrote daily-01 from the diaries and the Senior Manager's facts; my table says "as reported" wherever I saw only a diary line. The diaries for tests and hygiene read as finished while the brief says in build, so I wrote the diary state and flagged that I did not see the shas.
 Hand-off (RA-39): no branch; records in ~/agent-diaries; next step: daily-02 at the next batch of reports, then the close.
+
+## 2026-12-16, daily-02
+Wrote daily-02. Counted merged stories only: 10 of 25; Track A waits on the owner. I lifted the retro lines the Senior Manager asked for, including the one about their own brief, as written.
+Hand-off (RA-39): no branch; next step: daily-03 at the next batch, then review, retro and the velocity row at the close.
