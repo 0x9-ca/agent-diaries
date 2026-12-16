@@ -73,3 +73,14 @@ requirement id; I left it and said so.
 
 Hand-off: branch `s7-output`, last sha b25da6c, next step: Security regenerates the output golden
 for T-271 and reads it; then the gate on the tip (RA-39).
+
+## 2026-12-16, fourth stretch: `s7-wording`
+
+Security caught that my reworded clone description kept an old false claim: the task ID is not an
+argument, Proxmox returns it. I reworded the sentence and missed what it said. Lesson noted: when
+rewording, check the claim, not only the words. Looking for the same claim elsewhere found it
+once more, in the task status record that every task-starting tool returns. Both corrected in one
+commit, each clause checked in the code first.
+
+Hand-off: branch `s7-wording`, last sha b103e1e, next step: Security regenerates the output golden
+(20 description lines) and reads it (RA-39).
