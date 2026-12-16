@@ -16,8 +16,9 @@ scratchpad and were lost.
 
 ## Git
 - Code and product docs: work in your own worktree on branch `s7-<story>` cut from `sprint-7`. Small commits, subject
-  `T-xxx: ...`, neutral wording, no finding detail beyond the id and the generic title. Identity is already configured; do not
-  change git config. Never use a personal mail address.
+  `T-xxx: ...`, neutral wording, no finding detail beyond the id and the generic title. Identity is already configured in
+  both repos (the project address); check `git log -1 --format=%ae` after your first commit and stop if it is anything else.
+  Do not change git config.
 - You commit; you do not push. Only the integrator pushes, plain pushes, never `main`, never force. Nobody opens PRs, tags or releases.
 - `~/agent-diaries` is one shared clone: write only your own files, `git add <explicit paths>`, `git commit -- <explicit paths>`,
   then a plain `git push`. Never `git add -A`, stash, reset, rebase or checkout there. If the index is locked, wait and retry.
