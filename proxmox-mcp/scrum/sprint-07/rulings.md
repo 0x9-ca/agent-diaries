@@ -24,3 +24,14 @@
 |---|---|---|---|
 | O1 | When to release 1.3.0 | **Now**, from the reviewed Sprint 6 content. The owner merges the pull request; the Senior Manager pushes the tag once CI on `main` is green | Track A starts at once. Sprint 7 work ships later, as 1.4.0 if T-273 lands |
 | O2 | D8: the three clone limits that can be set from the environment | **Warn at start-up** (T-282.1). Refusing them waits for a major release | T-282.1 is committed, T-282.2 is not scheduled. AC-04 is settled: the owner keeps the settings documented, with a warning to follow in the next release (R9) |
+
+## On the Manager's review (`manager-review.md`), 2026-12-16
+
+| # | Question | Ruling |
+|---|---|---|
+| R14 | The eight changes to branches, order and merges | Accepted as written, with batches M1 to M7. D8 is answered, so `s7-config` needs nothing more from the owner |
+| R15 | Who starts agents | The Senior Manager starts them, with the Manager's section 3 facts in each prompt. The Manager checks each hand-back (section 4) and releases the merge batches |
+| R16 | One more independent read | Accepted: one Fable agent with a fresh context reads the whole `sprint-7` diff against a7c404b at the close, before the review |
+| R17 | Models | Opus for the Security Engineer and T-273, Fable for the closing read, Haiku for T-254 and T-268, Sonnet for the rest. Effort medium, high for Security, T-273 and the closing read |
+| R18 | T-253 | Not started this sprint unless Security's queue is empty after M4 |
+| R19 | R7 and integers | An integer answer is treated like every other success answer that is not the number: upstream-data error, no request sent. The Security Engineer confirms |
