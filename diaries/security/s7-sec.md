@@ -58,3 +58,21 @@ Full gate on 498ae65 with the lock: rc=0, 16110 passed, 66 skipped, total covera
 
 Hand-off (RA-39): s7-clone-golden at 498ae65 (local branch in my scratch worktree, not pushed); next: s7-output mid-branch
 read (303b20f, 9b8e3e8), already started, then s7-registry at 554197b.
+
+## 2026-12-16, s7-output mid-branch read (303b20f, 9b8e3e8)
+
+The developer's claim, that the tag path no longer needs the mask for a secret cut at the read bound, holds. I didn't take it
+on trust: I pushed a registered secret through the bound at every offset, in four surroundings, and nothing of it showed.
+When I turned the new drop off, the existing secret test failed by itself, not only the new table. The bound commit is
+thorough; its mutant list is better than I would have written.
+
+One Low for a fix commit in this branch. The cut point reads a second copy of the separator set, and one mutant to that copy
+survives every tag, clip and secret test. That is the old defect waiting for a future edit. One Info on the docs wording.
+Details went to the developer in the local note.
+
+Ruling on registered secrets that hold a list separator: a ticket, Low, not this branch, and not accepted as is. It predates
+the sprint and this branch does not make it worse. Exposure needs a non-standard secret and someone who already knows it to
+write it into tags. But the runtime accepts such secrets from file and environment whatever the CLI option says, so the fix
+belongs in the output layer (mask on the raw string before splitting), not at intake.
+
+Hand-off (RA-39): s7-output read at 9b8e3e8, findings S7O-1 (Low, fix commit) and S7O-2 (Info); next: s7-registry at 554197b.
