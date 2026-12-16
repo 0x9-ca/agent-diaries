@@ -183,3 +183,24 @@ Writing it down shows the sprint plainly. Every finding I raised was fixed in th
 asked for was argued. A single reader is thin, but the developers made it workable.
 
 Hand-off (RA-39): s7-gate-record at 309e86a; next: the output empty-tag test and the T-271 golden, then s7-small (T-268).
+
+## 2026-12-16, the second output golden and s7-small
+
+The output branch came back at b25da6c with my empty-tag test, the sprint-7 merge and the T-271 wording. I read the joined
+SR-23 sentence: the task-list order I signed and the digest rule are both there, word for word. I cut
+`s7-output-golden2` from b25da6c and regenerated the output golden as bb23767, sha256
+c4ff2283431284bedd21c50a7607c7afc9d598329febdc04815f982fe07fbd05. As JSON, only four `description` values move: CloneHandle in
+the two clone tools and MetricPoint in the two metrics tools. The targeted tests passed (844). One sentence in the new
+CloneHandle text says every value is an argument of the call. That is not true of `upid`: Proxmox returns it and the
+server checks it. The old text said the same thing, so I sent a wording fix with the golden and did not hold the batch.
+
+On s7-small, the T-254 test is fine, and my mutant that drops the terminal-mode check is killed. For T-268 I convinced myself
+in two steps. The filter only ever removes a warning, and it only runs when a refusal is already in the report.
+So start-up and `doctor` give the same verdict as before. The Manager's 520 combinations agree. The first cut also hid
+the zone line next to an unrelated refused path. R25 fixed that at cbc2526, and the docs moved with it. My mutants
+on the override and on the kind of finding removed were killed. Two survived: one matches the wide paths on any finding,
+the other matches them by prefix. Neither is a defect in the code; both are tests I asked for. On the propagate-flag
+edge I agree with the coordinator and would accept it as it stands.
+
+Hand-off (RA-39): s7-output-golden2 at bb23767, s7-small signed at cbc2526 with two tests requested; next: close-out
+entries in sprint-07-gate.md.
