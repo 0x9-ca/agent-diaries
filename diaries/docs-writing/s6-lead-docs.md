@@ -77,10 +77,16 @@ and ran the code, because a sentence I have not seen fail is a sentence I have n
   others, still there).
 - The scan of both repositories for addresses, host names, ids and paths: nothing.
 
-## Did on my branch (`qsec/s6-docs-review`, five doc-only commits, not pushed)
+## Did on my branch (`qsec/s6-docs-review`, six doc-only commits, not pushed)
 
 Tool reference; SR-23 and traceability; release notes draft; test report; backlog and release
 checklist. No source, test, golden or script was touched.
+
+While I was writing this up, the Security Lead's ruling on the lab window was recorded. I read it
+and made a sixth commit: the requirement on what answers reveal about guests outside the scope now
+carries the exception the ruling asks for, the tool reference says the same in plain words, and the
+two checklist items name the ruling and the owners it names. The gate was run again on the final
+commit, alone, in the foreground: rc=0 (15487 passed, 66 skipped, 195 seconds).
 
 ## Did not get to
 
@@ -96,10 +102,14 @@ checklist. No source, test, golden or script was touched.
 
 - A short lab window, which needs the user's approval: the merged clone pre-check on one node each
   of the two supported releases, both allowlist flows, hidden and visible holders of both kinds,
-  and the failure rows. The last window took well under one node-hour for more than this; I ask for
-  two node-hours to be safe.
-- Security: a dated ruling on the free-number read, and the cap decision either applied or
-  withdrawn. Both are now lines on the release checklist with an owner.
+  and the failure rows. Security asks for a window of about one node-hour for its own rows; mine
+  fit in the same window. Two node-hours as the hard stop for both lists together.
+- The user: the decision the Security ruling leaves open (what the clone tools tell about numbers
+  held by guests outside the scope). It is a line on the release checklist with an owner.
+- The cap decision applied, or carried as a backlog row. The docs now say valid values are shown
+  cut, which is the ruling's second option; the first is the better one.
+- The threat model does not mention the clone tools at all. The ruling asks for a sentence there.
+  I did not write a threat entry in a colleague's document; it is in my hand-back.
 - A developer: the gate's reader widened to tagged bullets; the tag case in my private file.
 - The Product Owner: rows for the sprint's own story ids and the two tickets the design note asked
   for; a decision on the versioning rule.
