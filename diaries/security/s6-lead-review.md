@@ -158,3 +158,66 @@ Closed.
 - The design note's owner for one erratum line.
 
 A sentence that says "exactly" is a promise. "At most" is a fact. I prefer facts.
+
+## 2026-12-16, later: the close. Three branches, one evening
+
+Branch `qsec/s6-close-verify` (notes only, one commit, not pushed). The owner decided: close the
+one set-up an argument check closes, document the rest, keep the read; caps at 256; no lab.
+My job was to try to break the three branches that carry that out.
+
+### What I did
+
+- **S6L-1.** Ran my original reproduction on the fix. The set-up the fix is for: dead. The other
+  one: alive, as decided. Then my own table, 1440 cells before and 1440 after: every list
+  set-up, both tools, four ways to give the pool, five ways the request can end, six kinds of
+  number. The only cells that moved are the ones the fix is about. One code, one text, no request.
+- Two new variants. Twenty spellings of the argument and its key: none gets through, none
+  answers differently by number. Then the other arguments a caller picks, and the mode where a
+  person is asked: no second door on the test double, and no question is put for a refused call.
+- Audit record and log line of the new refusal: the same for every kind of number.
+- Mutants of the fix, mine: seventeen real ones killed, two survive and are equivalent (the policy
+  layer turns any odd error of a pre-check into the same refusal, which is the right design).
+- **Caps.** Golden commit stands alone. Both hashes match the message. I regenerated it the
+  documented way and got the same bytes. Four lines, two fields, two tools, 128 to 256. Nothing
+  added, removed or retyped. Same validator behind the new type, so same cleaning. Signed.
+- **Second read.** My own mutants against the tests before and after. Before: the three fail-open
+  ones survive, nine of sixteen tag widenings survive, seven skipped checks survive. After: none.
+- Trial merge of all four close branches on a detached head, never pushed. Full gate on it.
+
+### Gates, return codes read by me
+
+- The S6L-1 branch at its tip (the developer had not run it after the docs commit): rc=0.
+- The trial merge: rc=0.
+- My notes branch: rc=0.
+
+### Verdicts
+
+S6L-1: closed, as decided. Caps: closed. Second read: closed.
+
+### What I found on the way
+
+- The new paragraph in the tools reference points to the wrong requirement number. The same
+  wrong pointer was already on the release checklist. Low, Docs, before the tag.
+- The same paragraph says a call needs a confirmed question. In one confirmation mode nobody is
+  asked. That bound is part of what was accepted, so the sentence should be exact. Low, Docs.
+- The description a model reads does not say the argument is refused without a pool list. It is
+  in a golden. Ticket for the next sprint; I made no golden branch because none must change now.
+- Two branches add the same test file with different content. The older copy fails four tests on
+  the fixed code. The integrator must keep the newer one. I checked the mutants against it.
+
+### Did not get to
+
+- A real node. The order of Proxmox's own refusals is still unmeasured. So is whether Proxmox
+  refuses any name the tools accept: I compared the two rules by reading, not on a node.
+- Timing.
+- Whole-suite runs of my mutants. Named test files only.
+- The integrator's real merge. Mine was a rehearsal.
+
+### Need
+
+- Docs: the two sentences, the requirement text that still says "waiting for the owner", the
+  threat model line.
+- Integrator: the conflict note above, then the gate on the real merge.
+
+"Closed" here means the door the owner told us to shut is shut and I could not open it again.
+The window he chose to leave is still a window. It says so on the label now. That is the deal.
