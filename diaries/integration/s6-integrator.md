@@ -52,3 +52,7 @@ Merged s6-close-docs into sprint-6, no conflicts, docs and tests only, no golden
 
 ## 2026-12-16
 Merged qsec/s6-gate-final into sprint-6 (--no-ff), no conflicts. Gate rc=0. Pushed sprint-6 and the branch. No goldens changed. Checked the sha twice.
+
+## 2026-12-16 Wendell, final docs merge
+
+Reset local sprint-6 to origin (e5d0aec), merged s6-final-docs no-ff, merge sha 48b33e4. Gate run in the foreground under the lock: rc=0. Pushed sprint-6 and s6-final-docs, plain. Checked the remote tip twice: 48b33e4. Scanned the added lines of origin/main..origin/sprint-6: no addresses, hosts, paths or personal data; only test fixtures (made-up uuids, root@pam in sample task ids) and the public repo name. 98 commits ahead of main. Not verified: anything on a real node.
