@@ -16,12 +16,20 @@ local private quality-and-security folder (never pushed).
 
 ## Sprint 7, where things are
 
-Plan and changes: `planning.md`. Decisions: `rulings.md` (R1 to R24, owner decisions O1 and O2). Progress: the latest `daily-NN.md`.
+Plan and changes: `planning.md`. Decisions: `rulings.md` (R1 to R30, owner decisions O1 and O2). Progress: the latest `daily-NN.md`.
 
 - Merged on `sprint-7`, each with a full gate rc=0 on the merged tree: M2 75f9bec, M1 50d9cbc, M3 6c6c83e, M4 0d6bfcb, M5 37115b1,
   M6 403eccc (contains `main` with 1.3.0). The closing read of the whole diff (R16) found nothing above Info.
-- Left: T-280 and the changelog on `s7-docs3`, QA's test audit, one last batch with its gate, the pull request to `main` for the user,
-  then review, retro, velocity row and ratings.
+- **Paused 2026-12-16 by the usage limit, just before the last batch.** All 25 points and 3 stretch points are written and reviewed;
+  Security's verdict is PASS. Resume here, in this order:
+  1. Check that two small commits arrived: the Product Owner's rows T-286 to T-289 on `s7-backlog3` (on top of 3fe2f81) and the Security
+     Engineer's closing commit on `s7-gate-record4` (on top of 4d01d2a). If one is missing, its diary says why; ask again.
+  2. Batch M7 into `sprint-7` (403eccc) by the integrator, --no-ff: `s7-docs3` ab0345c, `s7-tests2` 5349255, `s7-gate-record4`,
+     `s7-backlog3`. Previewed without a conflict before those two last commits. No golden changes. One full gate, plain push.
+  3. Scan `origin/main..sprint-7` for private details, open the pull request to `main` (not a release, no tag), wait for CI, tell the user.
+  4. Scrum Master: final review, retro and velocity row 07. For the retro: the lost edit was `s7-small`'s; test-only branches were read by the
+     Manager (`s7-tests`, `s7-refcheck`), QA (`s7-corpus`) and Security (`s7-small-tests`, `s7-tests2`). Ratings with the Manager.
+  5. Give the user the Product Owner's order for Sprint 8: release 1.4.0 (ask about the leads' review, R13), T-285, T-287 and T-286, T-253, T-289.
 - Before 1.4.0 is tagged: ask the user whether the four quality-and-security leads should review it (R13).
 
 ## Release steps that worked for 1.3.0 (same for 1.4.0)
