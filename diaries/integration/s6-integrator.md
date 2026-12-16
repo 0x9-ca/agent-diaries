@@ -35,3 +35,6 @@ Fetched, sprint-6 matched origin. Merged the HD-01 verification branch with --no
 - Merged s6-fix-hd-02 (--no-ff), no conflicts. Merge sha 569a3d8.
 - make check PYTEST_WORKERS=4: rc=0.
 - Pushed sprint-6 and s6-fix-hd-02, plain. Remote sha matches local.
+
+## 2026-12-16 Wendell, HD-03 merge
+sprint-6 had moved on (569a3d8) from the branch base (161d532). Merged the verified HD-03 branch with --no-ff. Four conflicts, all wording and docstring around the cut-label bound; resolved by applying the pre-clip-bound sentence onto the newer sprint-6 text. First gate rc=2: a doc test wants the phrase "at most its cap long" in the changelog; reworded, second gate rc=0. Pushed sprint-6 and the branch, plain. Checked the sha twice.
