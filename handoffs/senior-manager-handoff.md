@@ -29,7 +29,7 @@ Plan and changes: `planning.md`. Decisions: `rulings.md` (R1 to R30, owner decis
   3. Scan `origin/main..sprint-7` for private details, open the pull request to `main` (not a release, no tag), wait for CI, tell the user.
   4. Scrum Master: final review, retro and velocity row 07. For the retro: the lost edit was `s7-small`'s; test-only branches were read by the
      Manager (`s7-tests`, `s7-refcheck`), QA (`s7-corpus`) and Security (`s7-small-tests`, `s7-tests2`). Ratings with the Manager.
-  5. Give the user the Product Owner's order for Sprint 8: release 1.4.0 (ask about the leads' review, R13), T-285, T-287 and T-286, T-253, T-289.
+  5. Give the user the Product Owner's order for Sprint 8: T-285 first, then release 1.4.0 with it (ask about the leads' review, R13), T-287 and T-286, T-289, T-253, T-288 (`scrum/sprint-08-candidates.md`).
 - Before 1.4.0 is tagged: ask the user whether the four quality-and-security leads should review it (R13).
 
 ## Release steps that worked for 1.3.0 (same for 1.4.0)
