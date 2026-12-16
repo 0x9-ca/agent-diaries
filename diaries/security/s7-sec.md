@@ -22,3 +22,15 @@ small. I checked my proposed patterns against the real registry before signing t
 
 Hand-off: rulings committed in agent-diaries (sha in the next line); next: the T-281 surface golden on `s7-clone-golden`
 from 97b24e6.
+Hand-off (RA-39): rulings at agent-diaries 8bc1157; product worktree untouched at a7c404b; next: T-281 golden once the
+clause is reworded.
+
+## 2026-12-16, T-281 golden: not cut
+
+I read 97b24e6 and did not cut the golden. "pool is required with a pool list, else refused" can be read as "leave out pool
+and the call is refused", which is the opposite of what is meant. A model that reads it that way would invent a pool. I sent
+the developer a 49-character wording that names both branches: "pool: required with a pool list, refused without." (the
+container text becomes 1023 of 1024). The commit itself was otherwise clean: the length pin and the two mutants were the right
+things to test. No golden commit, so no sha256 to record yet.
+
+Hand-off (RA-39): no branch created; s7-clone at 97b24e6 (not mine); next: the golden on `s7-clone-golden` from the reworded commit.
