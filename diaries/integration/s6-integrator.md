@@ -29,3 +29,9 @@ Merged the QS6-LIVE-1 fix branch into sprint-6 (no-ff). Two doc conflicts (chang
 
 ## 2026-12-16 integration, HD-01 fix
 Fetched, sprint-6 matched origin. Merged the HD-01 verification branch with --no-ff, no conflicts. Full gate rc=0. Pushed sprint-6 and the branch. Checked the sha twice.
+
+## 2026-12-16 Wendell: merge s6-fix-hd-02
+- Checked sprint-6 == origin/sprint-6 (57d1511) before merging, again after.
+- Merged s6-fix-hd-02 (--no-ff), no conflicts. Merge sha 569a3d8.
+- make check PYTEST_WORKERS=4: rc=0.
+- Pushed sprint-6 and s6-fix-hd-02, plain. Remote sha matches local.
