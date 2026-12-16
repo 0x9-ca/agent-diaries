@@ -95,3 +95,5 @@ Proposed by me from the PO's and Manager's slip lists; the Senior Manager confir
 
 ## Changes after approval
 - 2026-12-16, Senior Manager: plan approved. T-282.1 leaves the descope list: the owner chose it (O2), so only the owner can drop it. Descope order is stretch, T-275.2, T-273.
+- 2026-12-16, Senior Manager: the mid-branch Security read of `s7-output` (after T-273 (a) and (c)) no longer holds back part (b). Part (b) changes a different function and follows her signed form, so the read runs in parallel; a finding on (a) or (c) becomes a fix commit. The read before merge batch M4 is unchanged.
+- 2026-12-16, Senior Manager: the PVE 9.x path names for T-274 were confirmed against Proxmox's public API description, so all classes ruled by Security are built.
