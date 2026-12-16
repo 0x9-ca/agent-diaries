@@ -36,3 +36,22 @@ tagged bullets first: that was the only broken one. Named mutant: put the refere
 I did not widen the gate script itself (a separate finding); the new test is the stop-gap.
 Full gate foreground under the lock, result in the hand-back. Branch s6-fix-hd-01, committed,
 not pushed. No goldens touched.
+
+## QS6-LIVE-1 (Priya): clone pre-check and the status text
+
+The "taken number" test of the clone free-number read leaned on the status text of the answer,
+which was only measured on a direct connection and through a hop that copies it. Chose the
+variant that reads only parts a hop keeps: status 400 plus an error on the number's key; the
+status text is no longer read. The read sends one validated number, so a 400 blaming that key can
+only mean "not usable". Wrote the tests first: the fake and fixtures now carry the body message
+field the live answers have, and a new case runs both recorded versions through six forms of the
+status text (live, canonical, empty, default, no full stop, trailing space), on both clone
+tools, with the untrusted-text opt-in on. Saw the canonical form fail, then changed the one
+function. Named mutants (reason required again, status test dropped, key test dropped): each
+fails a different part of the file; ran all three by hand. One old negative case (a 400 with a
+foreign status text) moved: it was only "failed" because of the text.
+Docs: tools reference and change notes now say what was checked live and what was not (a hop
+that rewrites the text was tested only with recorded answers, not a real hop).
+Not done: the older 500-with-phrase mapping and the SDN hint read the status text too; same
+dependency, separate decision for Security. No golden moved. Full gate under the lock, see the
+hand-back for the rc.
