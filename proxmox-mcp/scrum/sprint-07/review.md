@@ -41,7 +41,7 @@ O1 release 1.3.0 now; O2 warn at start-up, refuse only in a major (T-282.1); own
 T-253 not started (R18; Security's queue was never empty). T-278, T-282.2, T-258.2, T-263.x left out as planned. T-285 raised (Low, not this sprint).
 
 ## Not verified by me
-The Security Engineer's full finding list (I counted from the diaries); every rc and count is as reported to me. The merge to `main` has not happened: pull request open, waiting for the user.
+The Security Engineer's full finding list (I counted from the diaries); every rc and count is as reported to me. The merge to `main` came after this review was written: merged by the user as 61e7267 (pull request 13), CI green.
 
 ## Backlog changes
 T-285 added (R20); T-283 and the splits added by the PO; statuses corrected under R27 (PO).

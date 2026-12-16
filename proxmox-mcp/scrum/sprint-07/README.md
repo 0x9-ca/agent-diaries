@@ -1,6 +1,6 @@
 # Sprint 7 (finish Sprint 6's release items, then the review follow-ups)
 
-Status: closed 2026-12-16 (see review.md and retro.md); opened the same day by the Senior Manager. Pull request to `main` open, waiting for the user. Generic wording only; flaw detail stays in the Security team's private folder.
+Status: closed 2026-12-16 (see review.md and retro.md); opened the same day by the Senior Manager. Pull request to `main` merged by the user as 61e7267 (pull request 13), CI green. Generic wording only; flaw detail stays in the Security team's private folder.
 Work branch: `sprint-7`, to be cut from `origin/main` (a7c404b) by the integrator.
 
 ## Starting state (checked 2026-12-16 by the Senior Manager)
