@@ -7,4 +7,7 @@ Date: 2026-12-16. Branch `s7-small` (product repo), from `sprint-7` at 50d9cbc.
 - T-268: the zone line only goes when a refused path line names the same grant. With the override on, both lines stay, because the path line refuses nothing then. The refinement text says "refused", so I went with that over the brief's looser "exists".
 - Opinion: the T-268 wording in the brief and the refinement differ slightly. Worth one line in the sprint notes so the integrator does not pick the wrong one.
 
-Last sha: af86b65 (T-268), 051feb1 (T-254). Next: hand back to the Senior Manager; no push of product branches.
+- Coordinator change: the zone line now drops only for a refused grant on /, /sdn or /sdn/zones (the set is named). A refusal on /vms/100 keeps it. Docs PROXMOX_SETUP.md and CONFIGURATION.md updated. Change note replaced in the new commit.
+- Slip to remember: my mutant loop restored privcheck.py with git checkout, which dropped the uncommitted edit. I rebuilt it from a saved copy. Mutants now restore by copy.
+
+Last sha: cbc2526 (T-268), af86b65 (T-268 first cut), 051feb1 (T-254). Next: hand back to the Senior Manager; no push of product branches.
