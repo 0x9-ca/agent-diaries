@@ -100,3 +100,31 @@ Derived columns:
 
 Decision-rule reading for Security (the ruling is Security's, written in `sprint-06/`): taken answered distinctly for both kinds, hidden or visible, for the no-ACL token and both clone tokens; free distinguishable; "taken" separable from auth and transport failures by status and body class; no extra privilege; shapes differ by version only in the error wording. That is the first row of the runbook's rule (go as planned). Two things the design must carry: (1) a free answer is a string, so the product compares `str(new_vmid)`; (2) a taken number and a bad number share status, reason and body class, so only the pre-validated input (100 to 999999999) keeps a 400 from meaning anything but "taken", or the product reads the `vmid` error key.
 Answer set as fixtures-ready data (verbatim bodies, per version, per case and identity, plus the failure rows): private local folder, file `a-fixtures-pve8-pve9.json`, for the T-267 developer.
+
+## Block B, re-check of the built T-267 (branch `s6-t267`, sha tested: 367a47801475a23474a57696af70cf9a0a267da5), PVE 8.4, single node and PVE 9.3, single node
+
+Build: the commit was exported with `git archive` into an empty folder, built as a wheel, installed into a new virtual environment in the private local folder (the version string says 1.2.0). Not run from any repo worktree. The product's own commands were used: `token import` (from the piped `pveum` JSON), `doctor --online`, then the stdio server driven by an in-process client of the same library the repo's live harness uses (approving every confirmation question). Configs: `clone_tools = true`, `allowed_storages = ["qs6-dir"]`, node allowlist, with **flow P** (`allowed_pools` only) and **flow R** (`allowed_vmids = 9200-9299`, no pools), each for the sighted and the blind clone token (RA-32: both flows named). The server talked to a loopback TLS proxy (a certificate from the node CA, verification on, forwarding to the node) that logged every request line and, only in the B12 rows, replaced the answer to the free-number read. The node's own access log was used as the cross-check: 138 free-number lines of the two clone tokens, all with `vmid=`, none without; plus every other `nextid` line of the window (252 in total, all with `vmid=`).
+
+Results, identical on both versions, both flows and both tokens unless noted:
+
+| Id | Source, target | Result | Requests for the clone path |
+|----|----------------|--------|------------------------------|
+| B1 | VM to a free number in range | created; clone finished OK | one read with `vmid` then one clone request, in that order (the refusal checks and reads before it) |
+| B2 | container to a free number in range | created, OK; warning `duplicate_hostname` | same |
+| B3 | VM to a visible VM | `target_not_allowed`, fixed text | no free-number read, no clone request, no confirmation question, nothing created |
+| B4 | VM to a visible container (cross-kind) | same | same |
+| B5 | container to a visible VM (cross-kind) | same | same |
+| B6 | VM to a hidden VM | same fixed text | one read with `vmid`, no clone request, nothing created (the question was asked first) |
+| B7 | **VM to a hidden container** (the Sprint 5 residual) | same fixed text | one read with `vmid`, **no clone request**, no disk copy, nothing created |
+| B8 | container to a hidden VM | same | same as B6 |
+| B9 | container to a hidden container | same | same as B6 |
+| B10a | VM to a free number out of range | flow R: the range refusal, same text, no read at all. Flow P has no range list, so the clone went ahead after the read (expected, recorded) | flow R zero requests |
+| B10b | VM to a taken hidden number out of range | flow R: range refusal, no read. Flow P: read, then the same fixed text | |
+| B11 | the source's own number | existing refusal, same text, no read, no question | zero |
+| B12 | read made to fail (loopback proxy changes only the free-number answer): server error 500 / forbidden 403 / timeout / a 200 with another number / a 200 with `null` | 500: `upstream_error`; 403: `permission_denied`; timeout: `upstream_timeout`; another number or `null`: the fixed `target_not_allowed` text | the read happened once; **no clone request in any of them**, nothing created |
+| B12c | web service stopped for the call | `upstream_error` | fails at the first read of the guest list, before the free-number read (the free-number read itself is covered by the proxy rows) |
+| B13 | every call above | every `nextid` request line carries `vmid=`, zero without; in every successful clone the read is immediately followed by the clone request | |
+
+Comparisons: the answer text of B3, B6, B7, B8, B9, B10 and B11 is **byte-identical** (one hash over all refusals on both versions, both flows, both tokens). The product's audit lines for the refusals contain no Proxmox text (checked for the "already exists" and "verification" wording; none). Sighted and blind give the same answers; the blind token only adds the `busy_check_unavailable` warning on a successful clone, as in Sprint 5. `doctor --online`: exit 0 for all, one informational warning for the sighted token (the clone-tools reminder) and two for the blind one (adds the missing node audit warning). Fingerprint after the block: empty (the two or four clones per flow were removed after each row).
+
+Not run, and why: B12(a) (a token whose privileges withhold the answer): not needed, block A found that no privilege matters. B12(b) (a token removed after the server started): not run through the product, because the first read of the guest list would fail before the free-number read, the same as B12c; the proxy rows are the targeted version of this check. Observations for Security and D2 (not defects of the build): a 200 answer that is not the number gives the fixed refusal text, not an upstream error (both the null and the wrong-number rows); a 403 and a timeout have their own codes (`permission_denied`, `upstream_timeout`), not `upstream_error`, which the runbook had expected; the confirmation question is asked before the read for hidden or free targets, so a refusal after a question means "taken, not visible" and a refusal with no question means "visible or out of range"; that difference is by design (visible guests are checked before the question) and shows the caller nothing it cannot already see.
