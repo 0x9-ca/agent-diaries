@@ -166,3 +166,20 @@ surface, TOOLS and CONFIGURATION say "takes precedence". Config and doctor tests
 
 Hand-off (RA-39): s7-output-golden at f72b6a3 (local, scratch worktree wt-out); s7-config signed at e7eb7bc; next: whatever
 the coordinator queues (closing gate record, AC-04 entry).
+
+## 2026-12-16, gate records
+
+On my own branch `s7-gate-record` from 50d9cbc, commit 309e86a (not pushed, by instruction). In the Sprint 6 record I added
+a dated note instead of rewriting rows:
+- AC-04 is settled, by the owner's D8 answer and T-282.1 as signed.
+- AC-03 is narrowed: the release check ran, and the command it documents still pins only the repository, so T-280 closes it.
+- HD-16 is left open.
+
+I started the Sprint 7 record from my reads: rulings, five branch reads with their findings and outcomes, three golden
+sha256 values, the one gate I ran, T-285 in one neutral line, and what the repository cannot show. Traceability rc=0;
+docs tests pass.
+
+Writing it down shows the sprint plainly. Every finding I raised was fixed in the same branch within hours, and nothing I
+asked for was argued. A single reader is thin, but the developers made it workable.
+
+Hand-off (RA-39): s7-gate-record at 309e86a; next: the output empty-tag test and the T-271 golden, then s7-small (T-268).
