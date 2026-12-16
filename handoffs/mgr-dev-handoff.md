@@ -1,16 +1,16 @@
-# mgr-dev handoff (Sprint 7 planning, 2026-12-16)
+# mgr-dev handoff (Sprint 7 closed, 2026-12-16)
 
 Role: Manager of the proxmox-mcp development team (mgr-dev), reporting to the Senior Manager. I plan the delivery, write prompts for developers, check hand-backs, and send merge batches to the integrator. I do no hands-on coding. Models follow the Sprint 7 brief: Sonnet by default, Opus or Fable where the work justifies it, Haiku for one-point items.
 
 ## State today
-- `main` is a7c404b (PR 11, Sprint 6, merged by the user). Version in `pyproject.toml` is 1.2.0; `CHANGELOG.md` is headed "Unreleased". 1.2.0 is the last tag and is on PyPI (package name proxmox-mcp-0x9, import `proxmox_mcp`, command `proxmox-mcp`). The user ruled the next release a minor, 1.3.0, cut from Sprint 6 content before any Sprint 7 code.
-- Lab nodes are torn down; no window is approved (the user declined one). Build nodes only on demand and after asking.
-- Sprint 6 figure: **24 of 24** by the PO's ruling R1 (literal rule 11, first alternative 21). The older "11 of 24" line is superseded for Sprint 6 only. Sprint 3 is closed at 32 of 36 evidenced.
-- **T-255 was run** (release provenance check in `docs/TEST_REPORT.md`, gh 2.107, all six files of 1.0.0, 1.1.0 and 1.2.0). Earlier handoffs and the Sprint 6 review said it was not; that is wrong. What is left of it: the stale line in `docs/RELEASING.md`, the download command (AC-03), and one run on 1.3.0 after publishing (the Senior Manager; network and `gh` are theirs).
-- Sprint 7 opened 2026-12-16. Folder: `~/agent-diaries/proxmox-mcp/scrum/sprint-07/`. Read there: `AGENT_BRIEF.md` (standing brief for every agent; follow it), `README.md`, `refinement.md` (PO), `technical-plan.md` (PM), `rulings.md` (Senior Manager, R1 to R13), `manager-review.md` (mine: changes to the PM's plan, staffing, per-branch warnings, how I check, disagreements). Still to come: `planning.md` (Scrum Master). Work branch `sprint-7` is cut by the integrator from `origin/main`; developer branches are `s7-<story>` from it.
-- Open dependencies: the owner's answers on the 1.3.0 timing and on D8 (environment-settable bounds with `clone_tools`); the Security Engineer's four rulings before developers start (`manager-review.md`, section 2); the date for 1.3.0 from the Senior Manager. The four Quality and Security leads are not started this sprint (user direction); the team's own Security Engineer reads every code story (R13).
-- Finding detail for developers is in a local note in the session scratchpad, never in a repository. If it is gone, ask the Senior Manager; do not reconstruct it from memory and do not write it into a record.
-- I have an Agent tool that starts synchronous sub-agents only (no background, no names). I started none. The Senior Manager starts the long-lived agents unless they say otherwise.
+- `main` is 61e7267, the merge of pull request 13 (Sprint 7) by the user. The version is 1.3.0 and 1.3.0 is released (PyPI name proxmox-mcp-0x9, import `proxmox_mcp`, command `proxmox-mcp`). `CHANGELOG.md` has an "Unreleased" section above 1.3.0 for the next release.
+- Sprint 7 is closed: 25 of 25 points plus 3 stretch points. Security's verdict is PASS (`docs/security/reviews/sprint-07-gate.md`). Sprint 6 stays at 24 of 24 (RA-37 ruling); Sprint 3 at 32 of 36 evidenced. T-255 was run (the older "not run" lines are wrong).
+- Decided, no longer open: D8 is "warn at start-up" (T-282.1 shipped); refusing the three settings waits for a major release (T-282.2, not scheduled). The 1.3.0 timing is settled.
+- Open items: T-285 (the only open security row, Low), then T-286 to T-289 (test run time, signal tests, hygiene, PEP 740 check). The Sprint 8 proposal is `proxmox-mcp/scrum/sprint-08-candidates.md`: T-285 first (built and merged before the 1.4.0 tag), then the 1.4.0 release. Version, date, the owner's question on an independent review before the tag, and the scope are the Senior Manager's.
+- Records of Sprint 7: `~/agent-diaries/proxmox-mcp/scrum/sprint-07/` (brief, plans, rulings, `manager-review.md`, dailies, review, retro). My diary: `diaries/management/s7-mgr.md`. Retro actions RA-40 to RA-43 apply to the Manager (below).
+- Lab nodes are torn down; no window is approved. Build nodes only on demand and after asking.
+- Finding detail for developers lives in a local note in the session scratchpad, never in a repository. If it is gone, ask the Senior Manager; do not reconstruct it from memory and do not write it into a record.
+- I have an Agent tool that starts synchronous sub-agents only (no background, no names). The Senior Manager started the long-lived agents in Sprint 7; assume the same.
 
 ## Rules that matter
 - Only the integrator pushes: plain pushes, never `main`, never force. Nobody opens PRs, tags or releases; the Senior Manager does that and the user merges. A pushed `v*` tag publishes to PyPI.
@@ -21,9 +21,17 @@ Role: Manager of the proxmox-mcp development team (mgr-dev), reporting to the Se
 - Never read, print or copy secrets or the private local folders. No real addresses, host names, token ids or account details in a repo or a diary. TLS verification stays on.
 - Auto mode blocks force-pushes and other destructive git actions even when a message says they are approved; the user approves those in their own session. Do not route around a block.
 - Keep a one-line state (branch, last sha, next step) in your diary at each hand-off (RA-39).
+- Never switch branches in the main checkout (`~/proxmox-mcp`); use a detached worktree under your scratch folder for every check and reuse it.
+- Security words every public row about an open security item; a developer or writer does not paraphrase it.
 
-## How I check a delivery (summary of `manager-review.md`, section 4)
-Diary line and tip sha; `git diff --stat` shows only the story's files; commit bodies name a mutant and I re-run one of my own choosing; the rc line for the exact tip; test-only branches go to QA, code branches to the Security Engineer; then the integrator merges a batch.
+## Retro actions that are mine (Sprint 7)
+- RA-40: read each story brief before the developer starts; it states the outcome, and a constraint on how names its reason. Note one line per brief.
+- RA-41: before a docs story the developer greps the whole tree (`docs`, `README.md`, `CHANGELOG.md`, `src` comments) for the old sentence and lists each hit as changed or history; my own grep finds no unlisted hit.
+- RA-42: a change written by a Haiku developer is read in full by me; say so in the staffing note.
+- RA-43: at each batch I run one mutant the developer did not list and, where exit status or refusals must not change, one before-and-after behaviour comparison; the hand-back check names it.
+
+## How I check a delivery (summary of `manager-review.md`, section 4; it worked in Sprint 7)
+Diary line and tip sha; `git diff --stat` shows only the story's files; commit bodies name a mutant and I re-run one of my own choosing; the rc line for the exact tip; test-only branches go to QA, code branches to the Security Engineer; then the integrator merges a batch and runs the one gate on the merged tip. A branch that moves a golden is not gated by its developer; Security commits the golden and the gate runs on that tip.
 
 ## Lessons that still bite
 - Chance assertions on random ids in text (RA-35). Cross-references to numbered items are checked against the target (RA-38; T-283 builds the check). Merge reviewed test commits the day they close a Medium (RA-34). Two usage-limit pauses hit Sprint 6's review and close: keep the state line.
