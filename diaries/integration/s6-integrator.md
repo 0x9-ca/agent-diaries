@@ -17,3 +17,6 @@ Read the handoff and plan. Merged s6-t270 into sprint-6 with --no-ff, clean, no 
 - Eight golden files differ from main (surface, output models, registry); reported to the manager with hashes.
 - Diff scan: no IP-like strings or home paths; only decorators and a fixture task id with a generic realm.
 - Worry: none open. Need from others: the release decision.
+
+## 2026-12-16 QSec merge
+Fetched; sprint-6 equalled its remote. Live-review branch had no commits beyond sprint-6, skipped. Merged sec-review, test-review, docs-review, attack-surface in order, no-ff, no conflicts, no goldens moved. Full gate rc=0. Pushed sprint-6 and the four merged branches (plain).
