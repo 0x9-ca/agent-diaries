@@ -8,4 +8,4 @@ mutant I expected to die survived because a second masking step already covers i
 my own test note instead of claiming more than it proves. One old test docstring had the same
 mistake and I fixed that too.
 
-Hand-off: branch s7-docs, last sha 085b3f0 (amended, see git log), next step: T-280 after 1.3.0 is published.
+Hand-off: branch s7-docs, last sha aa1b54e, next step: T-280 after 1.3.0 is published.
