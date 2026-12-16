@@ -22,3 +22,17 @@ back in any one file. No source or golden touched. Full gate foreground under th
 Branch s6-fix-s6l-2, committed, not pushed.
 Did not do: the related "marker is not proof of a cut" point is accepted by the design note;
 I did not add it to public docs, Security may want a sentence there.
+
+## HD-01 (Priya): a traceability row named a test that no longer exists
+
+One reference in the T-256 tests bullet pointed at a function that was renamed during the
+sprint. The gate reads only bullets labelled exactly Code or Tests, so a bullet with a story
+tag is never resolved. Wrote the test first: a new file under tests/scripts that resolves every
+reference of every Code and Tests bullet (tagged or not) using the gate's own resolver, plus a
+small case on a made-up document so the main check cannot pass vacuously. It failed on the
+document, naming that one reference. Then removed the reference (the same single edit the docs
+review branch makes, so a later merge sees identical text). I ran my own resolver over all
+tagged bullets first: that was the only broken one. Named mutant: put the reference back.
+I did not widen the gate script itself (a separate finding); the new test is the stop-gap.
+Full gate foreground under the lock, result in the hand-back. Branch s6-fix-hd-01, committed,
+not pushed. No goldens touched.
