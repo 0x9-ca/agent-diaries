@@ -121,3 +121,26 @@ output cap. The constant-zero comments say why, not just that. The TOOLS.md and 
 compared. No findings.
 
 Hand-off (RA-39): s7-hygiene read at e600ecb, signed, no findings; next: s7-config at its current tip (300ca2b or later).
+
+## 2026-12-16, s7-config read (300ca2b)
+
+The warning itself is right: three keys, switch on, origin from the environment, setting and variable named, never a
+value, the same lines in doctor. The fixes go to the developer as one list with the Manager's.
+
+The part I would not keep is the hand-written equality on `Settings`. Nothing in the code compares or hashes `Settings`; the
+override exists only so one new test can say two set-ups with different origins are equal. On the one class that holds
+every limit, a custom `==` is a place where a limit can quietly stop counting, and the Manager showed exactly that: a
+mutant that ignored `base_url` passed 1139 tests. Pydantic's own equality already compares fields and private state, and
+its frozen hash already leaves private state out. So the fix is to delete code, not to add a test that guards the code. Two
+set-ups that warn differently are not equal, and that is honest.
+
+Wording of the line: "takes precedence over any {key} in the config file", without "while clone_tools is true". The
+variable wins whether or not the switch is on; only the warning depends on the switch.
+
+Requirements: SR-41 needs nothing (the Manager checked). The warning should be one sentence in SR-37, beside the existing
+file-only storage rule for the switches, plus a traceability detail line naming the tests. It is now part of the control
+the T-CLONE-1 residual leans on, so removing it should fail something traced. A new SR number would split one start-up
+rule across two requirements.
+
+Hand-off (RA-39): s7-config read at 300ca2b, findings S7C-1 (Low), S7C-2 (Low, the Manager's), S7C-3 (Info); next: s7-output
+fix commit and its golden.
