@@ -2,6 +2,7 @@
 
 Status: planned and approved by the PO (2026-12-14); developers start on the manager's signal after
 `release-1.0.0b` is final.
+Correction (2026-12-16, SM): done. 32 of 36 points evidenced on `main` and released in 1.1.0; T-240 (1) not done, T-242 (3) not evidenced (ruling R12). The line below saying "pending" is superseded.
 Work branch: `sprint-3`, cut from `release-1.0.0`; Sprint 3 does not merge into `release-1.0.0`.
 
 - **Sprint goal (PO, option A):** a new user of the public repository can report a problem or a
@@ -16,7 +17,7 @@ Work branch: `sprint-3`, cut from `release-1.0.0`; Sprint 3 does not merge into 
   create-backup. T-170a (policy, privcheck, SR text, tests; 3 points) stays. T-166 is docs and a test.
 - **Not in this sprint:** clone and create-backup (next sprint, after T-165; D3 yes), restore (later decision), the
   and guest-agent reads. T-165 (Security pre-review, 5 points) is now in the sprint.
-- **Committed / completed points:** 36 (9 reserve) / pending (see `../VELOCITY.md`).
+- **Committed / completed points:** 36 (9 reserve) / pending (see `../VELOCITY.md`). Corrected 2026-12-16: 32 of 36 evidenced.
 - **Security gate:** T-242, pending.
 
 ## Records

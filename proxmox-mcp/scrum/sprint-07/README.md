@@ -23,10 +23,10 @@ where the Senior Manager judges the task needs or allows it.
 - **Track B, Sprint 7 stories:** `../sprint-07-candidates.md` plus the older open rows, as far as capacity allows.
 
 ## Records
-- [ ] refinement.md (PO)
-- [ ] technical-plan.md (PM)
-- [ ] manager-review.md (Manager)
-- [ ] planning.md (SM)
+- [x] refinement.md (PO)
+- [x] technical-plan.md (PM)
+- [x] manager-review.md (Manager)
+- [x] planning.md (SM)
 - [ ] daily-NN.md (one per batch of reports; RA-12)
 - [ ] review.md
 - [ ] retro.md
