@@ -19,3 +19,11 @@ in the newsroom: a wrong figure in print is a correction run on page two.
 
 Not done: I did not judge whether the second reader of the two test holes is done; that line stays
 open. Gate rc=0, foreground.
+
+## 2026-12-16, Rosalind, s6-final-docs
+
+Checked every sentence against the code and the gate record before touching it. Several of the
+asked fixes were already on the tip (the SR pointers in TOOLS and RELEASING, the owner's decision
+in SR-41 item 3, the HD-12 text, the boot/cpu line); I changed only what was still wrong.
+Fixed: the "confirmed question" sentence, SR-41 item 2, the T-CLONE-1 test-double claim, the
+known-limits lines, T-279, and added T-281, T-282, D8. Gate rc=0. Not measured: anything live.
