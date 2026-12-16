@@ -85,3 +85,19 @@ the one-line doc change from the sibling fix branch unchanged so the two merge w
 conflict, and the gate stays green. Did not get to: a second look at whether other docs hold
 reference bullets in a shape the script ignores (checked this document only). No golden
 moved. Full gate foreground under the lock: rc=0.
+
+## 2026-12-16 Priya: cut label length claim (finding HD-03, Medium)
+
+Examined the clip path for labels. A cut label ends in the marker and is never longer than
+its cap, but the three docs (tool reference, SR-23, changelog) said it is exactly its cap
+long. That holds except for a raw value longer than the pre-clip bound (four times the cap
+plus 64 characters): it is cut before invisible characters are removed, so the part left can
+be shorter than the cap and is still marked. Wrote the test first, for every label in the
+clip table: a value of exactly the bound is shown whole and unmarked, one character more is
+marked and shorter than its cap. It passes on the unchanged code (the code is the reference;
+the docs were wrong), so the proof it can fail is the mutants: bound one lower, bound one
+higher, and the pre-clip marker branch disabled. Each failed all 46 cases, source restored
+after each. Corrected the three sentences. Did not get to: other docs that may repeat the
+"exactly the cap" wording (searched docs, changelog, src and tests for it; no other hit).
+No golden moved. Full gate: queued behind other agents on the shared lock; result in the
+hand-back.
