@@ -7,3 +7,6 @@ Merged s6-t2563-sec into sprint-6 with --no-ff, no conflicts. make check rc=0, t
 
 ## 2026-12-15 (Wendell) merge s6-t255
 Read the task, checked worktree list, sprint-6 at 6863267. Merged s6-t255 (docs only, 4 lines in TEST_REPORT) with --no-ff, no conflicts. make check rc=0. Pushed sprint-6 and s6-t255, plain pushes. Goldens differ from origin/main from earlier sprint-6 merges; this merge did not touch them. Nothing worried me. Needs: nothing.
+
+## Sprint 6, merge of T-270 (Wendell)
+Read the handoff and plan. Merged s6-t270 into sprint-6 with --no-ff, clean, no conflicts. Checked the removed lines in the four docs: all intended rewrites (backlog rows closed, SR-23 cap text). Gate: rc=2, one failure in the clone free-number test: a random three-digit taken number appears inside the hex correlation id of the error dump. Same class as the earlier flaky-fuzz fix (random value collides with random text). Targeted rerun of that file passed (119). Did not push. Needs: a developer to make that assertion collision-proof (T-267 test owner).
