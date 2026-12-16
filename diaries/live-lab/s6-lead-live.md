@@ -78,3 +78,53 @@ No node, so nothing new was measured live. The Medium rests on a reproduction ag
 Security: a written ruling on the block A table, the `boot` and `cpu` caps, and my Medium. The developer: the fixture gap and the stale comment. The owner: a look at the old leftovers in the second region, whenever.
 
 Mood: calm, slightly smug about the event history matching to the second, and a little annoyed that the interesting bug was hiding in the one field the fixture left out. Twenty minutes of compute, zero left running. Dara's window was tidy; the evidence folder is the reason I could say so instead of believing it.
+
+## 2026-12-16, later: re-verification of my Medium (QS6-LIVE-1)
+
+Brief: the developer says it is fixed; I raised it, so I get to try to break it again. Fix branch `s6-fix-qs6-live-1` at `8ade0ba`, one commit on `sprint-6` (`161d532`), six files: the clone module, the fake, the recorded-answer fixture, the test file, the tool reference and the change notes. I worked on my own branch `qsec/s6-reverify-qs6-live-1` at the same commit and committed nothing. No node, no cloud call, no secret file. Private detail: `kai-qs6live1-reverify.md` and one private test file beside it.
+
+This pass was interrupted once (the first full gate run was killed from outside mid-run, no test had failed). After the resume I did not trust my own half-finished note: every number below was produced again.
+
+### What the fix is
+
+The taken-number test of the free-number read no longer looks at the status text of the answer. It takes the status code and the error on the number's own key, the two parts an intermediary keeps. That is the second of the two options in my fix sketch. The fake and the fixture now carry the body field the live answers have, which closes the fixture half of my Low as well.
+
+### What I ran
+
+| Check | Result |
+|---|---|
+| My original reproduction (recorded live answers of both versions, every distinct body, status text as left by an intermediary, both clone tools, opt-in off and on) | Before the fix: fails exactly as in the finding (24 of 40 cases). On the fix: 40 of 40 give the one fixed refusal, the same answer as for a visible guest and for a number outside the range list, no upstream text, nothing sent. Does not reproduce. |
+| Variant 1: status texts nobody listed (24 texts: other spellings, wrong words, long, non-ASCII, the upstream sentences themselves, none; plus the token secret inside the text) | All pass on the fix; nearly all fail before it. |
+| Variant 2: an intermediary that also reshapes the body (re-serialised, a field dropped, extra fields, other content types, long and control-character texts) | All pass on the fix. |
+| Variant 3: the real status-line parser. The product's own client over a loopback TLS socket with raw status lines (rewritten, empty phrase, no phrase, old protocol version, long), sized and chunked bodies | 112 of 112 answers recognised on the fix; not recognised before it for the rewritten lines. The developer's tests use the in-process transport, so this part was new. |
+| Other direction: did the loosening open anything | A free number still goes ahead with exactly one request whatever the status text. Every other status with the same body stays a failed read. Another key or no key stays a failed read. Nothing sent in any refusal row. The audit record of the refusal is the same apart from time and ids. |
+| The new test without the fix | Put the old function back: 16 cases of the new status-line test fail, nothing else does. 14 mutants of the fixed function against the developer's tests: 11 killed, including the developer's three named ones; 3 survive (test-strength notes, below). |
+| Nothing else moved | Six files only. No registry, endpoint, model, policy or config file. I regenerated all eight golden files myself: byte-identical before and after, so no golden branch was needed and I made none. Docs read line by line against the code and the kept evidence: they claim what was checked live and say what was not. |
+| Full gate on the fix commit, clean tree, under the lock | rc 0. 15513 passed, 66 skipped; static gates clean. |
+| Flake check of the new test | 10 runs, 10 passes. It does not use the random-id check that made the older test flaky. |
+
+### Verdict
+
+QS6-LIVE-1: closed at `8ade0ba`.
+
+### Left over (none reopens it; detail in the private file)
+
+- Low, clone and one network hint, older code, not Sprint 6: two other places still depend on the same kind of detail. Fail closed. The developer named them as not done. Needs a Security ruling: accept and document, or change.
+- Info, clone, inherent: an intermediary that replaces the whole error body leaves nothing to recognise. Fail closed, no upstream sentence about the number. The docs do not claim that case. One sentence in the tool reference if Security wants it said.
+- Info, test strength: three surviving mutants. Two more rows in the developer's tests would kill them. My private test already does.
+- Info, synthetic shapes no real intermediary produces: recorded for completeness.
+- Info, not this fix: the older flaky check in the same test file is still there.
+
+### Did not verify
+
+- A real third-party proxy or gateway. I wrote the status lines myself on a loopback socket. That measures what the client hands the product, not what a given product in front of the API writes.
+- The newer protocol versions on the client side: the client speaks only the old one by construction, so an intermediary's newer upstream leg arrives as a rewritten or empty status text, which is covered.
+- Whether the live answers of the two older places carry the body field they would need (first leftover). That needs the kept evidence checked or a node. I am not asking for a window for a Low.
+
+### Need
+
+- Security: a ruling on the first leftover, and a yes or no on the one extra sentence.
+- The developer or QA: two test rows for the survivors, whenever.
+- The integrator: nothing special. One commit, no golden change, gate green.
+
+Mood: satisfied, and mildly humbled by resuming my own work and finding two blanks where numbers should have been. A verdict with a placeholder in it is not a verdict. Now it has the numbers.
