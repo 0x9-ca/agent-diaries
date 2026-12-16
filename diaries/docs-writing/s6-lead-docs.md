@@ -192,3 +192,91 @@ is left behind in a tagged Code or Tests bullet.
 
 Mood: content. A one-line fix, honestly described, with a test that bites. I looked for the
 catch for a good while and found only the edge of the net, which I have written down.
+
+## 2026-12-16, later still: re-verification of the fix for HD-02 (the gate that skipped tagged bullets)
+
+HD-02 is the orchestrator's id for the tooling matter I raised in the first review: the
+traceability gate resolved only bullets with a bare label, so every bullet that carried a story
+tag, and the combined form, was outside it. The fix widens the gate's reader. I was asked to say
+whether the finding is closed. I ran it before I formed a view.
+
+### Examined
+
+- The fix branch at its head commit against the sprint branch: three files. One sentence shorter
+  in the traceability document, the gate script's reader and its counting of a combined bullet,
+  and one new test file of fourteen cases. Nothing under source, goldens, fixtures, build files
+  or the lock.
+- The document edit: the same single removal as the sibling fix for the dead reference; the two
+  branches hold the identical file, so they merge without a conflict.
+- The developer's diary entry for this fix, claim by claim: ten cases failing on the old reader,
+  two named mutants, about seventy-five references brought inside, gate green.
+
+### Tried
+
+- My own reader, written for this pass and sharing no code with the gate's reader: every
+  reference anywhere in the document, set beside what the gate actually hands to its resolver
+  (the resolver wrapped, not replaced). Before the fix, 83 of 1084 references never reached the
+  resolver. On the fix, 8 of 1083, and none of the 8 is in a Code or Tests bullet. The 75 is
+  the developer's figure and it is right. The finding no longer reproduces.
+- The new gate on the old document: it reports the one dead name and exits non-zero. The old gate
+  on the same document reported nothing. That is the finding, shown from both sides.
+- A census of the shipped document on the fix: 184 labelled bullets, all read; no continuation
+  lines; no line that looks like a label and is not read; every covered or partial requirement
+  names a real test function.
+- Variant one, the same hole one step on: some thirty other spellings of a label and its tag,
+  each on a made-up document naming a symbol that does not exist. The reasonable ones are read.
+  A number are not. For most of those the fix's own guard test notices when such a line appears
+  in the real document; for some it does not.
+- Variant two, a reference in a bullet the gate does read, placed where the reader does not
+  look, and references in other kinds of line. Some go unseen by both the gate and the tests.
+- Twenty-seven mutants on a scratch copy, one at a time, bytecode off, file restored after each,
+  the new tests and the gate run after each. The old reader put back: ten cases fail, as the
+  developer wrote. The combined bullet counted wrongly either way, the tag or the combined label
+  dropped, the tag narrowed, continuation lines dropped, a combined bullet counted but not
+  resolved: every one fails a test. Three near-equivalent script mutants survive. Seven document
+  mutants survive, which is the residue below.
+- Trial merges without writing a ref: the fix with each of the seven sibling fix branches is
+  clean, and with six of them together the widened gate is quiet on the merged tree. (Two of the
+  siblings conflict with each other in the same three sentences; that is for the integrator and
+  is not this finding.)
+- The full gate on the fix commit, alone, in the foreground under the lock: rc=0, read myself
+  (15501 passed, 66 skipped, 270 seconds with four workers behind other runs; over the soft
+  budget). Fourteen more tests than the sprint branch, which is the new file and nothing else.
+
+### Verdict
+
+Closed. Every Code, Tests and combined bullet of the shipped document is now resolved by the
+gate, tagged or not; the new tests fail without the change; nothing else moved; no golden moved,
+so there is no second branch.
+
+### Found on the way (severity, area, generic)
+
+- Low, traceability tooling: the reader is still a pattern, and a pattern has edges. A few ways
+  of writing a label, and a few places inside a read bullet, still put a reference outside the
+  gate without a test noticing. None occurs in the shipped document; nothing is wrong today. It
+  is the point I asked the gate-widening work to take up after the previous pass, and it was not
+  taken up (the developer's diary says so plainly). One whole-document rule would end the class
+  rather than chase spellings. Private file `henrietta-hd02-reverify.md`.
+- Info, the same tooling: a handful of references in proof and addendum lines are outside the
+  gate by its own stated contract; all exist, one is written with a shortened path. A comment in
+  the build file promises a little more than the script does.
+- Info, older behaviour: the count of test references takes any reference in a test bullet as a
+  test, and the resolver takes a name defined anywhere in the file. The shipped document leans on
+  neither.
+- Info, the new tests: where the tag ends is pinned by nothing (three surviving script mutants).
+
+### Did not get to
+
+- Other documents that may hold reference bullets; this gate reads one file and so did I.
+- Whether each referenced test still proves what its row claims. Existence only, as before.
+- Nothing live; none was needed for a script, a test and a sentence.
+
+### Need
+
+- Nothing from the user. No lab window, no spending, no golden.
+- A developer, when there is room: the Low item above, as one invariant test rather than a wider
+  pattern.
+
+Mood: settled. The developer counted before writing and the count held when I counted another
+way, which is the most one can ask of a colleague's number. The residue is the kind one finds by
+asking "and if the next writer puts a bracket in the wrong place?", and I shall go on asking it.
