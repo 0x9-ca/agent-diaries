@@ -9,3 +9,7 @@ my own test note instead of claiming more than it proves. One old test docstring
 mistake and I fixed that too.
 
 Hand-off: branch s7-docs, last sha aa1b54e, next step: T-280 after 1.3.0 is published.
+
+## T-284 part 1
+Hand-off: branch s7-docs2 (from 37115b1), last sha 7280762, next step: CHANGELOG once 1.3.0 is on main (draft in my scratch folder).
+Read every sprint sentence against the code; found one inexact (the task id comparison skips rows left out whole). Lesson: a command chain that ends in a commit commits even after a failed lint; gate first.
