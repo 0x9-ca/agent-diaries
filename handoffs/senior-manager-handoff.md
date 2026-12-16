@@ -6,34 +6,34 @@ local private quality-and-security folder (never pushed).
 
 ## Where the project stands
 
-- **Released: 1.2.0** (tag `v1.2.0`, dfabd93, PyPI `proxmox-mcp-0x9`). The attestation check of the six published files of 1.0.0
-  to 1.2.0 was run on 2026-12-15 and passed (T-255, `docs/TEST_REPORT.md`). The PEP 740 signature check was not done. An earlier
-  version of this file said neither was run; that was wrong.
+- **Released: 1.3.0** on 2026-12-16 (tag `v1.3.0` on `main` 286feea, PyPI `proxmox-mcp-0x9`, GitHub release page). It holds the Sprint 6
+  work. The post-publish check is done and passed (ruling R28 in `sprint-07/rulings.md`).
+- The attestation check of the six files of 1.0.0 to 1.2.0 was run on 2026-12-15 and passed (T-255, `docs/TEST_REPORT.md`); an
+  independent check of the PEP 740 signatures was never done. An earlier version of this file said neither was run; that was wrong.
 - **Sprint 6** is merged to `main` as a7c404b, CI green. It counts as **24 of 24** (ruling R1 in `sprint-07/rulings.md`); the older
   strict count was 11.
-- **1.3.0** (Sprint 6 work) is ready: pull request 12, branch `s7-release-1.3.0` at 818d7d4, all checks green. The user chose
-  "release now" and merges it. Nothing is tagged yet.
 - **Sprint 7** runs on branch `sprint-7`: 25 points planned, 4 in reserve. Its work ships later as 1.4.0.
 
 ## Sprint 7, where things are
 
 Plan and changes: `planning.md`. Decisions: `rulings.md` (R1 to R24, owner decisions O1 and O2). Progress: the latest `daily-NN.md`.
 
-- Merged: M2 75f9bec, M1 50d9cbc, M3 6c6c83e. Each had a full gate with rc=0 on the merged tree.
-- Next batch, M4 with M6: `s7-output`, `s7-config` (e7eb7bc, signed) and `s7-gate-record` (309e86a); `s7-small` (stretch) if signed.
-- Then: T-277 (a) on `s7-corpus`, T-279, T-280 (needs 1.3.0 published), T-284 last, one fresh closing read of the whole diff
-  against a7c404b (R16), review, retro, velocity row and ratings.
+- Merged on `sprint-7`, each with a full gate rc=0 on the merged tree: M2 75f9bec, M1 50d9cbc, M3 6c6c83e, M4 0d6bfcb, M5 37115b1,
+  M6 403eccc (contains `main` with 1.3.0). The closing read of the whole diff (R16) found nothing above Info.
+- Left: T-280 and the changelog on `s7-docs3`, QA's test audit, one last batch with its gate, the pull request to `main` for the user,
+  then review, retro, velocity row and ratings.
 - Before 1.4.0 is tagged: ask the user whether the four quality-and-security leads should review it (R13).
 
-## Release steps for 1.3.0, after the user merges
+## Release steps that worked for 1.3.0 (same for 1.4.0)
 
-1. CI on `main` green for the merge commit.
-2. The integrator runs `make check`, `make repro` and `make build` on that exact commit; read every rc.
-3. I push the annotated tag `v1.3.0`. This publishes to PyPI without another approval and cannot be undone.
-4. Watch the Release workflow, make the GitHub release from the changelog (`docs/RELEASING.md`).
-5. Post-publish check: attestation verify pinned to the signer workflow and the source ref, with `gh` 2.49 or newer. The
-   installed one is 2.45, which also lacks `gh pr checks --json`.
-6. Tick the final-gate line in `docs/RELEASING.md` in the first commit after the tag; the integrator merges `main` into `sprint-7`.
+1. The user merges the release pull request. CI on `main` green for the merge commit.
+2. The integrator runs `make check`, `make repro`, `make build`, `make sbom` and `make audit-canary` on that exact commit, reads every rc and
+   notes the sha256 of both files.
+3. I push the annotated tag. This publishes to PyPI without another approval and cannot be undone.
+4. Watch the Release workflow, compare the PyPI hashes with ours, make the GitHub release from the changelog (`docs/RELEASING.md`).
+5. Clean install, then attestation verify pinned to the signer workflow and the source ref, with `gh` 2.49 or newer; the installed one is
+   2.45. Without a terminal `gh` prints nothing on success, so read the rc. The package index can lag a few minutes.
+6. Tick the final-gate line in the first commit after the tag.
 
 ## Decisions of the user that stand
 
