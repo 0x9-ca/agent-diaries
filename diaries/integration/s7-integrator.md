@@ -12,3 +12,7 @@ I ran no further gate. Hand-off: branch sprint-7, sha in the hand-back, next ste
 
 M1 merge: s7-tests (84f4134) and s7-refcheck (11e0204) merged separately, no-ff, into sprint-7. One full gate on the merged
 tip: rc=0, 16137 passed, 66 skipped. Pushed. Hand-off: branch sprint-7, sha 50d9cbc, next step: further merges on request.
+
+M3 merge: s7-registry, s7-registry-golden, s7-hygiene, s7-backlog merged no-ff in that order, no conflict. Registry golden
+hash matched; no other golden moved. One full gate on the tip: rc=0, 16209 passed, 66 skipped. Pushed.
+Hand-off: branch sprint-7, sha 6c6c83e, next step: further merges on request. (M1 gate line: rc=0, 16137 passed, 66 skipped.)
