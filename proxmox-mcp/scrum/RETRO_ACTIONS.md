@@ -43,6 +43,10 @@ Carried across retrospectives until closed.
 | RA-37 | Sprint 6 | The PO rules at planning how an open Low or Info ticket counts against a story; the SM applies the rule at the close. Check: the velocity row names the rule and the alternative figure | PO, SM | open; closed 2026-12-16: the PO ruled it at Sprint 7 planning (refinement.md, ruling R1) and the SM applied it to Sprint 6 (24 of 24, VELOCITY correction). Applies at each close from here, and the velocity row names the rule |
 | RA-38 | Sprint 6 | A cross-reference to a numbered requirement item is checked against the target text, and a pointer is searched for before it is copied. Check: no reference to an item that does not exist | Docs lead, developers | open |
 | RA-39 | Sprint 6 | Long reviews and closings record a one-line state (branch, last sha, next step) at every hand-off so a usage-limit pause loses no time; the pause goes into IMPEDIMENTS.md the day it happens. Check: after a pause the next agent starts from the line | Manager, all | open |
+| RA-40 | Sprint 7 | A story brief states the outcome wanted; a constraint on how names its reason. The Manager reads each story brief before the developer starts. Check: the Manager's read is noted per story brief, one line each | Senior Manager, Manager | open |
+| RA-41 | Sprint 7 | Before a docs story the developer greps the whole tree (`docs`, `README.md`, `CHANGELOG.md`, `src` comments) for the old sentence and lists each hit as changed or history. Check: the reviewer's own grep finds no unlisted hit | Manager | open |
+| RA-42 | Sprint 7 | A change written by a Haiku developer is read in full by the Manager; the staffing note for the next sprint says so. Check: each Haiku hand-back records the full read | Manager | open |
+| RA-43 | Sprint 7 | At each batch the reviewer runs one mutant the developer did not list and, for a change that must not alter exit status or refusals, one before-and-after behaviour comparison. Check: each hand-back check names the reviewer's mutant | Manager | open |
 
 ## Sprint 6 notes (2026-12-16, SM; evidence is what the records show, I re-ran nothing)
 - RA-12: two daily records (`daily-01.md`, `daily-02.md`); one per batch is partly met (number of batches not verified).
@@ -56,3 +60,8 @@ Carried across retrospectives until closed.
 - RA-33: met: the release checklist in `docs/RELEASING.md` lists each before-the-tag item with an owner (two corrections owed by the PO).
 - Statuses of the earlier rows are not changed here; the rows above stay open until the owner shows the check.
 
+## Sprint 7 notes (2026-12-16, SM; evidence is the dailies, diaries and gate record, I re-ran nothing)
+- RA-34 held: every code branch read by Security (not its author), test-only branches by the Manager, QA or Security, merged the same day; a fresh closing read; no Medium open at any gate.
+- RA-35 held: T-277 (b) and the corpus state their reasons for no chance match. RA-36 held: seven or more dated lines under "Changes after approval" in `sprint-07/planning.md`. RA-37 closed: applied in the Sprint 7 velocity row (25, same under the literal rule). RA-38 held: T-283 runs in `make check`. RA-39 held: hand-off lines in every diary; no usage-limit pause reported.
+- Not carried as actions, watched: the single test lock (a timing run held a release gate about five minutes) and run time (T-286). Standing brief for Sprint 8: never switch branches in the main checkout; Security words every public row about an open security item.
+- The statuses of RA-34 to RA-36 and RA-38 to RA-39 are left open until the owner shows the check at the Sprint 8 review.

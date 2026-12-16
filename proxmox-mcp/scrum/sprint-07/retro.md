@@ -1,6 +1,6 @@
-# Sprint 7 retrospective (DRAFT)
+# Sprint 7 retrospective
 
-Draft of 2026-12-16 by the Scrum Master, from the dailies and diaries, with the Manager's input folded in (corrections from the Manager and the Senior Manager are applied below).
+Written 2026-12-16 by the Scrum Master, from the dailies and diaries, with the Manager's and the Senior Manager's input folded in.
 
 ## Went well
 - **Reviewers on different questions found different things.** The Security Engineer read every code branch for the guard. The Manager's 520 permission combinations, compared before and after T-268 on exit status and refusals, led to the narrower filter (R25) after the first cut hid a warning too often. QA's second read found that no test fed hostile text to the pending reads. Security's note on one description led the developer to the same error in a text that 18 tools share (S7O-3). The closing reader found only wording. Two readers with different questions found more than one would have.
@@ -17,7 +17,7 @@ Draft of 2026-12-16 by the Scrum Master, from the dailies and diaries, with the 
 - **An equality the sprint did not need.** The brief for T-282.1 said the origin of a value must never appear in an equality check between two configurations; the developer wrote `__eq__` and `__hash__` on the settings class to satisfy that line. The Manager found it untested (made it ignore one field and 1139 tests still passed); Security had it deleted, since nothing in `src` compares settings (R22). The brief named how, not the outcome wanted, and gave no reason.
 - **Review and docs drift.** The first T-268 text over-claimed that the zone line was "the same grant" (true only for propagated grants); the Haiku-written change needed a line-by-line read. Doc drift: for T-279 the same old sentence stood in `CHANGELOG.md` and the SR-23 Verify line beyond the three files searched; for T-268 a passage of `PROXMOX_SETUP.md` became untrue. Four doc places in two stories were found by a reviewer, not the author. Several new tests do not kill every mutant their commit names (T-279's fourth test; one-step masking), though the suite does; the commit bodies said so.
 - **T-283 reads fewer pointer shapes than it looks** (ranges, bracketed, bold, possessive). None occurs in the tree; the gap is named in the script's docstring and the Known-limits line (the digest-form limit is in the changelog draft too), so it is documented, not an action.
-- **Run time is over the soft budget again:** 215.67 s at 4 workers against 180 s (D-31 keeps it soft; it still grows each sprint: 223 s in Sprint 6).
+- **Run time is over the soft budget again:** 215.67 s at 4 workers against 180 s (D-31 keeps it soft; 223 s in Sprint 6, 215.67 s at M5 and 212.30 s on the last batch, so no longer growing; T-286 carries it).
 - One agent left the main checkout detached from its branch at 14:59; no file changed and the Senior Manager put it back. **For the Sprint 8 standing brief: never switch branches in the main checkout** (work in your own worktree).
 - A public backlog row about an open security item was written in more detail than our rule for public files allows, and it was missed when the batch was merged. For the Sprint 8 standing brief: Security words every public row about an open security item.
 - A wait on the pull request's checks used an option the installed `gh` 2.45 lacks and never ended; found by looking directly. Batch order was a plan: M2 merged before M1 because it was ready first.

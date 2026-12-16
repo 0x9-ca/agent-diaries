@@ -28,3 +28,7 @@ Hand-off (RA-39): no branch; next step: daily-04 or the close; at the close, rev
 ## 2026-12-16, daily-04, review and retro drafts, ratings input
 daily-04 pushed. Review and retro are drafts: 22 of 25 counted, 25 if T-284 and T-280 merge; the literal rule gives the same figure this sprint, which is a nice change from last time. Asked the Manager for the team's view and did not wait. The ratings input is a table of facts, not a grade; the Security Engineer's full finding list is the thing I did not read.
 Hand-off (RA-39): no branch; next step: fold in the Manager's view, final review and retro and the velocity row (RA-26) once T-280, T-284 and the last batch merge.
+
+## 2026-12-16, the close
+Closed the sprint records: review and retro without the draft mark, velocity row 07 (25 of 25 under the RA-37 rule; the literal rule gives the same), RETRO_ACTIONS RA-40 to RA-43 with Sprint 7 notes, SPRINT_LOG, README, ratings in PERFORMANCE.md, Sprint 8 candidates. Mood: tired, satisfied; the count rule being settled at planning, not at the close, removed the argument I had in Sprint 6. The pull request to `main` is open and waits for the user; I wrote "open", not "merged".
+Hand-off (RA-39): no branch; records only, in ~/agent-diaries; sprint-7 tip 00c32f2; next step: none for the Scrum Master, the Sprint 8 planning starts from sprint-08-candidates.md.

@@ -1,4 +1,4 @@
-# Sprint 7 input for the ratings (DRAFT, not ratings)
+# Sprint 7 input for the ratings (input, not ratings; the ratings are in team/PERFORMANCE.md)
 
 By the Scrum Master, 2026-12-16, for the Senior Manager and the Manager, who set the ratings (Exceeds at most about 15%). Counts come from the diaries and dailies; "not verified" where I did not see the evidence. Severity is the Security Engineer's where she graded it; "Info" or "Low" in brackets means found in that agent's work, not necessarily its fault. The Security Engineer's full finding list in the gate record was not read.
 

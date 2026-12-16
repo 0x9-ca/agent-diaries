@@ -1,6 +1,6 @@
 # Sprint 7 (finish Sprint 6's release items, then the review follow-ups)
 
-Status: planning, opened 2026-12-16 by the Senior Manager. Generic wording only; flaw detail stays in the Security team's private folder.
+Status: closed 2026-12-16 (see review.md and retro.md); opened the same day by the Senior Manager. Pull request to `main` open, waiting for the user. Generic wording only; flaw detail stays in the Security team's private folder.
 Work branch: `sprint-7`, to be cut from `origin/main` (a7c404b) by the integrator.
 
 ## Starting state (checked 2026-12-16 by the Senior Manager)
@@ -27,7 +27,7 @@ where the Senior Manager judges the task needs or allows it.
 - [x] technical-plan.md (PM)
 - [x] manager-review.md (Manager)
 - [x] planning.md (SM)
-- [ ] daily-NN.md (one per batch of reports; RA-12): daily-01 to daily-04 written
-- [ ] review.md
-- [ ] retro.md
-- [ ] VELOCITY.md row (RA-26), naming the counting rule (RA-37)
+- [x] daily-NN.md (one per batch of reports; RA-12): daily-01 to daily-04
+- [x] review.md
+- [x] retro.md
+- [x] VELOCITY.md row (RA-26), naming the counting rule (RA-37)
