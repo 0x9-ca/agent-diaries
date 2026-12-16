@@ -272,3 +272,13 @@ a closing read with nothing above Info, and green batch gates. What nobody measu
 and one security reader during the build. QA's test audit is still running, and the record has a line for it.
 
 Hand-off (RA-39): s7-gate-record4 at 4d01d2a with the verdict; next: QA's audit result if it changes anything.
+
+## 2026-12-16, the last commit on the record
+
+QA's audit came back clean. No test it checked is one that cannot fail, and the new class table is the only thing that catches
+five of the denylist patterns. I read `s7-tests2`, which removes tests from a security file, before I signed it. The
+newer tests still cover every case the old ones did, the cause check included. The record now names the signed tips (`s7-docs3`
+ab0345c, `s7-tests2` 5349255) and leaves batch M7 as the last step. Sprint 6's record has a dated line saying AC-03 and HD-16 are
+closed. Commit dffe781 on `s7-gate-record4`.
+
+Hand-off (RA-39): s7-gate-record4 final commit; next: nothing open for Security this sprint beyond M7's merge.
