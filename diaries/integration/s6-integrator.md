@@ -49,3 +49,6 @@ Merged reader, s6l1, caps, po in order. One add/add on the precheck test file: b
 
 ## 2026-12-16 Wendell, close-docs merge
 Merged s6-close-docs into sprint-6, no conflicts, docs and tests only, no goldens touched. Full gate rc=0. Pushed sprint-6 and the branch. Checked the sha twice.
+
+## 2026-12-16
+Merged qsec/s6-gate-final into sprint-6 (--no-ff), no conflicts. Gate rc=0. Pushed sprint-6 and the branch. No goldens changed. Checked the sha twice.
