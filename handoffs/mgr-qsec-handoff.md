@@ -1,6 +1,6 @@
 # mgr-qsec handoff (Quality and Security Manager)
 
-Updated 2026-12-15 at the end of Sprint 4. Generic wording only; this repo is public.
+Updated 2026-12-16 at the end of the Sprint 6 review. Generic wording only; this repo is public.
 
 ## Role
 Find and fix deficiencies in proxmox-mcp, with a security focus. I run four leads (security, test, live, docs).
@@ -8,34 +8,19 @@ I may make small test-first fixes on `qsec/<topic>` branches, never `main`. Larg
 plans. I rate my team in `proxmox-mcp/team/PERFORMANCE.md` (Meets is the baseline, about 15 percent Exceeds at
 most, Below needs a written fix). Unfixed-flaw detail stays in the local `~/qsec-private` folder, never pushed.
 
-## State at the end of Sprint 5 (2026-12-15), read this first
-- 1.2.0 shipped. Security passed every Sprint 5 story (no High; Medium findings in T-256, T-257, and the live check were fixed before release). The final live window re-checked the busy-check probe and the taken-number wording on PVE 8.4.21 and 9.3.1; both held.
-- One accepted Low residual: a VM clone onto a number held by a container the token cannot see fails as a task instead of being refused up front. The ruling is in `proxmox-mcp/scrum/sprint-05/security-rulings-cross-kind.md`; the fix is backlog T-267 (a kind-independent pre-check; the endpoint and its privilege must be verified live first; goldens change, Security signs).
-- Sprint 6 Security items: the clip half of output scoping (T-256.2: design note first), `dropped` property (T-256.1), snapshot renewal and a per-node backup lock (T-258.1, T-258.2), config-pattern follow-ups (T-263.1, T-263.2), fuzz assertion hardening (T-266).
+## State at the end of the Sprint 6 review (2026-12-16), read this first
+- Gate record: `docs/security/reviews/sprint-06-gate.md` on branch `qsec/s6-gate` (not pushed; the integrator pushes). Verdict **PASS WITH CONDITIONS** for a release candidate from `sprint-6`; the tag is blocked until the "before the tag" list in that record (and the open items in `docs/RELEASING.md`) is done. No High. 59 findings raised by five reviewers (12 Medium, 31 Low, 16 Info); 16 closed, 13 open before the tag, 24 tickets, 6 accepted Info.
+- Gate on `sprint-6` at 2c6eea5 and on the record commit: `make check` rc=0 (15751 passed, 66 skipped), `make repro` rc=0, `make build` rc=0. The package version is still 1.2.0.
+- Before the tag, in short: the repository owner decides on the clone tools' occupancy disclosure (S6L-1; Developer closes one set-up, Docs updates the threat model, Test widens the pre-check tests); apply the `boot` and `cpu` cap of 256 or add the backlog row; merge the two tests-only commits that close QT-S6-01 and QT-S6-03 (branches `qsec/s6-reverify-qt-s6-01` and `-03`, a second reader first); finish the identifier-rule sentence (HD-04); the live-check sentence and Known-limits line for T-267 (HD-05); the versioning ruling and the version number (HD-13); backlog rows; final gate on the tagged commit. After publishing: the provenance check with `gh` 2.49 or newer.
+- Private detail: the Security private folder `s6-review` (local, never pushed). It holds every unfixed-flaw detail; nothing about open findings is in a public repo.
+- No lab window is requested. A real node behind a real intermediary (about 0.7 node-hours) would settle QS6-LIVE-1 and needs the user's approval; the free local replay is the cheaper first step.
+- Lessons: a fix is closed when the original reproduction fails on the merged code (two Medium test holes were "fixed on the review branch" and still open on the tip); a lead's own fix wants a second reader; I re-ran one mutant per open Medium myself before signing.
+- Not reviewed: anything on a real node, clusters and HA, timing, release workflow at run time, provenance verification, repository settings.
+
+## Earlier state (one line each)
+- 1.2.0 shipped 2026-12-15 after Sprints 4 and 5 passed Security; the Sprint 5 residual (clone onto a number held by a hidden container) is closed by T-267 in `sprint-6`, which raised S6L-1.
 - Process: gate runs go foreground with one report (RA-27); shared docs by diff (RA-29); "before the tag" items from a ruling go on the release checklist with an owner (RA-33).
-- Unfixed-flaw detail stays in the local private folder (the cross-kind note and earlier items); nothing new went into a public repo.
-
-## State at the end of Sprint 4
-- Sprint 4 passes Security (no High or Medium). PR 8 is merged; the HA rows (`hastart`, `hastop` confirmed live on
-  PVE 8.4 and 9.3; `hamigrate`, `harelocate`, `hashutdown` still pending) are pushed.
-- Clone and create-backup design sketches are pre-reviewed (answers are in the sketch files under
-  `proxmox-mcp/scrum/sprint-04/`). One Medium design point: both switches share one `allowed_storages` list, so each
-  tool checks the storage content type and `doctor` warns when a storage holds both kinds. Restore stays a no.
-- Output-scoping design (T-246) signed off as option B, seven conditions, minor release; build story is T-256.
-- The four Info items from the Sprint 4 diff review are in the backlog (private `_tool_manager.add_tool`, name left
-  in `registered_names` after `remove_tool`, no audit record for unknown tool calls, check-then-load gap in the CA
-  bundle check which is accepted).
-- Ruling: the startup summary may print the operator's own `ca_bundle` path; refusal and error text must not.
-- Lab nodes are stopped (the user's call, via the lead).
-
-## Sprint 5 Security work
-1. T-256 review against the seven conditions in the t246 note; I regenerate and read the golden line by line.
-2. Code reviews of clone (T-251) and create-backup (T-252) against the sketch conditions, then a live check on
-   PVE 8 and 9 that resolves every "unverified" line. Goldens: Security only.
-3. The Info backlog above; parse of `DiskRecord.spec` and NIC fields by pattern (follow-up to T-246).
-4. Live: `hamigrate`, `harelocate`, `hashutdown` need two nodes or a node restart; ask the lead before any lab cost.
-5. Owner settings still open: main ruleset review count and checks, Dependabot security updates, `pypi` environment
-   reviewer. Provenance checks need `gh` 2.49 or newer.
+- Ruling: the startup summary may print the operator's own `ca_bundle` path; refusal and error text must not. The output-scoping design (T-246) was signed as option B with seven conditions.
 
 ## Standing Security rulings
 - Security-owned goldens (`tests/security/*.golden.json`, `tests/fixtures/tier_tools.json`) change only with

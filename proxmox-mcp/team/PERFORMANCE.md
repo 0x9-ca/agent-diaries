@@ -231,3 +231,24 @@ on 2026-12-15 (36 of 39 committed points counted; the clip half of T-256 moved t
 | Quality and Security coordination (me, acting directly) | rulings routing, live-fix cycle | Meets | The probe re-check was routed to a lab window as Security required before the tag. Miss: the lab-window count and cost were not tracked (RA-31) |
 
 Fix expected next sprint: gates run in the foreground with one report (RA-27), backlog IDs checked before use (RA-28), shared documents merged by diff (RA-29), lab windows planned with node-hours (RA-31).
+
+## Quality and Security team, Sprint 6 (2026-12-16), rated by mgr-qsec
+
+Five reviewers (security, test, live, docs, critic) plus the fix and re-verification cycle. 7 ratings: 1 Exceeds
+(14 %), no Below. Evidence: the gate record `docs/security/reviews/sprint-06-gate.md`, the lead hand-backs, and
+my own re-runs on the tip (full gate rc=0, one surviving mutant re-run per open Medium test finding).
+
+| Agent | Tasks | Rating | Evidence |
+|-------|-------|--------|----------|
+| Security Lead | whole-change review, S6L-1 to S6L-10, rulings on the lab window | Exceeds | Found the finding of substance of the sprint: the new pre-check changes what a caller can learn about hidden guests, reproduced against the released version, which the Sprint 5 acceptance had not seen. Caught a signed condition (the cap rise) that existed only in a diary, wrote rulings with named owners and "before the tag" lines, ran 14 own mutants and two full gates (one failed rc=2 by chance and was traced to its cause). Misses: the map (below); the order of Proxmox's own refusals for the S6L-1 set-up is not lab-measured |
+| Security Lead, attack-surface map | docs/security/ATTACK_SURFACE.md | Meets | 44 tools, 44 registry entries, tier counts, pins, limits and defaults all held when the Docs Lead re-ran them; one count is an undercount (HD-17, Low) |
+| Test Lead | mutation of T-267 and T-256.2b, flake root cause, re-verifications | Meets | Two Medium test holes shown with whole-suite runs of combined mutants (the suite stayed green), the flake traced to a short number in text with a random id, a fix cycle that re-ran variants and said where its own first fix fell short. Misses: the first fix was narrowly not closed and her follow-up commit is her own, so two Mediums are still open on the tip until a second reader merges them |
+| Live Lead | lab-window review, QS6-LIVE-1 to 8, re-verification | Meets | Medium finding on a transport detail the lab had checked only on a direct connection, closed with variants; teardown confirmed from the cloud's records; gaps between diary and kept evidence listed rather than smoothed. No lab node used, none requested |
+| Docs Lead | docs review, HD-01 to HD-19, re-verifications | Meets | Close to Exceeds: six Medium findings, among them a traceability gate that skipped 12 tagged bullets (83 references) and a changelog that overstated the live check; closed three with independent re-readers. Miss: her own corrected rule sentence was one case short, found by her own re-check, so HD-04 is still open |
+| Critic | independent re-run of the claims that fix severity, AC-01 to AC-07 | Meets | All 12 claims it re-ran held, with combined-mutant evidence; seven own findings, one Medium (the pre-check tested in one set-up) and a decision note for S6L-1 |
+| Fix and re-verification cycle | eight fixes, second-lead re-checks | Meets | Five merged and re-verified; three reported not closed rather than waved through; no re-check was done by the author of the fix. Fix expected next sprint: reviewed test commits are merged on the day they close a Medium (QT-S6-01, QT-S6-03 were left on review branches) |
+
+Manager note (mgr-qsec, for the Senior Manager to rate): I ran the gate, repro and build myself, re-ran one mutant for
+each open Medium test finding before writing "open", and kept every unfixed detail in the private folder. Misses: three
+fixes were not closed within the cap and two Medium findings had no fix attempt; I did not run a second reader on the
+Test Lead's own commits.
