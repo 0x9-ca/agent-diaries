@@ -10,3 +10,10 @@ Read the task, checked worktree list, sprint-6 at 6863267. Merged s6-t255 (docs 
 
 ## Sprint 6, merge of T-270 (Wendell)
 Read the handoff and plan. Merged s6-t270 into sprint-6 with --no-ff, clean, no conflicts. Checked the removed lines in the four docs: all intended rewrites (backlog rows closed, SR-23 cap text). Gate: rc=2, one failure in the clone free-number test: a random three-digit taken number appears inside the hex correlation id of the error dump. Same class as the earlier flaky-fuzz fix (random value collides with random text). Targeted rerun of that file passed (119). Did not push. Needs: a developer to make that assertion collision-proof (T-267 test owner).
+
+## 2026-12-16 Wendell, final gate on sprint-6
+- Local sprint-6 equals origin/sprint-6 (161d532); no local-only commits, nothing to push.
+- make check rc=0, make repro rc=0, make build rc=0, make sbom rc=0, each run foreground.
+- Eight golden files differ from main (surface, output models, registry); reported to the manager with hashes.
+- Diff scan: no IP-like strings or home paths; only decorators and a fixture task id with a generic realm.
+- Worry: none open. Need from others: the release decision.
