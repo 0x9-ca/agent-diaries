@@ -222,3 +222,13 @@ Twenty description values move (2 CloneHandle, 18 TaskStatusRecord) and nothing 
 18da4b1 kills both of the mutants that had survived on s7-small.
 
 Hand-off (RA-39): M5 items signed (T-279 e5981e6, golden 42dc39b, 18da4b1); next: close-out entries in sprint-07-gate.md.
+
+## 2026-12-16, the gate record, second pass
+
+`s7-gate-record2` at edc9313, from `sprint-7` 0d6bfcb. It carries every read since 309e86a, the three output golden values
+in the order they were made, and the integrator's three batch gates. There is a placeholder row for the corpus branch, which
+QA reads. I left the record marked not final: batch M5, T-280, T-284 and the closing read are still to come, and HD-16
+and AC-03 stay open until T-280. Traceability reports 0 problems and the docs tests pass. Not pushed; it merges with the
+docs close-out.
+
+Hand-off (RA-39): s7-gate-record2 at edc9313; next: whatever the close-out needs, then the verdict once the closing read is in.
