@@ -59,3 +59,17 @@ direction for code with this history.
 
 Hand-off: branch `s7-output`, last sha 5a01ba1, next step: Security Engineer regenerates the
 output-model golden and reads (b), the fix and the guard; then the gate on the tip (RA-39).
+
+## 2026-12-16, third stretch: empty-tag pin, the M3 merge, T-271
+
+Security passed the story with no change. Good day. The Senior Manager asked for one more test,
+and fairly: I removed a guard and nothing pinned what made it safe. Now five mutants that make
+cleaning return an empty tag each fail a named case. Waited a minute for the batch to reach the
+remote, then merged it. One conflict on the long SR-23 line: both sides had changed different
+words. I checked it word by word against both parents instead of trusting my eyes on a
+400-word line. T-271 was a pleasant small one after that: two descriptions in plain words, and
+the golden diff is four description lines and nothing else. One more description names a public
+requirement id; I left it and said so.
+
+Hand-off: branch `s7-output`, last sha b25da6c, next step: Security regenerates the output golden
+for T-271 and reads it; then the gate on the tip (RA-39).
