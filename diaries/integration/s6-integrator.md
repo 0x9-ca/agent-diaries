@@ -43,3 +43,6 @@ sprint-6 had moved on (569a3d8) from the branch base (161d532). Merged the verif
 - Fetched; local sprint-6 equalled origin/sprint-6 (2c6eea5). Merged the gate-record branch with --no-ff; docs only (2 files), no conflicts.
 - Full gate, foreground, serialised: rc=0. Pushed sprint-6 (f5f9e57) and the merged branch, plain pushes.
 - Checked the sha twice against the remote ref.
+
+## 2026-12-16 Wendell, S6 close merge
+Merged reader, s6l1, caps, po in order. One add/add on the precheck test file: both sides carried the same file, s6l1 had the later diff; applied the diff, hashes match its tip. Check rc=0. Goldens: only output_models moved, 128 to 256 four times. Pushed, sha checked twice.
