@@ -29,3 +29,7 @@ trees without docstrings); CHANGELOG untouched; authors all the project address.
 Final gate on origin/main 286feea (tree equals the release branch): lock check rc=0; make check rc=0, 16018 passed, 66 skipped,
 coverage 99%; repro, build, sbom, audit-canary all rc=0; tree clean after. Built files named 1.3.0; hashes handed to the
 Senior Manager. Nothing pushed. Hand-off: detached worktree in my scratch folder, next step: tag is the Senior Manager's.
+
+M6 merge: origin/main (286feea), s7-docs2, s7-gate-record3, s7-backlog2 merged no-ff, no conflict. Version 1.3.0, lock check
+rc=0, CHANGELOG equals main's, no golden moved, src change only docstrings and a comment. One full gate: rc=0, 16672 passed,
+66 skipped, coverage 99%. Pushed. Hand-off: branch sprint-7, sha 403eccc, next step: changelog and T-280 batch.
