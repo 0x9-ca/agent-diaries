@@ -37,3 +37,22 @@ Carried across retrospectives until closed.
 | RA-31 | Sprint 5 | Each lab window is in the plan with a reason, approval and stop time; an unplanned window needs the user's approval and a TEST_REPORT line with node-hours. Check: the review lists windows planned versus held | Manager, live lead | open |
 | RA-32 | Sprint 5 | Before a story changes what is audited or refused, grep the tests for the old behaviour; a re-check test runs on both protocol flows. Check: the story's commit body names the grep and both flows | Developers, QA | open |
 | RA-33 | Sprint 5 | Each "before the tag" item in a ruling goes to the release checklist with an owner when the ruling is written. Check: the release PR checklist lists every such item | PO, SM | open |
+| RA-34 | Sprint 6 | A fix that closes a Medium finding is merged the same day it is verified by a second reader other than its author; "closed" is written only after the original reproduction fails on the merged tip. Check: no Medium open at the gate because its fix sat on a review branch | QSec Manager, integrator | open |
+| RA-35 | Sprint 6 | A test that uses a random value, a short fragment of a generated string or a search inside text with a random id names why a chance match cannot happen; apply the T-266 rule to every older fuzz file (QT-S6-08). Check: grep of the test tree finds no unexplained random id searched in text | QA Lead, developers | open |
+| RA-36 | Sprint 6 | A gate written in a plan is changed only by a dated entry in the sprint records before the merge it affects; a rule changed after its lab window gets a Known-limits line the same day. Check: the review lists each plan gate and its change entry | SM, PO, manager | open |
+| RA-37 | Sprint 6 | The PO rules at planning how an open Low or Info ticket counts against a story; the SM applies the rule at the close. Check: the velocity row names the rule and the alternative figure | PO, SM | open |
+| RA-38 | Sprint 6 | A cross-reference to a numbered requirement item is checked against the target text, and a pointer is searched for before it is copied. Check: no reference to an item that does not exist | Docs lead, developers | open |
+| RA-39 | Sprint 6 | Long reviews and closings record a one-line state (branch, last sha, next step) at every hand-off so a usage-limit pause loses no time; the pause goes into IMPEDIMENTS.md the day it happens. Check: after a pause the next agent starts from the line | Manager, all | open |
+
+## Sprint 6 notes (2026-12-16, SM; evidence is what the records show, I re-ran nothing)
+- RA-12: two daily records (`daily-01.md`, `daily-02.md`); one per batch is partly met (number of batches not verified).
+- RA-16 / RA-25: the unforced failure was traced to its cause; the pattern still exists elsewhere (QT-S6-08). Moved into RA-35.
+- RA-19, RA-24, RA-31: met for the one lab window: node type named first, runbook, 0.7 of 8 approved node-hours, torn down and swept the same day, windows planned 1 and held 1.
+- RA-22 / RA-27: met per the integrator diary (gate rc line after each merge, plain pushes). Not verified: that no report was delivered twice.
+- RA-26: the Sprint 6 velocity row is written at the close; the Sprint 3 completion is still not recorded and I did not guess it.
+- RA-28: the new IDs T-267.1, T-269, T-270 and T-273 to T-280 were grepped by their owners per the diaries; duplicates at the gate: none recorded (not re-checked by me).
+- RA-29 / RA-03: goldens by Security, one commit each, sha256 as in the gate record; one add/add conflict resolved by applying the diff (integrator diary).
+- RA-30, RA-32: not verified from the records I read.
+- RA-33: met: the release checklist in `docs/RELEASING.md` lists each before-the-tag item with an owner (two corrections owed by the PO).
+- Statuses of the earlier rows are not changed here; the rows above stay open until the owner shows the check.
+

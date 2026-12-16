@@ -1,4 +1,4 @@
-# mgr-dev handoff (end of session, 2026-12-15)
+# mgr-dev handoff (end of Sprint 6, 2026-12-16)
 
 Role: Manager of the proxmox-mcp development team, reporting to the Senior Manager. I start Sonnet developer agents (every agent uses sonnet; light opus only if truly needed; never the top-tier models), review, merge through the integrator and report. I do no hands-on coding.
 
@@ -13,12 +13,19 @@ Role: Manager of the proxmox-mcp development team, reporting to the Senior Manag
 - Done in Sprint 4: T-245 (CA bundle owner/mode refusal at start), T-248 (unknown-tool envelope), T-249 (add_tool guard), T-247 (tighter canary rule), T-244 and T-250 (docs; HA hastart/hastop confirmed live), T-246 design note (option B, signed off by Security with 7 conditions), T-251 and T-252 sketches (Security pre-reviewed; conditions are in the sketch files).
 - Lab nodes are STOPPED; restart on demand (ask the user first; they cost money).
 
-## State after Sprint 5 (2026-12-15), read this first
-- 1.2.0 is tagged (`v1.2.0` on `main` dfabd93) and on PyPI; branch `sprint-5` is merged and can be deleted with the user's say-so. Sprint 5 delivered T-256 (identifier half), T-257 clone, T-258 create-backup, T-259 lab check, T-260 to T-262 and the I-4 doc item, T-263 config patterns, T-264 HA rows, T-265 docs, the flaky fuzz test fix and the live-check fixes. 36 of 39 points counted.
-- Sprint 6 candidates and retro actions RA-27 to RA-33 are listed in `senior-manager-handoff.md` and `proxmox-mcp/scrum/sprint-05/`. Everything below this section that talks about "Sprint 5 candidates" is history.
-- Lessons that bite: run `make check` as its own foreground command and send one report as the last action (reports were re-delivered many times when agents backgrounded it); check a backlog ID is unused before taking it; merge shared docs by applying the diff, never a whole-file checkout; mutation runners clear bytecode caches; plan every lab window with a reason, approval, stop time and node-hours.
-- Release path that worked: release developer branch from `sprint-5` (docs, tests, version bump, gates `check`/`repro`/`build`/`sbom`), integrator merge and push on rc=0, then the PR to `main` for the user, CI green on `main`, then the annotated tag and the Release workflow.
-- Lab nodes are torn down; build new ones on demand after asking the user.
+## State after Sprint 6 (2026-12-16), read this first
+- Branch `sprint-6` (pushed, tip e5d0aec) is the **1.3.0 candidate**: Sprint 6 plus the Quality and Security review merges and the gate record `docs/security/reviews/sprint-06-gate.md` (PASS WITH CONDITIONS). Not merged to `main`, **no PR opened, no tag**. The Senior Manager opens the PR and tags; the user merges.
+- Merged: T-266, T-258.1, T-256.3, T-256.2a/b, T-256.1, T-267.1, T-267, T-269, T-255 (docs line only), T-270 and the QA audit; review fixes; close-out (argument check refusing `pool` without a pool list, `boot` and `cpu` caps 256, second-reader tests, backlog rows T-273 to T-280, docs). Stretch (T-268, T-253, T-254) not started.
+- Lab: one window, 0.7 of 8 node-hours, torn down and swept. No further window (user's decision). Build new nodes only on demand and after asking.
+- Counted 11 of 24 (strict rule), 21 by the alternative; the PO rules (RA-37). Retro actions RA-34 to RA-39 are new.
+- Before the tag (owners are in the gate record, section 6): version and date (Senior Manager); three docs corrections, SCV-1, SCV-2 and a Known-limits line (Docs); backlog corrections (PO); AC-04 confirmation (Security Lead, Senior Manager); final gate on the exact tagged commit with CI green on `main` first (integrator). After publishing: attestation check with `gh` 2.49 or newer.
+- Sprint 7 candidates are in `proxmox-mcp/scrum/sprint-07-candidates.md` (T-274, T-276, T-277, T-280, T-273, T-275, T-279, T-278).
+- Rules unchanged: only the integrator pushes, plain pushes, never `main`, never force, no tags, no PRs; run `make check PYTEST_WORKERS=4; echo rc=$?` as its own foreground command and read the rc; goldens change only with Security; neutral commit wording; failing test first with the named mutant in the commit body; a fix that closes a Medium is verified by a second reader before it is called closed (RA-34).
+- Lessons that bite: chance assertions on random ids in text (IMP-010, RA-35); merge reviewed test commits the day they close a Medium; the add/add conflict on `tests/tools/test_precheck_configurations.py` was resolved by keeping the argument-check version; cross-references to numbered requirement items are checked against the target (RA-38); two usage-limit pauses hit the review and the close, so keep a one-line state at each hand-off (RA-39).
+
+## State after Sprint 5 (2026-12-15), history
+- 1.2.0 is tagged (`v1.2.0` on `main` dfabd93) and on PyPI. Sprint 5 delivered T-256 (identifier half), T-257 clone, T-258 create-backup, T-259 lab check, T-260 to T-262 and the I-4 doc item, T-263 config patterns, T-264 HA rows, T-265 docs, the flaky fuzz test fix and the live-check fixes. 36 of 39 points counted.
+- Release path that worked: release developer branch from the sprint branch (docs, tests, version bump, gates `check`/`repro`/`build`/`sbom`), integrator merge and push on rc=0, then the PR to `main` for the user, CI green on `main`, then the annotated tag and the Release workflow.
 
 ## Sprint 5 candidates, in order
 1. T-256: build story for the output-scoping outcome (option B; identifier fields never clip and drop per row; caps need the live schema check; goldens only with Security; minor release with a Security-relevant entry).

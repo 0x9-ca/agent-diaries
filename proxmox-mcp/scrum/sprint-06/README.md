@@ -1,6 +1,6 @@
 # Sprint 6 (output-scoping clip half, clone pre-check, toward the next minor)
 
-Status: planned 2026-12-15; waiting for the user's decisions D-A to D-D. Generic wording only; flaw detail stays in the Security team's private folder.
+Status: closed 2026-12-16 (see review.md and retro.md); planned 2026-12-15. Generic wording only; flaw detail stays in the Security team's private folder.
 Work branch: `sprint-6`, cut from `origin/main` (dfabd93, 1.2.0) by the integrator.
 
 ## Starting state
@@ -18,12 +18,12 @@ Committed 24 points (PM sizing), reserve 6, stretch 6 (T-268, T-253, T-254). Wav
 - [x] refinement.md (PO)
 - [x] technical-plan.md (PM)
 - [x] planning.md (SM)
-- [ ] daily-NN.md (one per batch of reports; RA-12)
+- [x] daily-NN.md (one per batch of reports; RA-12)
 - [ ] T-256.2a design note (Security signature)
 - [ ] security rulings (lab, live, review), with "before the tag" items on the release checklist with an owner (RA-33)
-- [ ] review.md
-- [ ] retro.md
-- [ ] VELOCITY.md row (RA-26)
+- [x] review.md
+- [x] retro.md
+- [x] VELOCITY.md row (RA-26)
 
 ## Checklist for the sprint
 - [ ] D-A, D-B, D-C, D-D answered by the user (AskUserQuestion)

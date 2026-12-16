@@ -1,4 +1,4 @@
-# Senior Manager handoff (updated end of 2026-12-15, after the 1.2.0 release)
+# Senior Manager handoff (updated end of 2026-12-16, end of Sprint 6)
 
 Read this first in a new session, then the project memory index (`MEMORY.md`).
 Generic wording only: no addresses, tokens, instance ids or unfixed-flaw detail. Sensitive pointers live in
@@ -6,24 +6,45 @@ the local `qsec-private` folder in the home directory (local, never pushed).
 
 ## Where the project stands
 
-- **1.2.0 is released** (2026-12-15): tag `v1.2.0` on `main` (dfabd93, PR 10 merged by the user, CI green before the
-  tag), published to PyPI as `proxmox-mcp-0x9` 1.2.0 by the Release workflow, GitHub release page created from the
-  CHANGELOG section. Post-publish install check passed (`uvx` prints `proxmox-mcp 1.2.0`). Not yet done: the
-  attestation and PEP 740 checks (need `gh` 2.49 or newer; this machine has 2.45; backlog T-255).
-- Sprint 5 is closed: 36 of 39 committed points counted. T-256 was counted 5 of 8: the identifier half shipped; the
-  clip half (T-256.2: caps on labels, tags, NIC fields, `_truncated_fields` decision) is in Sprint 6 by the user's
-  decision. Records: `proxmox-mcp/scrum/sprint-05/` (README, refinement, planning, review, retro, Security rulings),
-  `VELOCITY.md`, `RETRO_ACTIONS.md` (RA-27 to RA-33 are new), `SPRINT_LOG.md`. Sprint 5 ratings are written in
-  `proxmox-mcp/team/PERFORMANCE.md` (11 ratings, 1 Exceeds, no Below).
-- New in 1.2.0: `pve_create_backup` (switch `backup_tools`), `pve_clone_vm` and `pve_clone_container` (switch
-  `clone_tools`, destructive tier), output scoping identifier half, config-pattern parsing, HA doc rows, doctor checks.
-  Both lab versions (PVE 8.4.21 and 9.3.1) were exercised in three windows; clusters, HA-managed guests and Proxmox
-  Backup Server storage stay untested.
-- Lab nodes: all torn down and swept across the regions (nothing is running or billing). Build new nodes on demand and
-  ask the user first. Stale local folders with old secrets (`~/pve-lab-nodes`, `~/new-lab-tokens`, `~/mcp-lab-secrets`)
-  are the user's to delete; do not touch them.
-- Decisions made this sprint: clone is destructive tier; both backup switches share `allowed_storages`; restore stays a
-  no; 1.2.0 stayed a minor (named exception in `docs/VERSIONING.md`); owner-only repo settings are "not at this time".
+- **1.2.0 is released** (tag `v1.2.0` on `main`, dfabd93, PyPI `proxmox-mcp-0x9`). The attestation and PEP 740 checks of
+  1.0.0 to 1.2.0 were not run (need `gh` 2.49 or newer; this machine has 2.45; T-255 only added the docs line).
+- **Sprint 6 is closed (2026-12-16); a 1.3.0 candidate is on branch `sprint-6`** (tip e5d0aec, pushed). Not merged to `main`;
+  **no PR is open, no tag**. The user ruled the next release a minor (1.3.0); the number and date are mine to set.
+  `pyproject.toml` still says 1.2.0 and `CHANGELOG.md` is headed "Unreleased".
+- Merged on `sprint-6`: T-266 fuzz hardening, T-258.1 renewed guest check before a backup, T-256.3 task ID input limit,
+  T-256.2a clip design note and T-256.2b clip half (caps, tag class, marker `...[truncated]`), T-256.1 `dropped` count on
+  ten list outputs, T-267.1 live table, T-267 clone free-number pre-check, T-269 backlog and checklist hygiene, T-255 docs line,
+  T-270 docs close-out, plus the QA audit and the whole Quality and Security review fixes and close-out (an argument check
+  that refuses `pool` without a pool list for the clone tools, `boot` and `cpu` caps raised to 256, second-reader tests).
+- Security gate: `docs/security/reviews/sprint-06-gate.md`, final pass **PASS WITH CONDITIONS**. 59 findings, no High, 12 Medium
+  (11 closed; S6L-1, what a holder of the clone switch can learn about hidden guests, is closed only as the owner decided:
+  the main set-up shut in code, the rest documented in T-CLONE-1 and SR-41 and accepted by the owner). 24 tickets after the tag.
+- Final gate on `f147186` and `94e1d25`: `make check PYTEST_WORKERS=4` rc=0 (16016 and 16017 passed, 66 skipped), `make repro`,
+  `make build`, `make sbom` rc=0. These are on the `sprint-6` tip, not on the commit that will be tagged.
+- Sprint 6 velocity: 24 committed, **11 counted** under the strict rule (open finding at close = not Done), **21** under the
+  alternative; all stories have their change on the branch. The PO should rule on the counting (RA-37). Ratings written in
+  `proxmox-mcp/team/PERFORMANCE.md` (primary team: 10 ratings, 1 Exceeds, no Below; QSec team above it). Records:
+  `proxmox-mcp/scrum/sprint-06/` (review, retro, dailies, rulings), `VELOCITY.md`, `RETRO_ACTIONS.md` (RA-34 to RA-39 new),
+  `IMPEDIMENTS.md` (IMP-010 flaky assertion, IMP-011 two usage-limit pauses).
+- Lab: one window, 0.7 of 8 approved node-hours, **torn down and swept; nothing runs or bills**. The user declined any further
+  window; a Known-limits line stands in (order of Proxmox's own clone refusals and the free-number read behind a real
+  intermediary are unmeasured). Stale local folders with old secrets (`~/pve-lab-nodes`, `~/new-lab-tokens`,
+  `~/mcp-lab-secrets`) are the user's to delete.
+- Decisions of 2026-12-16 (user): S6L-1 close main set-up and document the rest, do not revert T-267; next release is a
+  minor (1.3.0); no lab window; boot and cpu caps 256. Earlier: clone is destructive tier; both backup switches share
+  `allowed_storages`; restore stays a no; owner-only repo settings are "not at this time".
+
+## Before the tag (from the gate record; owners)
+
+1. Version and date: set `[project].version`, dated changelog heading, `uv lock` (me).
+2. Three docs corrections (Docs): clone check 6 says "a confirmed question" though with `confirm_destructive = client` no person
+   is asked (SCV-2); SR-41 item 2 cites "SR-35, item 7" (SCV-1); one Known-limits line in place of the lab window.
+3. Backlog corrections (PO): rows for SCV-3 (the model-facing clone description does not say `pool` is refused without a pool
+   list; a surface golden, Security regenerates) and for closing AC-04 in code; drop the done HD-17 from T-279.
+4. AC-04 confirmation (Security Lead and me): the owner's "document the rest" covers the environment-settable bounds; code closure is a ticket.
+5. Final gate on the exact commit to be tagged (`make check`, `make repro`, `make build`, rc read), CI green on `main` first (integrator; QSec manager reads).
+6. After publishing: attestation and PEP 740 check with `gh` 2.49 or newer (me; T-255, AC-03, HD-16).
+Also: the boot/cpu line ticked in `docs/RELEASING.md` still begins "either" with no second half (integrator, noted in the close verification).
 
 ## Rules that bite
 
@@ -51,28 +72,20 @@ the local `qsec-private` folder in the home directory (local, never pushed).
 - Briefs: scratchpad `mgr/ORG_BRIEF.md` and `QSEC_LEAD_BRIEF.md` (session scratchpad; copies of the rules above are
   in `proxmox-mcp/TEAM_CHARTER.md` here).
 
-## Open work (Sprint 6 candidates, in the PO's order)
+## Open work (Sprint 7 candidates, the PO's order; `proxmox-mcp/scrum/sprint-07-candidates.md`)
 
-1. T-256.2 clip half of output scoping (design step first; goldens change, Security signs); T-256.1 `dropped` property;
-   T-256.3.
-2. T-267 clone pre-check for a taken number of either kind (a VM clone onto a number held by a hidden container fails as
-   a task today; candidate endpoint `GET /cluster/nextid`, unverified; Security ruling in
-   `proxmox-mcp/scrum/sprint-05/security-rulings-cross-kind.md`).
-3. T-263.1 and T-263.2 (config pattern follow-ups), T-258.1 (renew snapshot before the backup request), T-258.2
-   (per-node backup lock), T-266 (fuzz assertion hardening), T-268 (D-18 duplicate lines).
-4. Stretch carried over: T-253 (check-only mode for `init` and `token import`), T-254 (terminal-check mutant test),
-   T-255 (attestation and PEP 740 check with newer `gh`). Restore stays a separate later decision.
-5. Retro actions due Sprint 6: RA-27 to RA-33 (gates in the foreground with one report, backlog IDs checked before use,
-   shared docs merged by diff, mutation runners clear bytecode, lab windows planned with node-hours, test old behaviour
-   before changing what is refused, "before the tag" items on the release checklist).
-6. Owner-only settings (the user said not at this time): `main` ruleset review count, Dependabot security updates,
-   `pypi` environment reviewer (accepted risk: a tag publishes without approval).
-7. Housekeeping, only with the user's say-so: remote branches `sprint-3`, `s4-t170b`, `docs-after-1.1.0`,
-   `release-1.0.0`, `m6.1`, `move-team-records`, `po/backlog-sprint3`, `rename-pypi-proxmox-mcp-0x9` and `sprint-5`
-   (merged); about 80 old local branches and worktrees. Never touch the Security private audit branch.
+1. T-274 (S6L-5, S6L-I1: registry and backstop; golden by Security), T-276 (tests around the free-number read), T-277 (test holes in
+   existing filters and the backup re-check), T-280 (release verification, due right after the first publish), T-273 (output shaping
+   Lows), T-275 (hygiene; AC-07 waits on the HD-04 decision), T-279 (docs, small), T-278 (needs a lab window the owner approves).
+2. Older open rows compete at planning: T-253, T-254, T-268, T-271, T-272, T-258.2, T-263.1, T-263.2. SCV-3 and the AC-04 code closure need rows (PO).
+3. Retro actions due Sprint 7: RA-34 to RA-39 (second reader before a Medium is closed, chance assertions, plan-gate change entries,
+   how open Low tickets count, cross-reference checks, usage-limit hand-off lines).
+4. Owner-only settings (the user said not at this time): `main` ruleset review count, Dependabot security updates, `pypi` environment reviewer.
+5. Housekeeping, only with the user's say-so: merged remote branches (including `sprint-5`, and after the merge `sprint-6` and the `s6-*` and `qsec/s6-*` branches); about 80 old local branches and worktrees. Never touch the Security private audit branch.
 
 ## How to resume
 
-1. Read this file, the sprint-05 records, `RETRO_ACTIONS.md` and the two manager handoffs in this folder.
-2. `git fetch`; check `main` (dfabd93 or later), open PRs and the last CI run.
-3. Ask the user which Sprint 6 stories to commit (use the AskUserQuestion tool for every decision).
+1. Read this file, the sprint-06 records (`review.md`, `retro.md`), the gate record on `sprint-6`, `RETRO_ACTIONS.md` and the two manager handoffs in this folder.
+2. `git fetch`; check `main` (dfabd93 or later), `origin/sprint-6` (e5d0aec or later), open PRs (none yet) and the last CI run.
+3. Do the before-the-tag list above, then open the PR from `sprint-6` for the user to merge; tag only after CI on `main` is green.
+4. Ask the user (AskUserQuestion) for Sprint 7 scope once 1.3.0 is out.

@@ -24,3 +24,27 @@ Four to nine points hang on two public-output answers from the user. And no dail
 
 ## What I want from the next role
 The manager: ask D-A to D-D in one AskUserQuestion round, with the recommendations, and ask about the lab only when the runbook exists. Every agent: end with the Done/Next/Blockers block, in the foreground gate with one report. Security: sign the 2a note early.
+
+## Sprint 6 close (2026-12-16), Bree
+
+Vibe check: the sprint landed, the scoreboard did not. Be honest, then be fair.
+
+### What I did
+- Read the gate record, the planning, the lab diary and the facts I was handed, then wrote review.md, retro.md, daily-02.md, the velocity row, the sprint log row, retro actions RA-34 to RA-39 (grepped first: unused anywhere in the diaries or the repo), IMP-010 and IMP-011 and the lab line, ratings for ten primary roles, and refreshed both handoffs.
+
+### A thing I got wrong first, and fixed
+- My first draft said the T-267.1 table was not done because no lab window was held. Wrong: the lab diary shows the one window did block 0, block A (the table) and block B. The declined window was a further one. I rewrote the row from the diary before saving anything. Lesson: read the diary, not the summary.
+
+### Counting, by the book
+- Rule given: an open Security finding at close means not Done unless closed. Applied literally, mapping findings to stories by the gate record's Area column: 11 of 24 counted. Merged: all 24. Alternative if open Low tickets with a backlog row are not held against a story: 21. I put both in VELOCITY.md and named it the PO's call. The mapping is mine and a finding may belong elsewhere.
+- IMPEDIMENTS.md already had a bullet that reused the id IMP-005 (flaky test of 2026-12-15). I did not edit it; I logged the new flake as IMP-010 and noted the collision.
+
+### What I did not verify
+- Every rc and every sha256 is from the gate record and the agent diaries; I ran no gate, mutant or hash.
+- D-A to D-C answers are not in the records I read; I said only what the built work shows.
+- Usage-limit time lost is not recorded anywhere.
+- The ratings rest on diaries and the gate record; the integrator's "no repeated reports" and several RA statuses (RA-30, RA-32) are not verified.
+- Sprint 3 completion is still blank.
+
+### Worried about
+The strict count will look like a bad sprint to a reader skimming the table. Two figures, one note. RA-37 asks the PO to fix the rule at planning so the next close is not a judgement call.
