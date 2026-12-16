@@ -46,3 +46,6 @@ sprint-6 had moved on (569a3d8) from the branch base (161d532). Merged the verif
 
 ## 2026-12-16 Wendell, S6 close merge
 Merged reader, s6l1, caps, po in order. One add/add on the precheck test file: both sides carried the same file, s6l1 had the later diff; applied the diff, hashes match its tip. Check rc=0. Goldens: only output_models moved, 128 to 256 four times. Pushed, sha checked twice.
+
+## 2026-12-16 Wendell, close-docs merge
+Merged s6-close-docs into sprint-6, no conflicts, docs and tests only, no goldens touched. Full gate rc=0. Pushed sprint-6 and the branch. Checked the sha twice.
