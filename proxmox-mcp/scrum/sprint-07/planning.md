@@ -94,4 +94,4 @@ Proposed by me from the PO's and Manager's slip lists; the Senior Manager confir
 | 39 | Every hand-off diary line holds branch, last sha, next step; a pause goes into [IMPEDIMENTS](../IMPEDIMENTS.md) the same day | The next agent after a pause starts from the line |
 
 ## Changes after approval
-(none yet)
+- 2026-12-16, Senior Manager: plan approved. T-282.1 leaves the descope list: the owner chose it (O2), so only the owner can drop it. Descope order is stretch, T-275.2, T-273.
