@@ -103,3 +103,21 @@ goldens to prove the invariants fail, and each one did. sha256 of tests/security
 Checks (no full gate, by instruction): registry, endpoint and fuzz files, 986 passed; lint, format, types, traceability rc=0.
 
 Hand-off (RA-39): s7-registry-golden at e6e7d29 (local, scratch worktree wt-reg); next: s7-hygiene at e600ecb.
+
+## 2026-12-16, s7-hygiene read (e600ecb): order change signed
+
+Signed. Both list handlers check identifiers after the scope decision and before the cap, the check still raises, and
+over-cap task rows stay exempt: section 3 as written. The hidden-row tests compare the whole output with the same call
+without the row, which is the strong form I asked for. I ran four mutants of my own:
+- checking before the guest-ID rule: killed;
+- skipping the over-long task `id`: killed;
+- checking task rows only without an allowlist: killed;
+- checking storage rows only without an allowlist: survived, and it is equivalent. With a storage allowlist the filter
+  itself validates the storage ID, so no malformed row can be in scope.
+
+The removed stop-task length check was dead code, and that holds: the argument schema refuses a task ID over 256 for this
+tool before any request, the existing input test covers `pve_stop_task` by name, and a new test pins argument cap equal to
+output cap. The constant-zero comments say why, not just that. The TOOLS.md and SR-23 sentences now say which rows are
+compared. No findings.
+
+Hand-off (RA-39): s7-hygiene read at e600ecb, signed, no findings; next: s7-config at its current tip (300ca2b or later).
