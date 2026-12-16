@@ -35,3 +35,10 @@
 | R17 | Models | Opus for the Security Engineer and T-273, Fable for the closing read, Haiku for T-254 and T-268, Sonnet for the rest. Effort medium, high for Security, T-273 and the closing read |
 | R18 | T-253 | Not started this sprint unless Security's queue is empty after M4 |
 | R19 | R7 and integers | An integer answer is treated like every other success answer that is not the number: upstream-data error, no request sent. The Security Engineer confirms |
+
+## During the build, 2026-12-16
+
+| # | Question | Ruling |
+|---|---|---|
+| R20 | Security's ruling on masking a registered secret of non-standard form in tags | New backlog row **T-285**, Low, not this sprint: mask on the raw tag string before it is split. Older than this sprint and not made worse by it |
+| R21 | Security's two findings on `s7-output` (one Low, one Info) | Fixed in the same branch before batch M4 |
