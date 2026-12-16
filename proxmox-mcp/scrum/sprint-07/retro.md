@@ -19,6 +19,7 @@ Draft of 2026-12-16 by the Scrum Master, from the dailies and diaries, with the 
 - **T-283 reads fewer pointer shapes than it looks** (ranges, bracketed, bold, possessive). None occurs in the tree; the gap is named in the script's docstring and the Known-limits line (the digest-form limit is in the changelog draft too), so it is documented, not an action.
 - **Run time is over the soft budget again:** 215.67 s at 4 workers against 180 s (D-31 keeps it soft; it still grows each sprint: 223 s in Sprint 6).
 - One agent left the main checkout detached from its branch at 14:59; no file changed and the Senior Manager put it back. **For the Sprint 8 standing brief: never switch branches in the main checkout** (work in your own worktree).
+- A public backlog row about an open security item was written in more detail than our rule for public files allows, and it was missed when the batch was merged. For the Sprint 8 standing brief: Security words every public row about an open security item.
 - A wait on the pull request's checks used an option the installed `gh` 2.45 lacks and never ended; found by looking directly. Batch order was a plan: M2 merged before M1 because it was ready first.
 - My own slip, from Sprint 6: a literal count (11) and a "check not run" that was wrong. Both are corrected.
 
