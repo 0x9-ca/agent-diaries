@@ -111,3 +111,4 @@ Proposed by me from the PO's and Manager's slip lists; the Senior Manager confir
 - T-268 (if merged): docs/PROXMOX_SETUP.md and docs/CONFIGURATION.md are corrected on `s7-small` itself (R25); only the change note is left for the writer.
 - T-279: one line in the new Unreleased section saying that the documentation now states what the length cap counts. The 1.3.0 wording is incomplete, not wrong, and stays.
 - S7O-3 (`s7-wording`): the descriptions of the clone handle and of the task status record now say that a returned task ID comes from Proxmox and is checked. List the output golden for T-273, T-271 and S7O-3, the surface golden for T-281 and the registry golden for T-274 under "Security-relevant".
+- docs/TOOLS.md, the paragraph on cleaned text: name the masking of registered secrets beside invisible characters and NFKC, since the shortened cap sentence no longer does (Security, T-279, Info).
