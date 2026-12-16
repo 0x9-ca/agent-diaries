@@ -1,0 +1,21 @@
+# Sprint 7 rulings (Senior Manager)
+
+2026-12-16, after reading `refinement.md` (PO) and `technical-plan.md` (PM). Generic wording only.
+
+| # | Question | Ruling |
+|---|---|---|
+| R1 | RA-37, how an open Low or Info ticket counts | The PO's ruling stands. Sprint 6 counts **24 of 24** (literal rule 11, first alternative 21) |
+| R2 | T-272 | Closed at 0 points. I read `tests/unit/test_unknown_tool_dev.py:139-158`: it already checks every policy log record of a failed audit write for the planted name |
+| R3 | T-284 docs close-out (PM) | Accepted, 2 points. Nobody else writes `CHANGELOG.md` after Track A; entry text goes in the commit body |
+| R4 | Track A points | 1 point. It changes two tests and three files |
+| R5 | T-281 | Reword the shared clause, do not append: the container text has 7 characters left under the limit |
+| R6 | T-275.2, constant-zero fields | Justify them with a comment and a pinning test. They are output fields, so removing them would be a major change |
+| R7 | T-275.1, which answers get the new text | Any success answer that is not exactly the number is an upstream-data error plus one warning log line; a taken number keeps `target_not_allowed`. An integer stays refused. This is wider than the PM's split and follows the Security review's own proposal. The Security Engineer signs the text |
+| R8 | T-274, golden field or hard-coded check | A required-key field on the registry entry, so the golden shows it. The Security Engineer may overrule before the developer starts |
+| R9 | AC-04, second confirmation | The Security Lead is not started this sprint (user direction). The owner's answer to D8 settles it directly; the Security Engineer records it in the gate record |
+| R10 | Finding detail for the blocked stories (plan section 3) | Supplied to the developers in a local note, not here. T-276 (a): the axis of the recorded survivor may have gone with a later Sprint 6 fix; the developer checks that first |
+| R11 | T-280 network run | Allowed for that one task, with `gh` 2.107, against this project's own published files only |
+| R12 | Sprint 3 figure | Closed at 32 of 36 evidenced. Nobody searches further |
+| R13 | Review depth | Every code story is read by the Security Engineer, who is not its author (RA-34). Before the release after 1.3.0 is tagged I ask the owner whether the Quality and Security leads should review it |
+
+Waiting for the owner: the 1.3.0 timing and D8.
