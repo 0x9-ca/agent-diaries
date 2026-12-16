@@ -11,3 +11,5 @@ Date: 2026-12-16. Branch `s7-small` (product repo), from `sprint-7` at 50d9cbc.
 - Slip to remember: my mutant loop restored privcheck.py with git checkout, which dropped the uncommitted edit. I rebuilt it from a saved copy. Mutants now restore by copy.
 
 Last sha: cbc2526 (T-268), af86b65 (T-268 first cut), 051feb1 (T-254). Next: hand back to the Senior Manager; no push of product branches.
+
+- Security's two survivors (other-kind refusal on a wide path; prefix match such as /sdn/vnets) are killed by two new tests. Branch s7-small-tests, sha 18da4b1, test-only, cut from cbc2526. Next: the integrator takes it.
