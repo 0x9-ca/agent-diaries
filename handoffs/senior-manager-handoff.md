@@ -1,4 +1,4 @@
-# Senior Manager handoff (updated 2026-12-16, Sprint 7 in progress)
+# Senior Manager handoff (updated 2026-12-16, Sprint 7 merged and closed)
 
 Read this first in a new session, then the project memory index (`MEMORY.md`), then `proxmox-mcp/scrum/sprint-07/README.md`.
 Generic wording only: no addresses, tokens, instance ids, local paths or unfixed-flaw detail. Sensitive pointers live in the
@@ -12,7 +12,7 @@ local private quality-and-security folder (never pushed).
   independent check of the PEP 740 signatures was never done. An earlier version of this file said neither was run; that was wrong.
 - **Sprint 6** is merged to `main` as a7c404b, CI green. It counts as **24 of 24** (ruling R1 in `sprint-07/rulings.md`); the older
   strict count was 11.
-- **Sprint 7** runs on branch `sprint-7`: 25 points planned, 4 in reserve. Its work ships later as 1.4.0.
+- **Sprint 7** is merged to `main` as 61e7267, CI green: 25 of 25 points and 3 stretch points. Its work ships later as 1.4.0.
 
 ## Sprint 7, where things are
 
@@ -22,8 +22,8 @@ Plan and changes: `planning.md`. Decisions: `rulings.md` (R1 to R30, owner decis
   M6 403eccc (contains `main` with 1.3.0). The closing read of the whole diff (R16) found nothing above Info.
 - **Sprint 7 is built, merged into `sprint-7` and gated (2026-12-16).** 25 of 25 points and 3 stretch points; tip 00c32f2, gate rc=0, 16669
   passed, 66 skipped, 212 s; Security's verdict PASS (`docs/security/reviews/sprint-07-gate.md`).
-- **Pull request 13 (`sprint-7` to `main`) is open; the user merges it.** It is not a release: no tag, nothing published. After the merge: check CI on
-  `main`, then tell the user. Do not tag.
+- **Sprint 7 is merged to `main`** by the user (pull request 13, merge commit 61e7267, same tree as 00c32f2); CI on `main` is green. No tag, nothing
+  published; it ships as 1.4.0.
 - **Sprint 8 is not planned yet.** The proposal is `proxmox-mcp/scrum/sprint-08-candidates.md`: T-285 first, then release 1.4.0 with it, T-287 and
   T-286, T-289, T-253, T-288. The user decides at planning.
 - New standing rules: never switch branches in the main checkout; Security words every public row about an open security item.
