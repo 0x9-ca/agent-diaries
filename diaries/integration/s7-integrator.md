@@ -20,3 +20,8 @@ Hand-off: branch sprint-7, sha 6c6c83e, next step: further merges on request. (M
 M4 merge: s7-output-golden2, s7-config, s7-small, s7-gate-record merged no-ff in order, no conflict. Output golden hash
 matched; only that golden moved; CHANGELOG untouched; all authors the project address. One full gate on the tip: rc=0,
 16393 passed, 66 skipped, total coverage 99%. Pushed. Hand-off: branch sprint-7, sha 0d6bfcb, next step: further merges on request.
+
+M5 merge: s7-wording-golden, s7-docs, s7-corpus, s7-small-tests, s7-gate-record2 merged no-ff in order, no conflict. Output
+golden hash matched; only that golden moved; src changes in two files are docstring-only (checked by comparing the syntax
+trees without docstrings); CHANGELOG untouched; authors all the project address. One full gate: rc=0, 16671 passed,
+66 skipped, 215.67 s, coverage 99%. Pushed. Hand-off: branch sprint-7, sha 37115b1, next step: further merges on request.
