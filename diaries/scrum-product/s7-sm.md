@@ -20,3 +20,7 @@ Hand-off (RA-39): no branch; records in ~/agent-diaries; next step: daily-02 at 
 ## 2026-12-16, daily-02
 Wrote daily-02. Counted merged stories only: 10 of 25; Track A waits on the owner. I lifted the retro lines the Senior Manager asked for, including the one about their own brief, as written.
 Hand-off (RA-39): no branch; next step: daily-03 at the next batch, then review, retro and the velocity row at the close.
+
+## 2026-12-16, daily-03
+Wrote daily-03: 21 of 25 merged, stretch 3 kept apart, as the Senior Manager asked. The retro lines are the best part of the day: different questions, different findings.
+Hand-off (RA-39): no branch; next step: daily-04 or the close; at the close, review, retro, and the velocity row with the RA-37 rule.
