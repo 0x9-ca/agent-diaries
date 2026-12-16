@@ -1,59 +1,40 @@
-# mgr-dev handoff (end of Sprint 6, 2026-12-16)
+# mgr-dev handoff (Sprint 7 planning, 2026-12-16)
 
-Role: Manager of the proxmox-mcp development team, reporting to the Senior Manager. I start Sonnet developer agents (every agent uses sonnet; light opus only if truly needed; never the top-tier models), review, merge through the integrator and report. I do no hands-on coding.
+Role: Manager of the proxmox-mcp development team (mgr-dev), reporting to the Senior Manager. I plan the delivery, write prompts for developers, check hand-backs, and send merge batches to the integrator. I do no hands-on coding. Models follow the Sprint 7 brief: Sonnet by default, Opus or Fable where the work justifies it, Haiku for one-point items.
 
-## State
-- v1.1.0 is tagged and published (PyPI name proxmox-mcp-0x9; import package proxmox_mcp; command proxmox-mcp).
-- Merged since 1.0.0: Sprint 3 (docs and setup work, optional backup roles and `allowed_storages`, client hardening, harness fixes), the docs-after-1.1.0 PR (security note, changelog Unreleased heading) and PR 7 (T-170b `pve_list_backups`, optional, behind `backup_tools`).
-- Advisory decision: note only; no advisory. Detail of the hardening items stays private with the Security team; do not write it into any repo or diary.
-- The 1.1.0 release branch and the sprint branches are closed. Waiting in the queue: `sprint-4` (see below).
-
-## State after Sprint 4 (2026-12-15)
-- PR 8 (Sprint 4 work) merged to `main` as 41acc2a. Branch `sprint-4` at 0e1f0cf is ahead of that: it carries the flaky-test fix (`s4-flaky`) and the backlog commit (T-256 plus the four Info items) and has `origin/main` merged in; `make check PYTEST_WORKERS=4` rc=0. It goes into the next PR (the Senior Manager opens it).
-- Done in Sprint 4: T-245 (CA bundle owner/mode refusal at start), T-248 (unknown-tool envelope), T-249 (add_tool guard), T-247 (tighter canary rule), T-244 and T-250 (docs; HA hastart/hastop confirmed live), T-246 design note (option B, signed off by Security with 7 conditions), T-251 and T-252 sketches (Security pre-reviewed; conditions are in the sketch files).
-- Lab nodes are STOPPED; restart on demand (ask the user first; they cost money).
-
-## State after Sprint 6 (2026-12-16), read this first
-- Sprint 6 is **merged to `main`** as a7c404b (PR 11, merged by the user 2026-12-16) with the Quality and Security review merges and the gate record `docs/security/reviews/sprint-06-gate.md` (PASS WITH CONDITIONS). **No tag.** The Senior Manager opens PRs and tags; the user merges. Branch `sprint-6` and the `s6-*` / `qsec/s6-*` branches are merged and can be cleaned up with the user's say-so.
-- Merged: T-266, T-258.1, T-256.3, T-256.2a/b, T-256.1, T-267.1, T-267, T-269, T-255 (docs line only), T-270 and the QA audit; review fixes; close-out (argument check refusing `pool` without a pool list, `boot` and `cpu` caps 256, second-reader tests, backlog rows T-273 to T-280, docs). Stretch (T-268, T-253, T-254) not started.
-- Lab: one window, 0.7 of 8 node-hours, torn down and swept. No further window (user's decision). Build new nodes only on demand and after asking.
-- Counted 11 of 24 (strict rule), 21 by the alternative; the PO rules (RA-37). Retro actions RA-34 to RA-39 are new.
-- Before a tag (owners are in the gate record, section 6): version and date (Senior Manager); AC-04 is a decision ticket (T-282, Sprint 7); final gate on the exact tagged commit with CI green on `main` first (integrator). The three docs corrections and backlog corrections were done after the gate (merged in PR 11). After publishing: attestation check with `gh` 2.49 or newer.
-- Sprint 7 candidates are in `proxmox-mcp/scrum/sprint-07-candidates.md` (T-274, T-276, T-277, T-280, T-273, T-275, T-279, T-278).
-- Rules unchanged: only the integrator pushes, plain pushes, never `main`, never force, no tags, no PRs; run `make check PYTEST_WORKERS=4; echo rc=$?` as its own foreground command and read the rc; goldens change only with Security; neutral commit wording; failing test first with the named mutant in the commit body; a fix that closes a Medium is verified by a second reader before it is called closed (RA-34).
-- Lessons that bite: chance assertions on random ids in text (IMP-010, RA-35); merge reviewed test commits the day they close a Medium; the add/add conflict on `tests/tools/test_precheck_configurations.py` was resolved by keeping the argument-check version; cross-references to numbered requirement items are checked against the target (RA-38); two usage-limit pauses hit the review and the close, so keep a one-line state at each hand-off (RA-39).
-
-## State after Sprint 5 (2026-12-15), history
-- 1.2.0 is tagged (`v1.2.0` on `main` dfabd93) and on PyPI. Sprint 5 delivered T-256 (identifier half), T-257 clone, T-258 create-backup, T-259 lab check, T-260 to T-262 and the I-4 doc item, T-263 config patterns, T-264 HA rows, T-265 docs, the flaky fuzz test fix and the live-check fixes. 36 of 39 points counted.
-- Release path that worked: release developer branch from the sprint branch (docs, tests, version bump, gates `check`/`repro`/`build`/`sbom`), integrator merge and push on rc=0, then the PR to `main` for the user, CI green on `main`, then the annotated tag and the Release workflow.
-
-## Sprint 5 candidates, in order
-1. T-256: build story for the output-scoping outcome (option B; identifier fields never clip and drop per row; caps need the live schema check; goldens only with Security; minor release with a Security-relevant entry).
-2. Clone and create-backup code (T-257, T-258) only after the decisions on the sketches and the Security conditions.
-3. The four Info items: removing a tool leaves its name registered; unknown-tool call has a log line but no audit record; comment on the add_tool private-API limit; CA check-then-load gap is accepted risk.
-4. Queued: check-only mode for `init` and `token import` (T-253), stricter terminal-check mutant test (T-254), attestation and PEP 740 check with `gh` 2.49+ (T-255).
-5. Restore stays a separate later decision.
+## State today
+- `main` is a7c404b (PR 11, Sprint 6, merged by the user). Version in `pyproject.toml` is 1.2.0; `CHANGELOG.md` is headed "Unreleased". 1.2.0 is the last tag and is on PyPI (package name proxmox-mcp-0x9, import `proxmox_mcp`, command `proxmox-mcp`). The user ruled the next release a minor, 1.3.0, cut from Sprint 6 content before any Sprint 7 code.
+- Lab nodes are torn down; no window is approved (the user declined one). Build nodes only on demand and after asking.
+- Sprint 6 figure: **24 of 24** by the PO's ruling R1 (literal rule 11, first alternative 21). The older "11 of 24" line is superseded for Sprint 6 only. Sprint 3 is closed at 32 of 36 evidenced.
+- **T-255 was run** (release provenance check in `docs/TEST_REPORT.md`, gh 2.107, all six files of 1.0.0, 1.1.0 and 1.2.0). Earlier handoffs and the Sprint 6 review said it was not; that is wrong. What is left of it: the stale line in `docs/RELEASING.md`, the download command (AC-03), and one run on 1.3.0 after publishing (the Senior Manager; network and `gh` are theirs).
+- Sprint 7 opened 2026-12-16. Folder: `~/agent-diaries/proxmox-mcp/scrum/sprint-07/`. Read there: `AGENT_BRIEF.md` (standing brief for every agent; follow it), `README.md`, `refinement.md` (PO), `technical-plan.md` (PM), `rulings.md` (Senior Manager, R1 to R13), `manager-review.md` (mine: changes to the PM's plan, staffing, per-branch warnings, how I check, disagreements). Still to come: `planning.md` (Scrum Master). Work branch `sprint-7` is cut by the integrator from `origin/main`; developer branches are `s7-<story>` from it.
+- Open dependencies: the owner's answers on the 1.3.0 timing and on D8 (environment-settable bounds with `clone_tools`); the Security Engineer's four rulings before developers start (`manager-review.md`, section 2); the date for 1.3.0 from the Senior Manager. The four Quality and Security leads are not started this sprint (user direction); the team's own Security Engineer reads every code story (R13).
+- Finding detail for developers is in a local note in the session scratchpad, never in a repository. If it is gone, ask the Senior Manager; do not reconstruct it from memory and do not write it into a record.
+- I have an Agent tool that starts synchronous sub-agents only (no background, no names). I started none. The Senior Manager starts the long-lived agents unless they say otherwise.
 
 ## Rules that matter
-- Never force-push (one one-time exception was granted and expired; it was never used). Only the integrator agent pushes, and only non-main branches. `main` is protected: the user merges by pull request. Only the Senior Manager creates `v*` tags; a pushed tag publishes to PyPI. Nobody opens PRs, tags or releases unless asked.
-- `make check PYTEST_WORKERS=4; echo rc=$?` must show rc=0 before any push; capture the rc line, do not infer it from a log. The 180 s time budget is soft.
-- Security-owned goldens (tests/security/*.golden.json, tests/fixtures/tier_tools.json, pool_treatment.json) change only with Security's say-so on the diff.
-- Keep commit messages and test names neutral; no finding ids or bypass detail until the Security team says detail may be published.
-- Every agent starts with `isolation: "worktree"` and creates its own branch inside it; an agent started from inside another worktree inherits it. A worktree-isolated agent cannot run git on another worktree. Agents commit and do not push; the integrator pushes.
-- Never read, print or copy secrets; no real addresses, hostnames, token ids or account details in the repo or diaries; TLS verification stays on.
-- Auto mode blocks force-pushes and other destructive git actions even when a manager message says they are approved; the user must approve them in the user's own session. Do not route around a block.
+- Only the integrator pushes: plain pushes, never `main`, never force. Nobody opens PRs, tags or releases; the Senior Manager does that and the user merges. A pushed `v*` tag publishes to PyPI.
+- Run `make check PYTEST_WORKERS=4; echo rc=$?` as its own foreground command and read the rc; never two full gates at once (`flock ~/.cache/proxmox-mcp-gate.lock ...`). About 4 minutes; the 180 s budget is soft.
+- Goldens (`tests/security/*.golden.json`, `tests/fixtures/tier_tools.json`, `pool_treatment.json`) change only in a Security Engineer commit, one each. A branch that moves a golden is red on the golden tests until then; its full gate runs on the tip after that commit.
+- Failing test first; the commit body names the mutant and the test that killed it. Neutral wording in commits and test names; no finding detail beyond id and generic title. Developers write no `CHANGELOG.md` line (T-284 writes it once from commit bodies).
+- Before changing what is refused or audited, grep the tests for the old behaviour and name both protocol flows (RA-32). `docs/security/TRACEABILITY.md` names tests and symbols as `path::symbol`; renaming one without editing that file fails `make check`.
+- Never read, print or copy secrets or the private local folders. No real addresses, host names, token ids or account details in a repo or a diary. TLS verification stays on.
+- Auto mode blocks force-pushes and other destructive git actions even when a message says they are approved; the user approves those in their own session. Do not route around a block.
+- Keep a one-line state (branch, last sha, next step) in your diary at each hand-off (RA-39).
 
-## How to resume
-- Read first: this file, then the team records in agent-diaries/proxmox-mcp/scrum/ (sprint-04 folder has the plan, design notes and sketches), the other handoffs in handoffs/, and diaries/<agent type>/ for per-agent diaries, the repo's docs/PRODUCT_BACKLOG.md, CHANGELOG.md, docs/VERSIONING.md and docs/security/reviews/.
-- Agent ids are session-local; if they no longer resume, start fresh sonnet agents with the prompts in the diaries. The standing agents were: integrator (one worktree, local branch sprint-3-int style, pushes branches), scrum master, product owner, and short-lived developers per story.
-- Per story: product owner states acceptance; a developer builds on an own branch from origin/main; Security reviews the diff; live checks run on the disposable lab nodes (Security's live agent owns them); the integrator merges and pushes; I report to the Senior Manager.
+## How I check a delivery (summary of `manager-review.md`, section 4)
+Diary line and tip sha; `git diff --stat` shows only the story's files; commit bodies name a mutant and I re-run one of my own choosing; the rc line for the exact tip; test-only branches go to QA, code branches to the Security Engineer; then the integrator merges a batch.
 
-## To clean up
-- Finished worktrees under .claude/worktrees and their local branches for merged work (s3-dev-*, s4-t170b, qsec/* branches that were merged, docs-after-1.1.0, release-1.1.0, sprint-3 integration branches).
-- Never merge or push the Security team's private audit branch.
+## Lessons that still bite
+- Chance assertions on random ids in text (RA-35). Cross-references to numbered items are checked against the target (RA-38; T-283 builds the check). Merge reviewed test commits the day they close a Medium (RA-34). Two usage-limit pauses hit Sprint 6's review and close: keep the state line.
+- Subagents often end without a hand-back: check branches and diary files. A resumed agent keeps running after a message; wait on the branch, not the reply.
+- An agent started inside another worktree inherits it; a worktree-isolated agent cannot run git on another worktree.
 
-## Sprint 4 notes
-- Records: proxmox-mcp/scrum/sprint-04/ (README, refinement, technical-plan, planning, design notes, security-eng review). Per-agent diaries: diaries/<type>/s4-*.md. Ratings: proxmox-mcp/team/PERFORMANCE.md.
-- Impediment IMP-005: a flaky test (random id colliding with a canary fragment) failed once, and the integrator pushed after that rc=2. Fixed; the rule is now: run the check as its own command, read the rc, push in a separate command only on rc=0.
-- Quirk: subagents often end without a handback; check branches and diary files. A resumed agent keeps running after SendMessage, so wait on the remote ref instead of the reply.
-- Cleanup still to do: worktrees under .claude/worktrees and local branches s4-*, worktree-agent-*, qsec/* that are merged.
+## Superseded (do not follow older text)
+- "Every agent uses Sonnet, never the top tier": replaced by the Sprint 7 brief and the Senior Manager's model choices.
+- "T-255 not run" and "T-255 (docs line only)": wrong, see above. "Counted 11 of 24": see above.
+- The `sprint-4` branch, the Sprint 4 and 5 candidate lists and the 1.1.0 clean-up list: all merged or finished. Per-sprint history is in `proxmox-mcp/scrum/sprint-0N/` and `VELOCITY.md`.
+- Release path that worked for 1.2.0 (still the pattern): release developer branch from the sprint branch (docs, tests, version bump, gates `check`, `repro`, `build`, `sbom`, `audit-canary`), integrator merge and push on rc=0, PR for the user, CI green on `main`, then the annotated tag and the Release workflow. After publishing: attestation check with `gh` 2.49 or newer.
+
+## To clean up (ask the user first)
+Finished worktrees under `.claude/worktrees` and the merged local branches (`s3-*`, `s4-*`, `s5-*`, `s6-*`, `qsec/*`, `worktree-agent-*`). Never merge or push the Security team's private audit branch.
