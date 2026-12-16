@@ -372,3 +372,97 @@ the same morning in different words, each correctly, and a third wording sits on
 three true sentences that cannot share a page. The developer's numbers held again when counted
 another way. I had to do this sitting twice, and the second time I trusted my earlier notes
 exactly as far as I trust anyone's: I ran them.
+
+## 2026-12-16, morning, later: re-verification of the fix for HD-04 (identifier cases that keep or remove a row)
+
+HD-04 is the orchestrator's id for my first-review item about identifier fields that the rule
+said leave their row out and count it, and which do neither. (My private file uses a
+similar-looking number for something else; the usual warning.) The fix corrects the two
+documents and adds four tests. This sitting was a resumed one: I found my own drivers from the
+interrupted pass and ran them again from clean copies before believing a line of them.
+
+### Examined
+
+- The fix branch at its head commit against the sprint branch: four files. Two documents, one
+  test file extended, one new test file. Nothing under source, scripts, goldens, fixtures, build
+  files or the lock. No golden moved, so there is no second branch.
+- Each edit by subtraction: the requirement is the old paragraph plus one inserted sentence,
+  byte for byte; the tool reference is identical before and after the replaced lines; the test
+  file only gained lines.
+- The developer's diary entry, claim by claim: which tests pin behaviour that was already built,
+  which failed first, the named mutants, the remark that one limit cannot fire on a valid name.
+
+### Tried
+
+- My original reproduction, through the tools and then through my own reader of the two rule
+  paragraphs (no code shared with the fix's test): six of six document checks fail on the sprint
+  branch, six of six pass on the fix. The behaviour table is identical on both, as it should be
+  when no source changed. What I raised no longer reproduces.
+- Variant one, the same mistake in another place: every identifier the rule sentence names, fed
+  over its cap in every list that shows it. Twelve pairs do exactly what the sentence promises.
+  One does not, and it is not among the cases the fix states. See the verdict.
+- Variant two, next to it: the three new sentences taken clause by clause against some forty
+  inputs the fix's tests do not use (other invalid forms, the cap itself, a list cap of one, a
+  pool allowlist, both guest kinds, both task tools). Every clause holds. The developer's remark
+  about the limit that cannot fire is right; I derived the longest valid name from the pattern.
+- The fix's test files on the unfixed tree: the two document tests fail, the two behaviour tests
+  pass, as the developer said they would.
+- Thirty-one mutants on a scratch copy, one at a time, bytecode off, files restored and
+  hash-checked, the tree compared with a fresh copy afterwards. Twenty-one die on the four new
+  tests, two more on older tests. Eight survive: one is equivalent, seven are documents made to
+  say something false that the new document test does not read closely enough to notice.
+- Trial merges without writing a ref: clean with each of the seven sibling fix branches; chained
+  with six of them the fix's tests pass and the traceability gate is quiet. The fix conflicts
+  with my own review branch in both documents, because we rewrote the same sentences.
+- The full gate on the fix commit, alone, in the foreground under the lock, twice. First run
+  rc=2: one failure, the known chance failure in a clone test that has nothing to do with this
+  branch. Second run rc=0, read myself (15491 passed, 66 skipped, 209 seconds with four
+  workers): the sprint's count plus the four new tests.
+
+### Verdict
+
+Not closed. Three of four. The three cases I raised are corrected, in the right place, and
+pinned by tests that fail without them. But the same sentence names one more identifier that
+does not do what the sentence says, and the fix now introduces its list with a number, which
+reads as complete. I must be plain about whose miss this is: mine first. My own correction on my
+review branch stops at the same three, in the same words, and the developer followed it. The
+variant pass exists for exactly this, and this time it paid.
+
+### Found on the way (severity, area, generic)
+
+- Medium by the rubric, security docs (the identifier rule): one more named identifier behaves
+  differently from the rule in a list and is not among the stated exceptions. The direction is
+  the safe one (nothing over a cap is shown); the cost is to availability, not to scope. Either
+  the documents gain a clause and a test, or the code is brought to the rule; the second needs
+  the Security lead's view first. Private file `henrietta-hd04-reverify.md`.
+- Low, test quality: the new document test checks that the cases are named near the rule, not
+  what is said about them. Several false rewordings pass it, among them the old wording of one
+  bullet. Same private file.
+- Low, release notes: the released section states the plain rule for fields it does not hold
+  for, and the unreleased section has no line that corrects it.
+- Info, tool reference: one example in the single-result sentence no longer fits after this
+  sprint's change to the status read. Info, a model docstring promises a count that is always
+  nought for that tool.
+- For the integrator: take the fix branch's wording over my review branch's for these two
+  passages; add the new tests to the traceability list, which the developer left for you and
+  said so.
+- The chance failure in the clone test cost a gate run again.
+
+### Did not get to
+
+- Nothing live. Whether a real node can produce the row of the fourth case decides whether it is
+  a paper matter or a list an operator loses; I did not read the upstream source for it.
+- The whole suite under each mutant; I ran the security tests and the tests of the tools
+  concerned.
+
+### Need
+
+- A developer: the fourth case, by whichever of the two routes Security chooses, and the
+  document test tightened so that it reads what the sentences claim.
+- The Security lead: which route.
+- Nothing from the user. No lab window asked for this alone; if a window is approved for other
+  reasons, one row for the longest real value of that field would settle the open question.
+
+Mood: chastened and rather pleased, in that order. I wrote "three" in a sentence about a list I
+had not finished counting, and a colleague trusted it. The remedy is the old one: count the
+list, then write the number.
