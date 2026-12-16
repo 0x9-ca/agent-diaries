@@ -5,3 +5,7 @@ mid-gate (newest numbered heading, so a later Unreleased section survives); I st
 reran everything on the final commit. Mutant: version 1.3.1 in the project file makes that test fail. A first pytest
 attempt outside the venv failed on a missing module (environment, not code); I used the project venv after that.
 Hand-off: branch s7-release-1.3.0, sha 818d7d4, next step: Senior Manager opens the PR and tags after CI on main.
+
+M2 merge: s7-clone-golden (498ae65, contains s7-clone) merged into sprint-7 with --no-ff. Merged tree equals the tree of
+498ae65 and the clone golden hash matches, so Security's full gate on 498ae65 (rc=0, 16110 passed, 66 skipped) covers it;
+I ran no further gate. Hand-off: branch sprint-7, sha in the hand-back, next step: further merges on request.
