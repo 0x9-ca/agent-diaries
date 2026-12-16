@@ -38,3 +38,8 @@ Fetched, sprint-6 matched origin. Merged the HD-01 verification branch with --no
 
 ## 2026-12-16 Wendell, HD-03 merge
 sprint-6 had moved on (569a3d8) from the branch base (161d532). Merged the verified HD-03 branch with --no-ff. Four conflicts, all wording and docstring around the cut-label bound; resolved by applying the pre-clip-bound sentence onto the newer sprint-6 text. First gate rc=2: a doc test wants the phrase "at most its cap long" in the changelog; reworded, second gate rc=0. Pushed sprint-6 and the branch, plain. Checked the sha twice.
+
+## 2026-12-16 Wendell, QSec gate-record merge
+- Fetched; local sprint-6 equalled origin/sprint-6 (2c6eea5). Merged the gate-record branch with --no-ff; docs only (2 files), no conflicts.
+- Full gate, foreground, serialised: rc=0. Pushed sprint-6 (f5f9e57) and the merged branch, plain pushes.
+- Checked the sha twice against the remote ref.
