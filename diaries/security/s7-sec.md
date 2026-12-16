@@ -204,3 +204,21 @@ edge I agree with the coordinator and would accept it as it stands.
 
 Hand-off (RA-39): s7-output-golden2 at bb23767, s7-small signed at cbc2526 with two tests requested; next: close-out
 entries in sprint-07-gate.md.
+
+## 2026-12-16, batch M5: T-279, the third output golden, the T-268 tests
+
+I read T-279 at e5981e6. It changes no product code. I checked each cut-length clause against the sanitizer and each one
+holds. Nothing SR-23 promised before is weaker: a shown label is still never longer than its cap. The writer said that
+moving only the later masking step after the cut goes uncaught. That is true of their new test, but not of the suite.
+The later step is the one that sees a secret split by an invisible character, and an older test of a secret that
+straddles the cut kills that mutant. My own probe of the mutant showed part of a secret, which is why the order matters.
+I left one Info note: the shorter TOOLS.md sentence no longer says that masking counts toward the cap.
+
+For `s7-wording` I checked the new provenance text against the code. Every tool that starts a task binds the returned
+task ID to the node and the guest. All sixteen take a guest number, backup included, and none of them is a storage task.
+The two status tools check the client's task ID against the node only. I regenerated the golden on
+`s7-wording-golden` as 42dc39b, sha256 6a5ffbb09adeb88d8660214030638fa85ee78074a02d2395a092b9293438b2a2.
+Twenty description values move (2 CloneHandle, 18 TaskStatusRecord) and nothing else.
+18da4b1 kills both of the mutants that had survived on s7-small.
+
+Hand-off (RA-39): M5 items signed (T-279 e5981e6, golden 42dc39b, 18da4b1); next: close-out entries in sprint-07-gate.md.
