@@ -232,3 +232,14 @@ and AC-03 stay open until T-280. Traceability reports 0 problems and the docs te
 docs close-out.
 
 Hand-off (RA-39): s7-gate-record2 at edc9313; next: whatever the close-out needs, then the verdict once the closing read is in.
+
+## 2026-12-16, one SR-23 clause
+
+The docs writer found that the task-list id comparison skips rows left out whole for an over-long task ID or node
+name, and asked that SR-23 say so. I checked `list_tasks` and that is right. It also skips a third kind of row: a task
+whose numeric ID is no valid guest number, which is removed before counting and never listed. Neither the old SR-23 sentence nor the new TOOLS.md
+sentence named that third kind. I wrote one clause that names all three and put it in both files, so they now match word for word
+(dc474ba on `s7-docs2`, on top of 7280762). Traceability reports 0 problems and the docs and label tests pass. It is a documentation gap only:
+a row the list never shows cannot change what a later call can reach.
+
+Hand-off (RA-39): s7-docs2 at dc474ba; next: the closing reader's findings, if any, then the verdict.
