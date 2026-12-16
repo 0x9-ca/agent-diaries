@@ -26,3 +26,6 @@ Fetched; sprint-6 equalled origin/sprint-6 (98c80c7). Merged the S6L-2 fix branc
 
 ## 2026-12-16 Wendell: merge of QS6-LIVE-1 fix
 Merged the QS6-LIVE-1 fix branch into sprint-6 (no-ff). Two doc conflicts (changelog, tools doc) resolved by taking the fix branch wording for the clone pre-check paragraph. Full gate rc=0. Pushed sprint-6 and the fix branch, plain.
+
+## 2026-12-16 integration, HD-01 fix
+Fetched, sprint-6 matched origin. Merged the HD-01 verification branch with --no-ff, no conflicts. Full gate rc=0. Pushed sprint-6 and the branch. Checked the sha twice.
