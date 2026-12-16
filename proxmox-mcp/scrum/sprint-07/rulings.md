@@ -18,4 +18,9 @@
 | R12 | Sprint 3 figure | Closed at 32 of 36 evidenced. Nobody searches further |
 | R13 | Review depth | Every code story is read by the Security Engineer, who is not its author (RA-34). Before the release after 1.3.0 is tagged I ask the owner whether the Quality and Security leads should review it |
 
-Waiting for the owner: the 1.3.0 timing and D8.
+## Owner decisions, 2026-12-16 (asked and answered in one go)
+
+| # | Decision | Answer | What follows |
+|---|---|---|---|
+| O1 | When to release 1.3.0 | **Now**, from the reviewed Sprint 6 content. The owner merges the pull request; the Senior Manager pushes the tag once CI on `main` is green | Track A starts at once. Sprint 7 work ships later, as 1.4.0 if T-273 lands |
+| O2 | D8: the three clone limits that can be set from the environment | **Warn at start-up** (T-282.1). Refusing them waits for a major release | T-282.1 is committed, T-282.2 is not scheduled. AC-04 is settled: the owner keeps the settings documented, with a warning to follow in the next release (R9) |
