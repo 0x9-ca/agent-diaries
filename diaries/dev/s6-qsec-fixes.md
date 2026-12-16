@@ -101,3 +101,21 @@ after each. Corrected the three sentences. Did not get to: other docs that may r
 "exactly the cap" wording (searched docs, changelog, src and tests for it; no other hit).
 No golden moved. Full gate: queued behind other agents on the shared lock; result in the
 hand-back.
+
+## 2026-12-16 Priya: identifier cases that keep or remove a row (finding HD-04, Medium)
+
+Examined what the code does for the three identifier cases the rule text did not fit: the
+pool column of the cluster resource list, a backup volume ID over 200 characters, and the
+task id of a status read. Ran the first two through the tool with a fake upstream. The code
+is the reference (it is the safer behaviour: nothing over a cap is shown), so the docs were
+corrected, not the code. Test first: two tool-level tests pin rows, total and dropped for
+the pool and backup cases (they pass on the unchanged code; the status-read case already had
+a test), and two docs tests require both documents to state the three cases next to the
+rule (they failed first). Mutants: pool returned as sent (killed, 2 tests); backup name
+check loosened with the length limit raised (killed, 1 test); sentence removed from either
+document (killed). Noted that the 200 limit for a backup volume ID cannot fire on a valid
+name (the longest valid one is about 160 characters), so any over-200 value is a
+non-standard name; a mutant that only raises that limit is equivalent. Did not get to:
+adding the new tests to the traceability list (that line is shared with other fix
+branches; left for the integrator). Security should confirm that the as-built behaviour is
+the intended one. No golden moved. Full gate foreground under the lock: rc=0, 15491 passed.
