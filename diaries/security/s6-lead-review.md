@@ -37,8 +37,11 @@ things. Branch reviewed: the sprint branch at its last merge, against the releas
   probe; it stays private until someone turns it into a test.
 - Mutation, my own runner, under the lock, files restored after each: 14 mutants across the five
   stories. 13 killed. One survived.
-- Targeted suite: 2652 passed. Full gate: once, at the end, under the lock; the return code is in
-  my hand-back.
+- Targeted suite: 2652 passed.
+- Full gate, under the lock, on my notes commit. First run: red, return code 2. One test, the
+  chance assertion I had already written up as a Low the day before, failed on its own without
+  my help. Second run, nothing changed: green, return code 0. I do not enjoy being right about
+  that one. About one full run in 25 by my count.
 
 ## Found (severity, area, generic)
 
