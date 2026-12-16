@@ -119,3 +119,76 @@ Mood: satisfied in the way one is after finding the comma that changes the claus
 better than the prose about them, which is the right way round, but the prose is what the user
 reads. No complaint about colleagues: the writer said plainly what she could not verify, and that
 is how I knew where to look.
+
+## 2026-12-16, later: re-verification of the fix for HD-01 (the dead traceability reference)
+
+A note on numbers first, because numbers are where records go wrong: HD-01 here is the
+orchestrator's id for the traceability row that named a test which no longer exists. The tag
+matter in my private file carries a similar-looking id and is a different finding, untouched by
+this branch and still open under its own number.
+
+I did not take the developer's diary on trust, pleasant as it reads. I ran it.
+
+### Examined
+
+- The fix branch at its head commit against the sprint branch: two files, one sentence shorter in
+  the traceability document and one new test file. Nothing under source, scripts, goldens,
+  fixtures, build files or the lock.
+- The edit itself, by subtraction: the sprint's document minus the one dead reference equals the
+  fix's document byte for byte.
+- Whether the behaviour lost its trace when the reference went: it did not. The test that
+  replaced the renamed one is already named in the row of the story that changed it.
+
+### Tried
+
+- My original reader from the first review, unchanged, on both trees: one dead reference before,
+  none after. The finding no longer reproduces.
+- A second, stricter reader written for this pass, sharing no code with the gate: every reference
+  anywhere in the document, file-only references too. No dead reference on the fix.
+- The new test under three mutations on a scratch copy (bytecode off, files restored and
+  hash-checked): the document edit undone; the test's pattern narrowed to the gate's with the
+  dead name put back; the resolver's errors ignored. Each fails a test. The new test does fail
+  without the fix, and its second case does stop it passing vacuously.
+- Variant one, the same mistake in another place: I renamed a real test that is named only in a
+  combined, tagged bullet. The new test fails and names it. The gate script still says nothing,
+  which is the neighbouring finding and has its own branch.
+- Variant two, the same mistake next door: dead references in the kinds of line the new test
+  does not read. Several kinds go unseen. In today's document that is a handful of references and
+  the file-only ones; all of them resolve, so nothing is wrong today, only unguarded. Detail in
+  the private file `henrietta-docs-review.md`.
+- Trial merges of the fix with my docs branch and the six sibling fix branches, without writing
+  a ref: all clean, and on every merged tree the new test passes and the gate script is quiet.
+- A collect-only listing set beside every test reference of the document: every tagged reference
+  is a collected test.
+- The full gate on the fix commit, alone, in the foreground under the lock: rc=0, read myself
+  (15489 passed, 66 skipped, 235 seconds with four workers; over the soft budget on a busy
+  machine). Two more tests than the sprint branch, which is the new file and nothing else.
+
+### Verdict
+
+Closed. The reference is gone, the row is true, and a test now fails if a renamed test or symbol
+is left behind in a tagged Code or Tests bullet.
+
+### Found on the way (severity, area, generic)
+
+- Low, traceability tooling: the new test reads two kinds of bullet. A few references in other
+  kinds of line, and every file-only reference, are outside it and outside the gate. None is dead
+  today. It belongs with the gate-widening finding, not this one. Private file.
+- Info, the new test file: its first docstring line promises more than the test reads.
+- Info, older rows: some references name a member or a method without its class, and one proof
+  line shortens a path. The names exist.
+
+### Did not get to
+
+- Whether each of the thousand-odd covered references still proves what its row claims; I
+  checked that each exists and, for tests, that it is collected.
+- Nothing live; none was needed for a document and a test.
+
+### Need
+
+- Nothing from the user for this item. No lab window, no golden moved, so no second branch.
+- The developer who holds the gate-widening branch: take the uncovered kinds of line into that
+  work, and resolve file-only references.
+
+Mood: content. A one-line fix, honestly described, with a test that bites. I looked for the
+catch for a good while and found only the edge of the net, which I have written down.
