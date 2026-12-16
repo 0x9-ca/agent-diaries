@@ -76,3 +76,30 @@ write it into tags. But the runtime accepts such secrets from file and environme
 belongs in the output layer (mask on the raw string before splitting), not at intake.
 
 Hand-off (RA-39): s7-output read at 9b8e3e8, findings S7O-1 (Low, fix commit) and S7O-2 (Info); next: s7-registry at 554197b.
+
+## 2026-12-16, s7-registry read (554197b) and its golden
+
+PASS, one Info. Both halves are built to my sections 1 and 2. The field, the four construction checks, the refusal in
+`validate_params` and the load check are keyed on the path. All seven classes are there, with the full spelling table.
+I ran fifteen mutants of my own. Twelve were killed. Three survived:
+- The load check accepting a superset of the number: safe, because the number stays required. My golden invariant now pins
+  the exact set.
+- A volume-write pattern anchored to the node path: equivalent, because an older write pattern already covers the other
+  spelling.
+- The Manager's widening of that pattern over the storage status path: equivalent in effect, because as far as I know
+  Proxmox accepts no write there. That is not shown by anything in the repository.
+
+My answer to the Manager's question: yes to a write table, but not for the registered writes, because the import already
+fails on those. It should hold the real neighbouring writes the project could offer and that no pattern should swallow:
+guest reset, snapshot description, the asynchronous guest config call. All three are allowed today. Info, as a test commit
+in the same branch; not a merge condition.
+
+The developer built the class table exactly as asked, down to the trailing sub-paths. It is the cleanest test file of the
+sprint so far.
+
+Golden: `s7-registry-golden` from 554197b, commit e6e7d29: 46 added lines in the golden, plus my invariants. I built six bad
+goldens to prove the invariants fail, and each one did. sha256 of tests/security/registry.golden.json:
+6a4cd8ee28bf779da753c9c2b3140f02e739ea026f48786e9828ebfe720c3d07
+Checks (no full gate, by instruction): registry, endpoint and fuzz files, 986 passed; lint, format, types, traceability rc=0.
+
+Hand-off (RA-39): s7-registry-golden at e6e7d29 (local, scratch worktree wt-reg); next: s7-hygiene at e600ecb.
