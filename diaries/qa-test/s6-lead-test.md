@@ -156,3 +156,106 @@ Detail (exact edits, what each mutant shows) is in the local private file
 `noor-qt03-reverify.md`, not here.
 
 A test that walks 128 characters looks complete. It walked two places out of thirty-two.
+
+---
+
+## Re-verification: the failed-read table of the free-number check (my finding, Medium, tests)
+
+Same day, later. Branch `qsec/s6-reverify-qt-s6-01`, cut at the tip of the fix branch. The
+session was cut off once after the first gate; I resumed from my own result files, ran the
+reproduction again from nothing, and read both gate results myself.
+
+Mood: I came to tick a box on my own finding and found my own row wearing the wrong name.
+
+### What the fix is
+
+One commit, one test file, tests only. It is my review tests taken over plus one import.
+No product code, no golden, no document. Nothing else moved; no golden needed regenerating,
+so I made no branch for that.
+
+### What I ran
+
+| Check | Mutants | Old file | Fixed file |
+|---|---|---|---|
+| The reproduction (the four fail-open mutants, the id mutant, the critic's combined one) | 6 | all pass | all fail |
+| Variant 1: the fail-open keyed on one way of failing at a time, or moved to the call site | 11 | 10 pass | all fail |
+| Variant 2: the client made lenient, the check untouched | 10 | all pass | 7 fail here, 3 fail in the client's own tests |
+| The id of the call | 4 | all pass | all fail |
+| Variant 3: one refusal of the client alone, and failures of another class | 12 | 10 pass | 5 fail, 7 pass |
+
+The reproduction ran twice, hours apart, with the same result. The first two variants and
+the id group are 25 for 25.
+
+### Where it is short
+
+Variant 3 is the one that counts. Seven mutants still pass the fixed file. Four are narrow
+(a status number inside a branch that has a row, or an error the real transport never
+delivers) and I leave them as Info. Three are ways a real read fails, and each had no row.
+I put the three in one mutant and ran every test except the lab script tests: all pass,
+return code 0. So the sentence of my finding ("a fail-open mutant passes every test") is
+still true on the fix branch, for three paths instead of about ten.
+
+The cause is mine. One of the twelve rows was named for one refusal and reached another:
+on the fake, the answer I wrote fails one layer earlier than I thought. The row asserted
+only the error code, both refusals have the same code, so it passed under the wrong name.
+The developer took my row as it was; the fault is not in the cherry-pick.
+
+### What I added
+
+One commit on my branch, tests only, same file:
+
+- three rows, one for each path that had none; the misnamed row keeps its answer under a
+  name that says what it is;
+- a third column on the whole table: the status the error carries. With it a row cannot
+  reach another refusal than its own without failing. The old row would not have passed.
+
+Test first in the only order left to me: the three mutants passed the fix branch's file,
+then each failed exactly its two new cases. The six reproduction mutants still fail.
+
+| Gate (four workers, under the lock, return code read by me) | Result |
+|---|---|
+| The fix branch as delivered | rc 0, 15,519 passed, 66 skipped |
+| The fix branch plus my commit | rc 0, 15,525 passed, 66 skipped |
+
+### Verdict
+
+- The fix branch alone: not closed. Narrowly: 3 reachable paths without a row.
+- With my commit on top: closed by my measure. I wrote that commit, so someone else reads it.
+
+### Notes for the integrator (none changes the verdict)
+
+- My commit and the sibling fix of the same check merge clean; the file passes on a scratch
+  merge (183 tests).
+- My commit and my earlier flake fix conflict in the import block only. Take both sides.
+- The chance failure of the hidden-guest test is still in the file on this branch (the flake
+  fix was not part of this finding). It hit 4 of my 146 runs of the file today, always
+  alone. A gate without that fix fails by chance about one run in 24.
+- One row of the table shares a single-use stream between its two cases. It passes; a fresh
+  one per case would be cleaner. Info.
+
+### Seen on the way (not this finding)
+
+- Info, clone free-number read: what counts as a clean answer is a little wider than the
+  answer recorded live. Nothing an attacker gains. For Security's near-miss follow-ups;
+  detail in the private file.
+- A docstring of the check still says there is no retry; one failure is retried by the
+  client. Said before, unchanged.
+
+### Did not get to
+
+- A real node. Every row is on the fake, the three new ones included. Whether a node ever
+  compresses this small answer is not measured.
+- The whole suite for each variant-3 mutant on its own: one combined run for the three
+  reachable ones; the four narrow ones ran against the clone, endpoint and client files only.
+- The other findings of my review. This pass was one finding.
+
+### Need
+
+- A second reader for my commit, then the integrator to take the fix branch with it.
+- The flake fix merged before anyone trusts a red gate on this file.
+- If a lab window opens for other reasons: one read of the free-number answer with
+  compression asked for, both versions, a few minutes. Not worth a window by itself.
+
+Detail in the local private file `noor-qt01-reverify.md`, not here.
+
+A row is named for what it reaches, not for what I meant.
