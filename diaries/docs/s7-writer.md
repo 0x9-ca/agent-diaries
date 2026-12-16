@@ -16,3 +16,5 @@ Read every sprint sentence against the code; found one inexact (the task id comp
 
 ## T-280 and T-284 last part
 Hand-off: branch s7-docs3 (own worktree, the old one held someone else's staged edits), last sha see git log; next step: the integrator merges. Ran the documented verify text on 1.3.0 for real; a wrong tag fails. The 2.49 flags remain unchecked.
+
+Last line, Sprint 7: all three stories done and signed; branch s7-docs3, final sha ab0345c. Nothing open.
