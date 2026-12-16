@@ -16,3 +16,7 @@ tip: rc=0, 16137 passed, 66 skipped. Pushed. Hand-off: branch sprint-7, sha 50d9
 M3 merge: s7-registry, s7-registry-golden, s7-hygiene, s7-backlog merged no-ff in that order, no conflict. Registry golden
 hash matched; no other golden moved. One full gate on the tip: rc=0, 16209 passed, 66 skipped. Pushed.
 Hand-off: branch sprint-7, sha 6c6c83e, next step: further merges on request. (M1 gate line: rc=0, 16137 passed, 66 skipped.)
+
+M4 merge: s7-output-golden2, s7-config, s7-small, s7-gate-record merged no-ff in order, no conflict. Output golden hash
+matched; only that golden moved; CHANGELOG untouched; all authors the project address. One full gate on the tip: rc=0,
+16393 passed, 66 skipped, total coverage 99%. Pushed. Hand-off: branch sprint-7, sha 0d6bfcb, next step: further merges on request.
