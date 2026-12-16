@@ -13,3 +13,4 @@ Date: 2026-12-16. Branch `s7-small` (product repo), from `sprint-7` at 50d9cbc.
 Last sha: cbc2526 (T-268), af86b65 (T-268 first cut), 051feb1 (T-254). Next: hand back to the Senior Manager; no push of product branches.
 
 - Security's two survivors (other-kind refusal on a wide path; prefix match such as /sdn/vnets) are killed by two new tests. Branch s7-small-tests, sha 18da4b1, test-only, cut from cbc2526. Next: the integrator takes it.
+- QA audit on label clip digest tests: branch s7-tests2, sha 5349255, from 403eccc. Dropped the up-to-64 test (subset of the in-form test) and trimmed the over-64 test to the repr check. Test count 842 to 838. The three output.py mutants die the same way before and after. Next: integrator takes it.
