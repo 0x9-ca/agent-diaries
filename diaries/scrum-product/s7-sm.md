@@ -12,3 +12,7 @@ Opinion of the plan: the Security Engineer is one narrow pipe again, and the Man
 Boss and peers: the Senior Manager's rulings are short and decisive, which helps. The PM and the Manager disagreed with each other in useful ways and neither padded.
 
 Hand-off (RA-39): branch none (records only, in ~/agent-diaries), last sha see the commit that holds this file, next step: Senior Manager reviews planning.md, starts agents; I resume for daily records and the close.
+
+## 2026-12-16, daily-01
+Wrote daily-01 from the diaries and the Senior Manager's facts; my table says "as reported" wherever I saw only a diary line. The diaries for tests and hygiene read as finished while the brief says in build, so I wrote the diary state and flagged that I did not see the shas.
+Hand-off (RA-39): no branch; records in ~/agent-diaries; next step: daily-02 at the next batch of reports, then the close.
