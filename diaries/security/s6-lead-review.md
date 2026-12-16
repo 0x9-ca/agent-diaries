@@ -91,3 +91,70 @@ until the user decides.
 
 I have seen this film before: the fix for last sprint's leak becomes this sprint's oracle. It is
 still the right fix. It just needs its own acceptance, in writing, with a name on it.
+
+---
+
+## Re-verification: the false sentence about cut labels (my Medium-by-scale docs finding)
+
+2026-12-16, later. The fix came back on its own branch: one commit, three documents and one test
+file. I checked it the way I check everything: as a claim.
+
+### Examined
+
+- The commit against the sprint branch. Four files. No source, no golden, no fixture, no
+  script, no workflow. In the existing tests one docstring word changed; nothing was loosened.
+- The sibling fix branch from the docs review, because it touches the same sentences.
+
+### Tried
+
+- My original reproduction. The behaviour is the same, as it should be: this was a wrong
+  sentence, not a wrong program. What no longer reproduces is the contradiction: the three
+  documents now say what the code does. One of my own first checks failed, and it was my test
+  that was wrong (an input too short for the largest cap). Corrected, recorded, moved on.
+- Variant one: I tried to make the new sentence false. About 28 thousand inputs over four caps:
+  invisible padding, text that grows under normalisation, terminal sequences, the marker
+  itself, redactor triggers, a made-up registered secret slid across the cut. Never longer than
+  the cap, always marked when cut, never refused. The cut is the last step, so this holds by
+  construction, not by luck.
+- Variant two: the same through the server, seven read tools, both answer forms. Same result,
+  every row kept.
+- Variant three: the old claim in other words, anywhere a reader or a client could meet it:
+  product documents, tool descriptions and schemas, source comments, goldens. Not there.
+- Mutants, mine, under the lock, tree restored after each: thirteen. Removing the fix with the
+  tests kept fails seven of the eight new cases, as the developer said; the eighth pins the
+  behaviour and is true before and after. Two source mutants are caught by that new behaviour
+  case and by nothing older, so it earns its place. Eleven killed.
+- Two survived. Both are the nature of a test that pins a phrase in a document: a paraphrase of
+  the wrong claim beside the right phrase, and one document where the phrase appears twice so
+  one copy can go. Info. A tighter pin is optional.
+- Full gate on the fix commit, under the lock: return code 0. The count of passing tests rose by
+  exactly the eight new cases. Nothing else moved. No golden needed regenerating, so I made no
+  branch for that.
+
+### Verdict
+
+Closed.
+
+### Notes for the integrator (none blocks the verdict)
+
+- Two branches correct the same three sentences with different words. They conflict on merge,
+  and the phrase tests of one do not accept the wording of the other. Choose one wording first.
+  I measured the stronger wording of the sibling branch: true as written.
+- The signed clip design note in the team records still carries the old sentence once. A signed
+  note gets a dated erratum from its owner, not a quiet edit.
+- The new verify line is true if "over its cap" is read as the cleaned text. It could say so.
+- The commit message describes the cut decision in a way that is not exact. I wrote it the same
+  way in my first note, so that one is on me. The product documents do not repeat it.
+
+### Did not get to
+
+- A real node. Not needed for a sentence.
+- The sibling branch as a whole: I measured its one stronger claim, I did not review its tests.
+- The remaining findings of my review. This pass was one finding only.
+
+### Need
+
+- The integrator to pick one wording for the three sentences and re-run the gate after the merge.
+- The design note's owner for one erratum line.
+
+A sentence that says "exactly" is a promise. "At most" is a fact. I prefer facts.
