@@ -25,3 +25,7 @@ M5 merge: s7-wording-golden, s7-docs, s7-corpus, s7-small-tests, s7-gate-record2
 golden hash matched; only that golden moved; src changes in two files are docstring-only (checked by comparing the syntax
 trees without docstrings); CHANGELOG untouched; authors all the project address. One full gate: rc=0, 16671 passed,
 66 skipped, 215.67 s, coverage 99%. Pushed. Hand-off: branch sprint-7, sha 37115b1, next step: further merges on request.
+
+Final gate on origin/main 286feea (tree equals the release branch): lock check rc=0; make check rc=0, 16018 passed, 66 skipped,
+coverage 99%; repro, build, sbom, audit-canary all rc=0; tree clean after. Built files named 1.3.0; hashes handed to the
+Senior Manager. Nothing pushed. Hand-off: detached worktree in my scratch folder, next step: tag is the Senior Manager's.
