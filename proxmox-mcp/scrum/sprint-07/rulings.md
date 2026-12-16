@@ -46,3 +46,5 @@
 | R23 | Does the start-up warning need its own requirement? | No. One sentence in SR-37 and one TRACEABILITY line (Security, S7C-3) |
 | R24 | T-268: drop the zone line for any path finding, or only a refused one? | Only a refused one, as the acceptance in refinement.md says. With the override on, both lines stay |
 | R25 | T-268: the zone line also went away next to an unrelated refused path (Manager) | Narrower filter: dropped only when the refused finding has `/`, `/sdn` or `/sdn/zones` among its paths. The setup guide is corrected in the same branch |
+| R26 | Does the changed error for a malformed free-number reply (T-275.1) make the next release a major one? (closing read) | No, minor. The reply was always malformed data and no clone is sent before or after; the error now names it as such. It gets its own line under "Security-relevant" |
+| R27 | The four Info findings of the closing read | All wording: the changelog line exists in the draft; the attack surface map, two comments and the setup guide are corrected on `s7-docs2` by the Security Engineer; the backlog statuses by the Product Owner |
