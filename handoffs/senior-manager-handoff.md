@@ -30,6 +30,14 @@ Plan and changes: `planning.md`. Decisions: `rulings.md` (R1 to R30, owner decis
 - Agents of Sprint 7 are done. Their worktrees and branches are still there; clean up only when the user says so.
 - Before 1.4.0 is tagged: ask the user whether the four quality-and-security leads should review it (R13).
 
+## Email clean-up of 2026-12-16 (user decision, done)
+
+The user's personal address was replaced by the project address in the history of agent-diaries, throwaway-email, emote-forge, gambadle and
+receiptify on GitHub (force-push approved by the user for each), and in seven local clones. dailies was already clean on GitHub. GitHub still
+serves the old commits by exact id until GitHub Support removes them; only the user can ask, and has the list of ids. Backups of the old
+history are in the user's `~/.local/share/git-backups/` (private, they still hold the old address; the user deletes them). Force-push stays off
+unless the user approves it for a named repository. Nothing else is open on this.
+
 ## Release steps that worked for 1.3.0 (same for 1.4.0)
 
 1. The user merges the release pull request. CI on `main` green for the merge commit.
