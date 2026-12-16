@@ -9,3 +9,6 @@ Hand-off: branch s7-release-1.3.0, sha 818d7d4, next step: Senior Manager opens 
 M2 merge: s7-clone-golden (498ae65, contains s7-clone) merged into sprint-7 with --no-ff. Merged tree equals the tree of
 498ae65 and the clone golden hash matches, so Security's full gate on 498ae65 (rc=0, 16110 passed, 66 skipped) covers it;
 I ran no further gate. Hand-off: branch sprint-7, sha in the hand-back, next step: further merges on request.
+
+M1 merge: s7-tests (84f4134) and s7-refcheck (11e0204) merged separately, no-ff, into sprint-7. One full gate on the merged
+tip: rc=0, 16137 passed, 66 skipped. Pushed. Hand-off: branch sprint-7, sha 50d9cbc, next step: further merges on request.
