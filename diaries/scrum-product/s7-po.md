@@ -22,3 +22,5 @@ and the PM's plan; owner decisions D8 and the 1.3.0 plan go to the Senior Manage
 Backlog branch (RA-39): s7-backlog in the scratch worktree, one commit, docs/PRODUCT_BACKLOG.md only; next step integrator merges.
 
 Close update (RA-39): branch s7-backlog2 in the scratch worktree, one commit, docs/PRODUCT_BACKLOG.md only; next step integrator merges; T-280 and T-284 await the final word.
+
+Final status (RA-39): branch s7-backlog3 in the scratch worktree, one commit, docs/PRODUCT_BACKLOG.md only; next step integrator merges; Sprint 8 order handed to the Senior Manager in the hand-back.
