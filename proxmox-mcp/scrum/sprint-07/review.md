@@ -1,6 +1,6 @@
 # Sprint 7 review (DRAFT)
 
-Draft of 2026-12-16 by the Scrum Master from the dailies, the s7 diaries and `rulings.md`. Facts only; "not verified" marks what I did not read or re-run. Open at this draft: T-280, the changelog half of T-284, QA's test audit, the last merge batch, the pull request to `main`, the Security verdict.
+Draft of 2026-12-16 by the Scrum Master from the dailies, the s7 diaries and `rulings.md`. Facts only; "not verified" marks what I did not read or re-run. Open at this draft: T-280, the changelog half of T-284, batch M7, the pull request to `main`, the Security verdict. QA's audit is done (R29, R30; rows T-286 to T-289).
 
 Goal met: **mostly, close to yes**. 1.3.0 was cut from the reviewed Sprint 6 content (tag `v1.3.0`, PyPI files equal our build, R28). The Low and Info follow-ups of the Sprint 6 review are built, merged to `sprint-7` and read by someone other than their author. Two items wait for the release being published and the close-out: T-280 and the changelog.
 
@@ -41,7 +41,7 @@ O1 release 1.3.0 now; O2 warn at start-up, refuse only in a major (T-282.1); own
 T-253 not started (R18; Security's queue was never empty). T-278, T-282.2, T-258.2, T-263.x left out as planned. T-285 raised (Low, not this sprint).
 
 ## Not verified by me
-The Security Engineer's full finding list (I counted from the diaries); that QA read every test-only branch (the diary shows the corpus read); the final merge to `main`; the gate on the last batch.
+The Security Engineer's full finding list (I counted from the diaries); the final merge to `main`; the gate on the last batch.
 
 ## Backlog changes
 T-285 added (R20); T-283 and the splits added by the PO; statuses corrected under R27 (PO).
