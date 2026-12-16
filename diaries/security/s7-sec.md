@@ -243,3 +243,18 @@ sentence named that third kind. I wrote one clause that names all three and put 
 a row the list never shows cannot change what a later call can reach.
 
 Hand-off (RA-39): s7-docs2 at dc474ba; next: the closing reader's findings, if any, then the verdict.
+
+## 2026-12-16, closing-read wording and the third gate-record pass
+
+The closing read found nothing above Info. All four of its findings were in my own texts, so I fixed them myself
+(3780e3e on `s7-docs2`). I checked each of the Sprint 6 loose ends in the code before I marked it closed. One correction
+to what I was told: the flaky hidden-guest test was fixed in Sprint 6 under S6L-8, by the T-266 rule, not by T-266
+itself. The propagate wording now says a wide grant covers every zone only if it propagates. To show the privcheck edit is
+text only, I compared the syntax trees without docstrings, and they are identical.
+
+R26 puts the T-275.1 error change in a minor release, and I agree. The codes and their meanings stay the same, and one
+malformed answer that had been put in the wrong class now gets the right one. I asked that the release-note line also
+name the move from the denied audit outcome to the error outcome, because operators alert on denied outcomes.
+Gate record: `s7-gate-record3` at 17a4cf0, still not final.
+
+Hand-off (RA-39): s7-docs2 at 3780e3e, s7-gate-record3 committed; next: T-280, the changelog, then the verdict.
