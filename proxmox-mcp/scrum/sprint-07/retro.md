@@ -1,17 +1,21 @@
 # Sprint 7 retrospective (DRAFT)
 
-Draft of 2026-12-16 by the Scrum Master, from the dailies and diaries. The team's view was asked of the Manager and is not folded in yet.
+Draft of 2026-12-16 by the Scrum Master, from the dailies and diaries, with the Manager's input folded in (corrections from the Manager and the Senior Manager are applied below).
 
 ## Went well
-- **Reviewers on different questions found different things.** The Security Engineer read every code branch for the guard. The Manager's 520 permission combinations found a warning that was hidden too often (T-268, R25). QA's second read found that no test fed hostile text to the pending reads. Security's note on one description led the developer to the same error in a text that 18 tools share (S7O-3). The closing reader found only wording. Two readers with different questions found more than one would have.
-- **The branch order kept Security from being a queue.** T-281 went first so the smallest certain golden entered the queue in the first hour; each golden had its own short branch; test-only branches ran no full gate of their own (dated change, planning.md); M4 took `s7-config` with it; `s7-corpus` and `s7-docs` were cut early from `s7-output` once the digest form was final. Every finding Security raised was fixed in the same branch within hours.
+- **Reviewers on different questions found different things.** The Security Engineer read every code branch for the guard. The Manager's 520 permission combinations, compared before and after T-268 on exit status and refusals, led to the narrower filter (R25) after the first cut hid a warning too often. QA's second read found that no test fed hostile text to the pending reads. Security's note on one description led the developer to the same error in a text that 18 tools share (S7O-3). The closing reader found only wording. Two readers with different questions found more than one would have.
+- **The branch order kept Security from being a queue.** T-281 went first so the smallest certain golden entered the queue in the first hour; each golden had its own short branch; test-only branches ran no full gate of their own (dated change, planning.md); M4 took `s7-config` with it (the integrator's merge record for 0d6bfcb lists it); `s7-corpus` and `s7-docs` were cut early from `s7-output` once the digest form was final. Every finding Security raised was fixed in the same branch within hours.
 - **Agents reported their own slips unasked:** a lost edit, mutants that did not die, an example string taken from a private note and swapped before commit, a note that claimed more than its test proved.
 - **The records errors of Sprint 6 were corrected next to the old text**, and the count rule was settled at planning (R1) instead of at the close.
+- Ordering was fixed on paper before any build (T-277 (a) after T-273; a changelog test that would have failed on T-284's `## Unreleased`; the dead guard moved into the T-273 branch) (Manager).
+- Each batch's check ran at least one mutant of the reviewer's own choosing, not only the developer's list; a conditional go with a stated condition (`s7-config`) worked: fix, glance, go (Manager).
 - 1.3.0 was cut, tagged and verified on the day the owner merged.
 
 ## Did not go well
 - **The single test lock is the real limit.** QA's timing run held up the release run for about five minutes; several gates were queued behind one lock, which is why test-only branches stopped running their own (dated change). The Security Engineer is the narrow pipe by design; the lock is the narrow pipe by machine.
-- **A line in the Senior Manager's own brief caused a hand-written equality on the settings class** (T-282.1). The Manager found it untested and Security had it deleted (R22). The brief named a mechanism, not a behaviour, and nobody read the brief against the code.
+- **An equality the sprint did not need.** The brief for T-282.1 said the origin of a value must never appear in an equality check between two configurations; the developer wrote `__eq__` and `__hash__` on the settings class to satisfy that line. The Manager found it untested (made it ignore one field and 1139 tests still passed); Security had it deleted, since nothing in `src` compares settings (R22). The brief named how, not the outcome wanted, and gave no reason.
+- **Review and docs drift.** The first T-268 text over-claimed that the zone line was "the same grant" (true only for propagated grants); the Haiku-written change needed a line-by-line read. Doc drift: for T-279 the same old sentence stood in `CHANGELOG.md` and the SR-23 Verify line beyond the three files searched; for T-268 a passage of `PROXMOX_SETUP.md` became untrue. Four doc places in two stories were found by a reviewer, not the author. Several new tests do not kill every mutant their commit names (T-279's fourth test; one-step masking), though the suite does; the commit bodies said so.
+- **T-283 reads fewer pointer shapes than it looks** (ranges, bracketed, bold, possessive). None occurs in the tree; the gap is named in the script's docstring and the Known-limits line (the digest-form limit is in the changelog draft too), so it is documented, not an action.
 - **Run time is over the soft budget again:** 215.67 s at 4 workers against 180 s (D-31 keeps it soft; it still grows each sprint: 223 s in Sprint 6).
 - A wait on the pull request's checks used an option the installed `gh` 2.45 lacks and never ended; found by looking directly. Batch order was a plan: M2 merged before M1 because it was ready first.
 - My own slip, from Sprint 6: a literal count (11) and a "check not run" that was wrong. Both are corrected.
@@ -19,13 +23,15 @@ Draft of 2026-12-16 by the Scrum Master, from the dailies and diaries. The team'
 ## Impediments recurring
 IMP-003 and IMP-011 (usage limits): none recorded this sprint. IMP-004 (run time): see above.
 
-## Actions (at most four; each has a check that can fail)
+## Actions (four; each has a check that can fail)
 | Action | Owner | Due sprint | Check | Added to RETRO_ACTIONS.md |
 |--------|-------|------------|-------|---------------------------|
-| A brief or ruling names behaviour; where it names a mechanism (a class, an override, a data shape) the Manager or Security reads that line against the code before the agent starts | Senior Manager, Manager | 8 | Planning lists each brief line that names a mechanism and who read it; fails if one has no reader | RA-40 (proposed) |
-| Each code branch gets Security's read plus a second reader with a different, named question (permission combinations, hostile input to sibling paths, a fresh read of the whole diff) | Manager | 8 | Each hand-back names the second reader's question; fails if one has none | RA-41 (proposed) |
-| A measuring run (timing, audit, mutant sweep) never holds the test lock while a gate or release run is waiting; it takes the lock only when none is queued | Manager, QA | 8 | The integrator diary records the wait of each gate; fails if any wait over 3 minutes was caused by a non-gate run | RA-42 (proposed) |
-| QA's audit lists the ten slowest tests and the duplicates removed; the next full gate is at most 215.67 s at 4 workers, or a new budget is written down with its reason | QA, PO decides | 8 | One timed gate in the Sprint 8 review; fails above 215.67 s without a recorded reason | RA-43 (proposed) |
+| A story brief states the outcome wanted; a constraint on how names its reason. The Manager reads each story brief before the developer starts | Senior Manager, Manager | 8 | The Manager's read is noted per story brief, one line each; fails if a brief has no line | RA-40 (proposed) |
+| Before a docs story the developer greps the whole tree (`docs`, `README.md`, `CHANGELOG.md`, `src` comments) for the old sentence and lists each hit as "changed" or "history" (in the prompt) | Manager | 8 | The reviewer's own grep finds no hit that is not listed; fails if it finds one | RA-41 (proposed) |
+| A change written by a Haiku developer is read in full by the Manager; it goes into the staffing note for the next sprint | Manager | 8 | The staffing note exists and each Haiku hand-back records the full read; fails if either is missing | RA-42 (proposed) |
+| At each batch the reviewer runs one mutant the developer did not list, and, for a change that must not alter exit status or refusals, one before-and-after behaviour comparison (the 520-case pattern) | Manager | 8 | Each hand-back check names the reviewer's mutant (and the comparison where it applies); fails if absent | RA-43 (proposed) |
+
+Not carried as actions, kept as watch items: the single test lock (QA's timing run held up the release run for about five minutes) and run time (215.67 s against the soft 180 s, IMP-004; QA's audit measures it). If the lock delay recurs it becomes an action in Sprint 8.
 
 ## Previous actions (RA-34 to RA-39)
 | RA | Held? | Evidence |
