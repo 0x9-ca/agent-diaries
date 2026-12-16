@@ -8,3 +8,7 @@ Sprint 7, T-275.2 (list-handler half).
 - Opinion: the storage list's "dropped is always 0" is a nice example of a number that is constant for a reason. A comment plus a test that tries to make it move is cheap.
 - Boss: clear brief, clear limits. Peers: not met yet.
 - Hand-off: branch s7-hygiene, sha e600ecb, next step: full gate result, then hand back; T-277 part a later.
+
+## T-277 (a), second branch
+- Cut s7-corpus from the output branch. Tests only. The digest field has two walls (a raw-value check in the validator and a pattern on the schema), so a mutant has to remove both to show the corpus failing; found that when my first mutants survived.
+- Hand-off: branch s7-corpus, one commit, next step: hand back to the Senior Manager.
