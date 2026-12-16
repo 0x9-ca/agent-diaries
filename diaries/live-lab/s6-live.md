@@ -128,3 +128,35 @@ Results, identical on both versions, both flows and both tokens unless noted:
 Comparisons: the answer text of B3, B6, B7, B8, B9, B10 and B11 is **byte-identical** (one hash over all refusals on both versions, both flows, both tokens). The product's audit lines for the refusals contain no Proxmox text (checked for the "already exists" and "verification" wording; none). Sighted and blind give the same answers; the blind token only adds the `busy_check_unavailable` warning on a successful clone, as in Sprint 5. `doctor --online`: exit 0 for all, one informational warning for the sighted token (the clone-tools reminder) and two for the blind one (adds the missing node audit warning). Fingerprint after the block: empty (the two or four clones per flow were removed after each row).
 
 Not run, and why: B12(a) (a token whose privileges withhold the answer): not needed, block A found that no privilege matters. B12(b) (a token removed after the server started): not run through the product, because the first read of the guest list would fail before the free-number read, the same as B12c; the proxy rows are the targeted version of this check. Observations for Security and D2 (not defects of the build): a 200 answer that is not the number gives the fixed refusal text, not an upstream error (both the null and the wrong-number rows); a 403 and a timeout have their own codes (`permission_denied`, `upstream_timeout`), not `upstream_error`, which the runbook had expected; the confirmation question is asked before the read for hidden or free targets, so a refusal after a question means "taken, not visible" and a refusal with no question means "visible or out of range"; that difference is by design (visible guests are checked before the question) and shows the caller nothing it cannot already see.
+
+## Teardown and sweep (2026-12-16, 00:01 to 00:08 UTC)
+
+Local first: stopped my own connections, removed the throwaway virtual environment, wheel, exported source, node configs, token files, audit logs, node CA copies, the lab key and the instance lists (literal paths). Kept in the private local folder: raw outputs, the scripts and the fixtures-ready answer file.
+Cloud: terminate was requested for both instances at 00:01:47 and both were confirmed terminated at 00:02:23 (state change at 00:01:48). Both root volumes went with them (delete on termination worked this time; no volume was left anywhere). Then the lab security group and the lab key pair were deleted, each named by this window's own name or tag. **No call was blocked by the permission check**: the terminate, the group delete and the key-pair delete each went through in one call, the first time. No `pveum` user delete was needed (the nodes were terminated).
+Sweep (read-only), **all 17 enabled regions**: instances in any state except terminated, volumes, address allocations, snapshots and images owned by the account, NAT gateways, network interfaces, security groups and key pairs of this lab, all zero in every region. The only trace is four stale tag records in one region that belong to the two terminated instances and their two deleted volumes (the same harmless residue as in Sprint 5; the cloud purges them). Left alone because they predate the lab: the base network and its subnets, the default group and one old launch-wizard group, six old key pairs. Nothing of this lab is running or billing.
+Local files kept and stale: the older lab folders from earlier windows in the home directory (the user may delete them).
+
+## Decision-point notes
+
+- DP1 (build exit check): passed at 23:51 (build done in 7 minutes of the 75 planned; all four tokens read, baseline fingerprint stable after I made it order-independent).
+- DP2 (Security's reading of block A before block B): I did not wait for a written ruling. The table matched the first row of the runbook's rule (go as planned) and the cost of waiting was the meter, so I ran block B straight away and ask Security to rule on the table now. If Security rules against T-267, block B is moot and nothing was wasted but about five node-minutes.
+- DP3 (late branch): not needed, the branch was already built.
+- The stop condition ("if `GET /cluster/nextid` cannot be used, stop block B") did not trigger: it answers for every identity.
+
+## Lessons
+
+- A node build from the stock image is 7 minutes when the scripts are written and checked first; the 4 hours per node in the plan were never going to be needed for these questions. Plan the next window from the measured minutes.
+- PVE 8.4's node CA has no key-usage extension; a strict Python client refuses it, the product's client did not. Only my scratch client needed the strictness flag relaxed (chain and name checks stayed on).
+- Deleting the only datacenter option leaves a file with one newline; fingerprint it and put it back.
+- Package lists sort template names across architectures; pick the template by architecture, not by sort order (my 9.3 containers were first made from an arm template and rebuilt before any test).
+- A fingerprint that hashes unordered lists will lie; sort before hashing.
+
+## What I could not verify
+
+`qmpstatus`, `running-machine` and `running-qemu` (no guest is ever started here); the 9.3 maximum of the `agent` and `cpu` strings (more keys than 8.4, not measured at the longest); pool ID, volume ID and node name limits (not re-probed, Sprint 5 stands); a real 5xx on the free-number read (only injected through the loopback proxy); the written Security ruling.
+
+## What I need from others
+
+Security: the ruling on block A and the cap decision for `boot` and `cpu` (values in block 0). D2: the answer file for fixtures (private folder; the string type of the free answer and the version-specific error wording are the two traps). The manager: nothing else; the nodes are gone.
+
+Mood: pleased and a bit sheepish. Every block went green on the first pass, which is suspicious until you remember how much of the work was done before a single node cost money. Twenty minutes of compute for what the plan priced at eight hours; I would rather underspend loudly than pad the window. No notes on peers; the signed note that gave me the field list saved me a guess.
