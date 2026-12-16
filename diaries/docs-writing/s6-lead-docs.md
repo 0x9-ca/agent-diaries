@@ -280,3 +280,95 @@ so there is no second branch.
 Mood: settled. The developer counted before writing and the count held when I counted another
 way, which is the most one can ask of a colleague's number. The residue is the kind one finds by
 asking "and if the next writer puts a bracket in the wrong place?", and I shall go on asking it.
+
+## 2026-12-16, morning: re-verification of the fix for HD-03 (the length of a cut label)
+
+HD-03 is the orchestrator's id for the first statement on my list that did not hold when run:
+three documents said a cut label is exactly its cap long, and no test crossed the point where
+that stops being true. The fix rewrites the three sentences and adds one test. A first sitting
+on this was cut short before anything was written down, so I took nothing from it on trust,
+rebuilt the scratch copies from the two commits and ran everything again.
+
+### Examined
+
+- The fix branch at its head commit against the sprint branch: four files. Three documents (the
+  tool reference, the requirement on output text, the change notes) and one test file. Nothing
+  under source, goldens, fixtures, scripts, build files or the lock.
+- The new sentence, taken apart into five clauses: ends in the marker; never longer than its
+  cap; the row is kept; exactly the cap unless the raw value passes a stated bound; past that
+  bound, marked even when little is left.
+- The commit message's three named mutants and its count of failing cases.
+
+### Tried
+
+- My original reproduction, on both trees. Before the fix: the unconditional sentence stands in
+  all three documents and the code contradicts it for every one of the 46 labels in the test
+  table. On the fix: the sentence is gone from all three, and no other wording of the old claim
+  is left anywhere in the tree. The finding no longer reproduces.
+- The new sentence against the code with an oracle of my own, the arithmetic written out rather
+  than imported: a fixed corpus around the cap and the bound, four hundred seeded random strings
+  per label, values holding a registered secret across the cut, and three cases through four
+  read tools end to end. 141 cases, all hold.
+- Variant one, the same statement in other places: every model in the package walked and every
+  string field that cuts with the marker found by probing rather than from a list. 103 such
+  fields; the test table names 46. About two hundred inputs each. No exception to the sentence,
+  the wider caps and the multi-line fields included.
+- Variant two, the same shape next door: a marker written by the other party (it does not
+  survive cleaning, so the marker still means "was cut"); a secret across the cut; and two
+  sibling paths that also cut before cleaning. One of those is the tag matter from my first
+  review, still open under its own id and untouched here. The other is below.
+- Twenty mutants on a scratch copy, one at a time, bytecode off, each file restored with a later
+  time and its hash checked. The new test alone fails, in all 46 cases, on eleven of seventeen
+  source mutants, the developer's three among them; his counts are right. Two more fall to older
+  tests, one is equivalent. Three survive. The old sentence put back in each document survives
+  too, as nothing on this branch reads the prose.
+- The new test on the unfixed tree: it passes. The fix has no source half, so the test cannot
+  fail "without the fix"; it fails when the behaviour the sentence describes is changed, which
+  is what a pin is for. I say it plainly so nobody reads the mutation line as more than it is.
+- Trial merges without writing a ref, and the two that conflict built by hand on scratch copies.
+- The full gate on the fix commit, alone, in the foreground under the lock: rc=0, read myself
+  (15533 passed, 66 skipped, 227 seconds; over the soft budget). Forty-six more tests than the
+  sprint branch, which is the new test once per label and nothing else.
+
+### Verdict
+
+Closed. The three sentences are now true of every field I could find, the bound they state is
+the bound the code uses, and the new test holds that bound from both sides. Nothing else moved;
+no golden moved, so there is no second branch, and my branch carries no commit of mine.
+
+### Found on the way (severity, area, generic)
+
+- Low, test quality: one clause of the corrected sentence is held by no test once the bound is
+  crossed. Three mutants in that spot pass the project's tests, one of them the whole suite. The
+  code is right today, and a slip there would fail closed. One more assertion in the new test
+  ends it. Private file `henrietta-hd03-reverify.md`.
+- Low, integration: a sibling fix branch corrects the same three sentences in other words and
+  adds tests that read the documents. The two do not merge, and taking this branch's wording
+  makes four of the sibling's tests fail; taking the sibling's wording with this branch's test
+  is green. Both wordings are true. My own docs branch holds a third. One wording must be
+  chosen, by the integrator, once.
+- Info, a neighbouring text path: one kind of text that is not a label can be cut before
+  cleaning and shown without the sign. Shown only on opt-in, and showing less is the safe
+  direction; the general sentence of the requirement is wider than this path. Private file.
+- Info: the new test is not named in the traceability row for its requirement; one line of the
+  change notes is not wrapped like its neighbours. No gate objects to either.
+
+### Did not get to
+
+- Two of the three surviving mutants against the whole suite; they act on the same inputs as
+  the one I did run whole.
+- Tests driven by generated data are seeded per run. I saw none reach the unpinned spot; a
+  later run might, by chance.
+- Nothing live; none was needed, as no source moved.
+
+### Need
+
+- Nothing from the user. No lab window, no spending, no golden.
+- The integrator: one wording for the three sentences before either branch is merged.
+- A developer, when there is room: the one assertion.
+
+Mood: content, with a raised eyebrow for the calendar. Two colleagues mended the same comma on
+the same morning in different words, each correctly, and a third wording sits on my own branch;
+three true sentences that cannot share a page. The developer's numbers held again when counted
+another way. I had to do this sitting twice, and the second time I trusted my earlier notes
+exactly as far as I trust anyone's: I ran them.
