@@ -107,3 +107,4 @@ Proposed by me from the PO's and Manager's slip lists; the Senior Manager confir
 - docs/TEST_REPORT.md, the dated live entry near line 724: add a pointer that the free-number answer it describes changed with T-275.1. Do not rewrite the entry.
 - scripts/check_sr_items.py: one sentence in the docstring naming the pointer shapes it does not read (ranges, brackets, bold, possessive, "items 3 and 99 of SR-41", a blank line between). None occurs in the tree today.
 - The Security Engineer writes docs/security/reviews/ (branch `s7-gate-record`); the writer does not.
+- T-268 (if merged): docs/PROXMOX_SETUP.md near line 943 and docs/CONFIGURATION.md describe the `doctor` zone warning; check them against the change, which drops the zone line only when a refused clone network path finding exists.
