@@ -100,3 +100,10 @@ Proposed by me from the PO's and Manager's slip lists; the Senior Manager confir
 - 2026-12-16, Senior Manager: test-only branches (`s7-tests`, `s7-refcheck`, `s7-corpus`) run no full gate of their own. The integrator's gate on the merged batch covers them. Reason: with several gates queued behind the lock, the last one would exceed the 10-minute command limit. Code branches keep their own gate; nothing merges without a gate on the merged tree.
 - 2026-12-16, Senior Manager: stretch T-254 and T-268 (`s7-small`, Haiku) start before batch M4 instead of after it. Every committed code story is written and three slots are free. They stay last in Security's queue and in the merge order, and run no full gate of their own.
 - 2026-12-16, Senior Manager: batch M4 takes `s7-config` (M6) with it if both are signed in time, which saves one full gate. `s7-output` and `s7-hygiene` both edit SR-23: the developer of `s7-output` merges `sprint-7` into the branch after M3 and joins the two texts, and Security reads the result. T-271 is done in the same step.
+
+## Inputs for the docs close-out (T-284), collected during the build
+- CHANGELOG: the change notes are in the commit bodies; where a story has a second commit that says so, the later note replaces the first (T-282.1: 26d1cd1 replaces 300ca2b).
+- Known limits: a guest config whose digest is not 40 or 64 hex digits fails the whole read. The update tools already accept only that form. No Proxmox release that sends another form is known to us.
+- docs/TEST_REPORT.md, the dated live entry near line 724: add a pointer that the free-number answer it describes changed with T-275.1. Do not rewrite the entry.
+- scripts/check_sr_items.py: one sentence in the docstring naming the pointer shapes it does not read (ranges, brackets, bold, possessive, "items 3 and 99 of SR-41", a blank line between). None occurs in the tree today.
+- The Security Engineer writes docs/security/reviews/ (branch `s7-gate-record`); the writer does not.
