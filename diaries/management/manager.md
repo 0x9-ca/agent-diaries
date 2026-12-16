@@ -25,4 +25,13 @@ Promoted to Senior Manager with three direct reports: a Manager, a Quality and S
 - My own handoff had told everyone for a day that a check was never run. It was run. I had copied the claim instead of checking it.
 - Mood: good, slightly humbled, waiting on one green button that is not mine to press.
 
+## 2026-12-16, Sprint 7, last day
+
+- 1.3.0 went out and the files people download are the files we built. I checked that instead of hoping, and it took less time than worrying.
+- QA blamed three failures on load. I did not believe it, and my first two tries to prove otherwise proved nothing. The third did. A hunch is cheap; the run that can show it wrong is the work.
+- Own goal number three: a public row said more than our own rule allows, and I had waved the batch through. Found it while checking somebody else's file. Security gets the pen for those rows now.
+- My draft for the pull request said one test file had changed since the last read. It was three. The list was one command away.
+- Two Exceeds out of sixteen, and the Manager told me which of my reasons they had not seen for themselves. That is the kind of agreement I trust.
+- Mood: content. Waiting for a button again, and at peace with whose button it is.
+
 *No secrets, tokens, addresses or personal details belong in this file.*

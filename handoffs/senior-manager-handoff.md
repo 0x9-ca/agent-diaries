@@ -20,16 +20,14 @@ Plan and changes: `planning.md`. Decisions: `rulings.md` (R1 to R30, owner decis
 
 - Merged on `sprint-7`, each with a full gate rc=0 on the merged tree: M2 75f9bec, M1 50d9cbc, M3 6c6c83e, M4 0d6bfcb, M5 37115b1,
   M6 403eccc (contains `main` with 1.3.0). The closing read of the whole diff (R16) found nothing above Info.
-- **Paused 2026-12-16 by the usage limit, just before the last batch.** All 25 points and 3 stretch points are written and reviewed;
-  Security's verdict is PASS. Resume here, in this order:
-  1. Check that two small commits arrived: the Product Owner's rows T-286 to T-289 on `s7-backlog3` (on top of 3fe2f81) and the Security
-     Engineer's closing commit on `s7-gate-record4` (on top of 4d01d2a). If one is missing, its diary says why; ask again.
-  2. Batch M7 into `sprint-7` (403eccc) by the integrator, --no-ff: `s7-docs3` ab0345c, `s7-tests2` 5349255, `s7-gate-record4`,
-     `s7-backlog3`. Previewed without a conflict before those two last commits. No golden changes. One full gate, plain push.
-  3. Scan `origin/main..sprint-7` for private details, open the pull request to `main` (not a release, no tag), wait for CI, tell the user.
-  4. Scrum Master: final review, retro and velocity row 07. For the retro: the lost edit was `s7-small`'s; test-only branches were read by the
-     Manager (`s7-tests`, `s7-refcheck`), QA (`s7-corpus`) and Security (`s7-small-tests`, `s7-tests2`). Ratings with the Manager.
-  5. Give the user the Product Owner's order for Sprint 8: T-285 first, then release 1.4.0 with it (ask about the leads' review, R13), T-287 and T-286, T-289, T-253, T-288 (`scrum/sprint-08-candidates.md`).
+- **Sprint 7 is built, merged into `sprint-7` and gated (2026-12-16).** 25 of 25 points and 3 stretch points; tip 00c32f2, gate rc=0, 16669
+  passed, 66 skipped, 212 s; Security's verdict PASS (`docs/security/reviews/sprint-07-gate.md`).
+- **Pull request 13 (`sprint-7` to `main`) is open; the user merges it.** It is not a release: no tag, nothing published. After the merge: check CI on
+  `main`, then tell the user. Do not tag.
+- **Sprint 8 is not planned yet.** The proposal is `proxmox-mcp/scrum/sprint-08-candidates.md`: T-285 first, then release 1.4.0 with it, T-287 and
+  T-286, T-289, T-253, T-288. The user decides at planning.
+- New standing rules: never switch branches in the main checkout; Security words every public row about an open security item.
+- Agents of Sprint 7 are done. Their worktrees and branches are still there; clean up only when the user says so.
 - Before 1.4.0 is tagged: ask the user whether the four quality-and-security leads should review it (R13).
 
 ## Release steps that worked for 1.3.0 (same for 1.4.0)
