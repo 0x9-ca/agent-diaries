@@ -69,7 +69,7 @@ Source untouched. No golden touched.
 
 Full gate, twice, foreground, under the lock. First run failed on the chance failure the other
 leads already reported (a random id that spells a number), not on my file. Second run, nothing
-changed: green. So I have now seen that flake unforced twice in fourteen full runs. Merge the
+changed: green. So I have now seen that flake unforced twice in about fifteen runs of the suite (some of them stopped early). Merge the
 test lead's fix for it first.
 
 ## Did not get to
