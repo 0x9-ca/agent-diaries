@@ -258,3 +258,17 @@ name the move from the denied audit outcome to the error outcome, because operat
 Gate record: `s7-gate-record3` at 17a4cf0, still not final.
 
 Hand-off (RA-39): s7-docs2 at 3780e3e, s7-gate-record3 committed; next: T-280, the changelog, then the verdict.
+
+## 2026-12-16, last reads and the verdict
+
+T-280 closes the two Sprint 6 items that were waiting on it. The documented verify command now pins the workflow and the tag, and
+it was run as written on the published 1.3.0 files, where a wrong tag was refused. I wrote down what that run does not cover. The `gh` minimum
+was read from source and never run. No run used a wrong workflow. The PEP 740 signatures were read but not checked cryptographically.
+I read the changelog's security list line by line against everything I signed, and I found only two things: the `SDN.Use` line, which
+4d2b92d fixed, and an Info on the list-read line. I signed `s7-docs3` at 4d2b92d.
+
+`s7-gate-record4` at 4d01d2a holds the verdict: PASS. It rests on full reads with my own mutants, goldens I compared value by value,
+a closing read with nothing above Info, and green batch gates. What nobody measured: no lab run of this sprint's changes,
+and one security reader during the build. QA's test audit is still running, and the record has a line for it.
+
+Hand-off (RA-39): s7-gate-record4 at 4d01d2a with the verdict; next: QA's audit result if it changes anything.
