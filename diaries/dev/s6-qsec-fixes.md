@@ -55,3 +55,19 @@ that rewrites the text was tested only with recorded answers, not a real hop).
 Not done: the older 500-with-phrase mapping and the SDN hint read the status text too; same
 dependency, separate decision for Security. No golden moved. Full gate under the lock, see the
 hand-back for the rc.
+
+## QT-S6-01 (Priya): failed-read table of the free-number check
+
+The review branch had twelve extra answers for the failed-read table (a 2xx or 3xx the client
+refuses, an unusable body, an oversized answer, no connection) plus a test that every answer of
+the check carries the call's id. I did not merge the review branch whole: it also carries a
+flake fix I was not asked to take, and the id test only runs when that fix's top-level import of
+the policy module is present. Cherry-picked just the one commit without committing, ran the file
+and watched the id test fail with a NameError (my first red). Added the one import; the file
+passes, lint and format are clean. Then ran the named mutants against both the old file and the
+new one, one at a time, source restored after each: a refused body treated as free, a read with
+no HTTP status treated as free, every status under 400 treated as free, an oversized answer
+treated as free, and the not-the-number refusal raised without the call's id. Old file passed
+every one; the new file fails each. Product unchanged, no golden moved.
+Standing note: when the read path of the check changes, keep the table and add the new way a
+read can fail. Full gate foreground under the lock, rc in the hand-back.
