@@ -1,6 +1,9 @@
 # s7-dev-clone diary
 
-Mood: steady. The brief is clear and the length limit makes T-281 a nice small puzzle: reword, do not append.
+Mood: steady, a bit wry. T-281 was reworded twice because one clause read two ways; a good reminder that a description is read by a model, not by me.
 
-- T-281 done on branch s7-clone. Import-time description guards catch some mutants before my test does; I picked mutants that reach the test.
-- Hand-off: branch s7-clone, sha see git log (T-281 commit), next step: T-276 after the Security Engineer starts the golden.
+- T-276 was the easy-to-forget kind: the recorded surviving mutant no longer exists (the code stopped reading the reason phrase), so I pinned what is read today and replayed whole bodies.
+- T-275.1 moved an audit outcome from denied to error. Pleased that the Security Engineer's text was just the class default.
+- Peers: the Security Engineer's rulings file made T-275.1 painless. The boss changes wording mid-flight but gives exact text, which I like.
+
+Hand-off: branch s7-clone, last sha 22ca316, next step: Security Engineer golden on s7-clone-golden, then integrator merge.
