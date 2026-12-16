@@ -59,3 +59,44 @@ Method: the API description of each node (served without login) was read for eve
 
 Answers to the four facts the note asked for (10.2): (a) yes, upper case reads back upper case with `case-sensitive=1`, live on both versions; (b) the task status `user` carries no token part on either version; (c) tag counts 16, 17 and 40 and lengths 33 and 64 are all accepted, so the read caps are narrower than what Proxmox allows; (d) the longest config formats are above 128 for `boot` and `cpu`, see above.
 Also recorded before block A ran, so the prediction is on record: the API description gives `GET /cluster/nextid` the permission text "user: all" on both versions (any valid login), `vmid` an integer from 100 to 999999999, optional, and the return type integer.
+
+## Block A, the T-267.1 table: `GET /cluster/nextid` with `vmid` (PVE 8.4, single node and PVE 9.3, single node)
+
+Identities: root (local command line on the node, ground truth), a token with no ACL at all, the clone token without the node audit grant ("blind"), the clone token with it ("sighted"), and a read-tier token. Every token request went over HTTPS to the node with the node's CA, TLS verification on. Every case was run three times per identity: **all answers were stable across the three repeats and identical across all five identities, on both versions** (a case never differed between root, the no-ACL token and the other tokens). Guests of the lab: visible VM and container (in the pool), hidden VM and container (outside the pool, no grant), one hidden VM outside the allowed range, free numbers in and out of range.
+
+Shape per case (status / body class / reason class), the same on both versions unless a note says so:
+
+| Id | Case | Answer, all identities |
+|----|------|------------------------|
+| C1 | taken, visible VM | 400 / errors object (key `vmid`) / verification failed |
+| C2 | taken, visible container | same as C1 |
+| C3 | taken, hidden VM | same as C1 |
+| C4 | taken, hidden container | same as C1 |
+| C5 | free, in range | 200 / `data` is the same number (a JSON string, not an integer) / none |
+| C6 | free, out of range | same as C5 |
+| C7 | taken, out of range, hidden VM | same as C1 |
+| C8 | read the moment the create task ended (VM, container) | same as C1: taken at once |
+| C9 | read the moment the destroy task ended | same as C5: free at once |
+| C10 | out of the schema (99, 1000000000, not an integer) | 400 / errors object (key `vmid`) / verification failed: same status, reason and body class as "taken" |
+| C11 | taken, template VM (in the pool) | same as C1 |
+| C12 | datacenter next-id range set to 9300 to 9399: free number outside, taken number outside, free inside | no effect: C5 shape, C1 shape, C5 shape; option put back |
+| F1 | wrong secret; no credentials | 401 / empty / "authentication failed" reason (none for no credentials) |
+| F2 | token removed after the request was prepared | 401 / empty; a token that exists with no ACL gets the normal C1 or C5 answer |
+| F3 | web service stopped | no HTTP status: connection refused |
+| Ctl | root only, no `vmid` | answers the lowest free number (100); no state change; the product must never send this |
+
+Derived columns:
+
+| Column | PVE 8.4, single node | PVE 9.3, single node |
+|--------|----------------------|----------------------|
+| Answers for either kind (A1) | yes: taken answer for VM, container and template alike | yes |
+| No-privilege answer (A2) | the no-ACL token and the blind clone token get exactly the root answer, for every case | same |
+| Hidden vs free distinguishable (A3) | yes, for every identity (hidden is "taken", free is 200); the endpoint ignores the ACLs | yes |
+| Failure shape (A4) | taken: 400 with an errors object, key `vmid`, reason "verification failed"; free: 200; bad token or removed: 401 with no body; unreachable: no status. A permission-denied answer was never produced by any identity | same classes |
+| "Taken" separable from "read failed" by status alone | no for 400 against an invalid number (C10 has the same status, reason and body class); yes against 401, transport failure and (not observed live) 5xx. The separator for a taken number is the text under the `vmid` key, which differs by version (wording kept in the private fixtures) | same |
+| Privilege required (A5) | none beyond a valid token (matches the API description's "user: all" recorded before the run); no grant was tried because nothing differed from root | same |
+| Differs between 8.4 and 9.3 | only the wording of the `vmid` error text; status, reason class, body class and the string type of the free answer are the same | |
+| Side effects | no task from any `nextid` read; guest list and fingerprint unchanged (one datacenter option file left with a newline after the range option was removed, put back to empty); the control row changed nothing | same |
+
+Decision-rule reading for Security (the ruling is Security's, written in `sprint-06/`): taken answered distinctly for both kinds, hidden or visible, for the no-ACL token and both clone tokens; free distinguishable; "taken" separable from auth and transport failures by status and body class; no extra privilege; shapes differ by version only in the error wording. That is the first row of the runbook's rule (go as planned). Two things the design must carry: (1) a free answer is a string, so the product compares `str(new_vmid)`; (2) a taken number and a bad number share status, reason and body class, so only the pre-validated input (100 to 999999999) keeps a 400 from meaning anything but "taken", or the product reads the `vmid` error key.
+Answer set as fixtures-ready data (verbatim bodies, per version, per case and identity, plus the failure rows): private local folder, file `a-fixtures-pve8-pve9.json`, for the T-267 developer.
